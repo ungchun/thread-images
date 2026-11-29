@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T17:02:28.547645+00:00",
+ "generated": "2026-11-29T01:26:54.875977+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -446,17 +446,17 @@
      "7": {
       "n": 2,
       "score": 0.35,
-      "median": 382
+      "median": 383
      },
      "8": {
       "n": 6,
-      "score": 1.06,
+      "score": 1.03,
       "median": 128
      },
      "9": {
       "n": 3,
       "score": 0.34,
-      "median": 104
+      "median": 105
      },
      "10": {
       "n": 3,
@@ -476,7 +476,7 @@
      "13": {
       "n": 2,
       "score": 0.43,
-      "median": 141
+      "median": 142
      },
      "15": {
       "n": 1,
@@ -486,22 +486,22 @@
      "16": {
       "n": 2,
       "score": 0.63,
-      "median": 511
+      "median": 512
      },
      "17": {
       "n": 4,
-      "score": 0.25,
+      "score": 0.21,
       "median": 111
      },
      "18": {
       "n": 2,
-      "score": 0.2,
-      "median": 67
+      "score": 0.21,
+      "median": 68
      },
      "19": {
-      "n": 6,
-      "score": 0.76,
-      "median": 9
+      "n": 8,
+      "score": 1.0,
+      "median": 14
      },
      "20": {
       "n": 6,
@@ -511,16 +511,16 @@
      "21": {
       "n": 3,
       "score": 0.36,
-      "median": 80
+      "median": 81
      },
      "22": {
       "n": 1,
-      "score": 0.88,
-      "median": 7
+      "score": 0.94,
+      "median": 8
      },
      "23": {
       "n": 1,
-      "score": 1.47,
+      "score": 1.35,
       "median": 25
      }
     },
@@ -528,7 +528,7 @@
      "월": {
       "n": 2,
       "score": 2.25,
-      "median": 889
+      "median": 892
      },
      "화": {
       "n": 1,
@@ -537,7 +537,7 @@
      },
      "수": {
       "n": 8,
-      "score": 0.98,
+      "score": 0.7,
       "median": 26
      },
      "목": {
@@ -551,25 +551,25 @@
       "median": 122
      },
      "토": {
-      "n": 13,
-      "score": 0.38,
-      "median": 30
+      "n": 15,
+      "score": 0.65,
+      "median": 23
      },
      "일": {
       "n": 6,
-      "score": 0.52,
-      "median": 191
+      "score": 0.53,
+      "median": 192
      }
     },
     "media": {
      "CAROUSEL_ALBUM": {
-      "n": 34,
-      "score": 0.55,
-      "median": 71
+      "n": 36,
+      "score": 0.67,
+      "median": 49
      },
      "IMAGE": {
       "n": 8,
-      "score": 0.32,
+      "score": 0.27,
       "median": 111
      },
      "TEXT_POST": {
@@ -588,7 +588,7 @@
        "7": {
         "n": 2,
         "score": 0.35,
-        "median": 382
+        "median": 383
        },
        "8": {
         "n": 2,
@@ -655,23 +655,23 @@
      "aoi_1124_gram": {
       "flag": "JP",
       "posts": 13,
-      "avg": 329,
-      "max": 1625,
+      "avg": 330,
+      "max": 1626,
       "hours": {
        "8": {
         "n": 1,
         "score": 0.69,
-        "median": 226
+        "median": 227
        },
        "9": {
         "n": 1,
         "score": 0.32,
-        "median": 104
+        "median": 105
        },
        "10": {
         "n": 1,
         "score": 0.39,
-        "median": 127
+        "median": 128
        },
        "12": {
         "n": 1,
@@ -681,27 +681,27 @@
        "13": {
         "n": 2,
         "score": 0.43,
-        "median": 141
+        "median": 142
        },
        "16": {
         "n": 1,
         "score": 0.47,
-        "median": 154
+        "median": 156
        },
        "18": {
         "n": 2,
-        "score": 0.2,
-        "median": 67
+        "score": 0.21,
+        "median": 68
        },
        "19": {
         "n": 1,
-        "score": 4.11,
-        "median": 1353
+        "score": 4.1,
+        "median": 1356
        },
        "20": {
         "n": 1,
-        "score": 4.93,
-        "median": 1625
+        "score": 4.92,
+        "median": 1626
        },
        "21": {
         "n": 2,
@@ -775,7 +775,7 @@
       "flag": "JP",
       "posts": 2,
       "avg": 29,
-      "max": 30,
+      "max": 31,
       "hours": {
        "20": {
         "n": 2,
@@ -802,21 +802,52 @@
        "label": "저조"
       }
      },
+     "zeynep.ak_06": {
+      "flag": "TR",
+      "posts": 1,
+      "avg": 23,
+      "max": 23,
+      "hours": {
+       "19": {
+        "n": 1,
+        "score": 1.0,
+        "median": 23
+       }
+      },
+      "best_hour": 19,
+      "best_n": 1,
+      "state": "active",
+      "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
+      "until": null,
+      "health": {
+       "n": 1,
+       "last": 0,
+       "recent": [
+        0
+       ],
+       "base": 0,
+       "approx": 0,
+       "multiple": null,
+       "like_rate": null,
+       "burst": 0,
+       "label": "저조"
+      }
+     },
      "bea.cruz_03": {
       "flag": "PH",
       "posts": 2,
-      "avg": 18,
+      "avg": 19,
       "max": 34,
       "hours": {
        "10": {
         "n": 1,
-        "score": 1.84,
+        "score": 1.74,
         "median": 34
        },
        "20": {
         "n": 1,
-        "score": 0.16,
-        "median": 3
+        "score": 0.26,
+        "median": 5
        }
       },
       "best_hour": 10,
@@ -841,17 +872,17 @@
      "aisyah.zr_05": {
       "flag": "MY",
       "posts": 2,
-      "avg": 17,
+      "avg": 18,
       "max": 25,
       "hours": {
        "19": {
         "n": 1,
-        "score": 0.53,
-        "median": 9
+        "score": 0.65,
+        "median": 12
        },
        "23": {
         "n": 1,
-        "score": 1.47,
+        "score": 1.35,
         "median": 25
        }
       },
@@ -916,16 +947,21 @@
        "label": "저조"
       }
      },
-     "zeynep.ak_06": {
-      "flag": "TR",
-      "posts": 1,
+     "claire.mw_02": {
+      "flag": "US",
+      "posts": 2,
       "avg": 10,
-      "max": 10,
+      "max": 17,
       "hours": {
+       "17": {
+        "n": 1,
+        "score": 0.3,
+        "median": 3
+       },
        "19": {
         "n": 1,
-        "score": 1.0,
-        "median": 10
+        "score": 1.7,
+        "median": 17
        }
       },
       "best_hour": 19,
@@ -935,15 +971,15 @@
       "until": null,
       "health": {
        "n": 1,
-       "last": 0,
+       "last": 2,
        "recent": [
-        0
+        2
        ],
-       "base": 0,
+       "base": 2,
        "approx": 0,
-       "multiple": null,
-       "like_rate": null,
-       "burst": 0,
+       "multiple": 1.0,
+       "like_rate": 0.0,
+       "burst": 0.0,
        "label": "저조"
       }
      },
@@ -955,13 +991,13 @@
       "hours": {
        "8": {
         "n": 1,
-        "score": 1.12,
+        "score": 1.06,
         "median": 9
        },
        "22": {
         "n": 1,
-        "score": 0.88,
-        "median": 7
+        "score": 0.94,
+        "median": 8
        }
       },
       "best_hour": 8,
@@ -1050,34 +1086,34 @@
        "label": "저조"
       }
      },
-     "claire.mw_02": {
-      "flag": "US",
+     "giulia.r_055": {
+      "flag": "IT",
       "posts": 1,
-      "avg": 3,
-      "max": 3,
+      "avg": 4,
+      "max": 4,
       "hours": {
-       "17": {
+       "19": {
         "n": 1,
         "score": 1.0,
-        "median": 3
+        "median": 4
        }
       },
-      "best_hour": 17,
+      "best_hour": 19,
       "best_n": 1,
       "state": "active",
       "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
       "until": null,
       "health": {
        "n": 1,
-       "last": 2,
+       "last": 0,
        "recent": [
-        2
+        0
        ],
-       "base": 2,
+       "base": 0,
        "approx": 0,
-       "multiple": 1.0,
-       "like_rate": 0.0,
-       "burst": 0.0,
+       "multiple": null,
+       "like_rate": null,
+       "burst": 0,
        "label": "저조"
       }
      },
@@ -1335,31 +1371,6 @@
       "health": {
        "n": 0,
        "label": ""
-      }
-     },
-     "giulia.r_055": {
-      "flag": "IT",
-      "posts": 0,
-      "avg": 0,
-      "max": 0,
-      "hours": {},
-      "best_hour": null,
-      "best_n": 0,
-      "state": "active",
-      "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
-      "until": null,
-      "health": {
-       "n": 1,
-       "last": 0,
-       "recent": [
-        0
-       ],
-       "base": 0,
-       "approx": 0,
-       "multiple": null,
-       "like_rate": null,
-       "burst": 0,
-       "label": "저조"
       }
      },
      "haru._81a": {
@@ -2303,57 +2314,6 @@
    ]
   },
   {
-   "account": "zeynep.ak_06",
-   "project": "trace",
-   "country": "TR",
-   "flag": "🇹🇷",
-   "utc": "2026-11-28T16:56:36.630601+00:00",
-   "local": "2026-11-28 19:56",
-   "text": "iPhone kullananlar\nbunu bir kere deneyin!\nkullanmaya başladığımdan beri hiçbir şeyi unutmuyorum ✨\n---\nmedia: -\nUygulama bu\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_tr_zeynep.ak_06&mt=8",
-   "media": [
-    "trace/x1128/9606_A_tr-TR.png",
-    "trace/x1128/9606_F_tr-TR.png",
-    "trace/x1128/9606_E_tr-TR.png"
-   ],
-   "ig": [],
-   "done": [
-    "reply-threads:18120467327118890",
-    "threads"
-   ]
-  },
-  {
-   "account": "giulia.r_055",
-   "project": "trace",
-   "country": "IT",
-   "flag": "🇮🇹",
-   "utc": "2026-11-28T18:00:00+00:00",
-   "local": "2026-11-28 19:00",
-   "text": "aspetta… perché nessuno mi ha detto\nche si può mettere tutta l'agenda sulla schermata di blocco??!!\n---\nmedia: -\nÈ questa l'app\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_it_giulia.r_055&mt=8",
-   "media": [
-    "trace/x1128/cat_A_it-IT.png",
-    "trace/x1128/cat_F_it-IT.png",
-    "trace/x1128/cat_E_it-IT.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
-   "account": "claire.mw_02",
-   "project": "trace",
-   "country": "US",
-   "flag": "🇺🇸",
-   "utc": "2026-11-29T00:00:00+00:00",
-   "local": "2026-11-28 19:00",
-   "text": "wait… why did nobody tell me\nyou can put your whole schedule on your lock screen??!!\n---\nmedia: -\nThis is the app\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_us_claire.mw_02&mt=8",
-   "media": [
-    "trace/x1128/9606_A_en-US.png",
-    "trace/x1128/9606_F_en-US.png",
-    "trace/x1128/9606_E_en-US.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
    "account": "linh.ngx_02",
    "project": "trace",
    "country": "VN",
@@ -3281,14 +3241,58 @@
    "country": "TW",
    "project": "trace",
    "utc": "2026-11-16T09:29:22+00:00",
-   "views": 426,
-   "likes": 128,
+   "views": 428,
+   "likes": 129,
    "reposts": 0,
    "text": "拯救 P 人的 4 款 App 🫠\n不用計畫、不用自律，丟給它們就好\n介紹跟連結放留言 👇 你們 P 人都靠什麼活下來的？",
    "link": "https://www.threads.com/@trace_tw_gram/post/DfzCT5Rk7qA"
   }
  ],
  "posts": [
+  {
+   "id": "18123124201972637",
+   "account": "claire.mw_02",
+   "project": "trace",
+   "country": "US",
+   "flag": "🇺🇸",
+   "utc": "2026-11-29T00:02:30+00:00",
+   "date": "2026-11-28",
+   "local": "11/28 19:02",
+   "text": "wait… why did nobody tell me\nyou can put your whole schedule on your lock screen??!!",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@claire.mw_02/post/DgTfwPpEUjM",
+   "views": 17,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "18136867276779169",
+   "account": "giulia.r_055",
+   "project": "trace",
+   "country": "IT",
+   "flag": "🇮🇹",
+   "utc": "2026-11-28T18:02:54+00:00",
+   "date": "2026-11-28",
+   "local": "11/28 19:02",
+   "text": "aspetta… perché nessuno mi ha detto\nche si può mettere tutta l'agenda sulla schermata di blocco??!!",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@giulia.r_055/post/DgS2msLmgXr",
+   "views": 4,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
   {
    "id": "18120467327118890",
    "account": "zeynep.ak_06",
@@ -3301,7 +3305,7 @@
    "text": "iPhone kullananlar\nbunu bir kere deneyin!\nkullanmaya başladığımdan beri hiçbir şeyi unutmuyorum ✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@zeynep.ak_06/post/DgSsP9gG8DJ",
-   "views": 10,
+   "views": 23,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3345,7 +3349,7 @@
    "text": "어… 왜 아무도 안 알려줬어?\n일정 전부 잠금화면에 띄울 수 있다는 거??!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@seoyn.k_97/post/DgSXvMblWeD",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3389,7 +3393,7 @@
    "text": "teka… bakit walang nagsabi\nna pwede palang ilagay lahat ng schedule sa lock screen??!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@bea.cruz_03/post/DgSQ48lES4n",
-   "views": 3,
+   "views": 5,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3433,7 +3437,7 @@
    "text": "eh… kenapa takde siapa bagitahu\nsemua jadual boleh letak kat lock screen??!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aisyah.zr_05/post/DgSJ-Ogm9Lq",
-   "views": 9,
+   "views": 12,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3455,7 +3459,7 @@
    "text": "え、なんで誰も教えてくれなかったの？\n予定ぜんぶロック画面に出せるって！？",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@mio._k27/post/DgSGl8NIIA1",
-   "views": 30,
+   "views": 31,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3741,7 +3745,7 @@
    "text": "ロック画面にキティちゃんのメモ帳を置いて使ってる♡\n可愛すぎて、何でもかんでも書き込みたくなる…▓",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@aoi_1124_gram/post/DgFHmoPn6_z",
-   "views": 1353,
+   "views": 1356,
    "likes": 13,
    "replies": 3,
    "reposts": 0,
@@ -3785,7 +3789,7 @@
    "text": "用 iPhone 的大家！\n你們都用哪個行事曆 App 啊？👀\n換了好多個行事曆 App，終於找到我的本命了!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace_tw_gram/post/DgBa7tRk670",
-   "views": 625,
+   "views": 627,
    "likes": 1,
    "replies": 1,
    "reposts": 1,
@@ -3807,7 +3811,7 @@
    "text": "2027年こそ計画倒れを卒業したい人、\nこれ見て！\n予定を忘れずに行動できるようになる方法。",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/DgBaLTrk6H4",
-   "views": 226,
+   "views": 227,
    "likes": 3,
    "replies": 0,
    "reposts": 0,
@@ -3851,7 +3855,7 @@
    "text": "韓国で見つけたクリスマスツリー🎄\n可愛すぎて思わず写真撮っちゃった…♡",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Df_7Sl-n8FL",
-   "views": 45,
+   "views": 46,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -3873,7 +3877,7 @@
    "text": "ねえ、iPhoneユーザー\nロック画面これにしたら\nやることマジで忘れなくなった🥹❤️\nしかも可愛くて何回も見ちゃう",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Df9plOnHzoP",
-   "views": 80,
+   "views": 81,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -3939,7 +3943,7 @@
    "text": "📝 予定もやることも多すぎる人におすすめの管理術！🌟\n\n① 予定は色分けして一目でわかるようにする\n② ToDoはカテゴリー別に分けて整理する\n③ 大事な予定や締切はカウントダウンで管理\n④ 毎日確認するものはロック画面にまとめる\n\n私はこんな感じで管理してる！☺️\nスマホを見るだけで確認できるのが本当に便利。",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Df6jkran0la",
-   "views": 154,
+   "views": 156,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -3961,7 +3965,7 @@
    "text": "お気に入りの壁紙たち！▓\n欲しい人いたら送るよ〜！",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Df53nF0H5h6",
-   "views": 127,
+   "views": 128,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -4011,7 +4015,7 @@
    "reposts": 0,
    "quotes": 0,
    "shares": 4,
-   "clicks": 101,
+   "clicks": 103,
    "round": null,
    "variant": null
   },
@@ -4049,13 +4053,13 @@
    "text": "AppleユーザーのJ型が、iPhoneとiPadを使うとこうなる。😉",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Df4YZeRn5l4",
-   "views": 1625,
+   "views": 1626,
    "likes": 5,
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 58,
+   "clicks": 59,
    "round": null,
    "variant": null
   },
@@ -4115,13 +4119,13 @@
    "text": "拯救 P 人的 4 款 App 🫠\n不用計畫、不用自律，丟給它們就好\n介紹跟連結放留言 👇 你們 P 人都靠什麼活下來的？",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@trace_tw_gram/post/DfzCT5Rk7qA",
-   "views": 426,
-   "likes": 128,
+   "views": 428,
+   "likes": 129,
    "replies": 4,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 14,
+   "clicks": 15,
    "round": null,
    "variant": null
   },
@@ -4137,7 +4141,7 @@
    "text": "iPhoneユーザーなら、これマジで試してみて！\n「忘年会のお店と行き方を調べて」って言うだけで、\n場所も行き方も全部調べてくれて、\nその情報をそのままカレンダーに残してくれる。\nもういちいちコピペしなくていい😎￼",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Dfv9Xytn7iZ",
-   "views": 157,
+   "views": 158,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -4181,7 +4185,7 @@
    "text": "iPhoneユーザーなら、これマジで試してみて！\n「忘年会のお店と行き方を調べて」って言うだけで、\n場所も行き方も全部調べてくれて、\nその情報をそのままカレンダーに残してくれる。\nもういちいちコピペしなくていい😎",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Dfs6RslHymj",
-   "views": 104,
+   "views": 105,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -4414,20 +4418,6 @@
  ],
  "ig_posts": [],
  "pending": [
-  {
-   "id": "18120341332997281",
-   "user": "trace_tw_gram",
-   "when": "11/15 12:49",
-   "text": "https://apps.apple.com/tw/app/trace-ai-calendar-planner/id6503812022",
-   "link": "https://www.threads.com/@trace_tw_gram/post/Dfv9cVyk-Dy",
-   "account": "daily.life_gram",
-   "project": "trace",
-   "country": "TW",
-   "flag": "🇹🇼",
-   "post": "17978629920157069",
-   "post_text": "iPhone 用戶，這個真的要試試看！",
-   "post_link": "https://www.threads.com/@trace_tw_gram/post/DfvVkmeE1lE"
-  },
   {
    "id": "18138681286638883",
    "user": "trace_tw_gram",

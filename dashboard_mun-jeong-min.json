@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-28T17:03:06.794719+00:00",
+ "generated": "2026-11-29T01:27:20.196830+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -445,22 +445,22 @@
     "hour": {
      "8": {
       "n": 12,
-      "score": 1.17,
+      "score": 1.35,
       "median": 6
      },
      "18": {
-      "n": 7,
-      "score": 0.65,
+      "n": 9,
+      "score": 0.67,
       "median": 3
      },
      "19": {
       "n": 2,
-      "score": 0.97,
+      "score": 0.98,
       "median": 10
      },
      "20": {
-      "n": 2,
-      "score": 0.8,
+      "n": 3,
+      "score": 0.56,
       "median": 3
      },
      "22": {
@@ -472,12 +472,12 @@
     "wday": {
      "화": {
       "n": 9,
-      "score": 0.67,
+      "score": 0.73,
       "median": 4
      },
      "수": {
       "n": 9,
-      "score": 1.2,
+      "score": 1.31,
       "median": 7
      },
      "목": {
@@ -486,15 +486,15 @@
       "median": 5
      },
      "토": {
-      "n": 3,
-      "score": 0.4,
+      "n": 6,
+      "score": 0.46,
       "median": 1
      }
     },
     "media": {
      "CAROUSEL_ALBUM": {
-      "n": 23,
-      "score": 0.77,
+      "n": 26,
+      "score": 0.76,
       "median": 5
      },
      "IMAGE": {
@@ -506,18 +506,23 @@
     "accounts": {
      "appfindsna9": {
       "flag": "US",
-      "posts": 2,
-      "avg": 15,
+      "posts": 3,
+      "avg": 14,
       "max": 19,
       "hours": {
        "8": {
         "n": 1,
-        "score": 0.73,
+        "score": 0.75,
         "median": 11
+       },
+       "18": {
+        "n": 1,
+        "score": 0.95,
+        "median": 14
        },
        "19": {
         "n": 1,
-        "score": 1.27,
+        "score": 1.3,
         "median": 19
        }
       },
@@ -578,44 +583,6 @@
        "label": "저조"
       }
      },
-     "appfinds_id": {
-      "flag": "ID",
-      "posts": 4,
-      "avg": 8,
-      "max": 17,
-      "hours": {
-       "8": {
-        "n": 3,
-        "score": 1.14,
-        "median": 10
-       },
-       "18": {
-        "n": 1,
-        "score": 0.34,
-        "median": 3
-       }
-      },
-      "best_hour": 8,
-      "best_n": 3,
-      "state": "active",
-      "note": "2026-11-18 사용자 지정 A1/A2/A3 발행 요청으로 운영 재개",
-      "until": null,
-      "health": {
-       "n": 4,
-       "last": 5,
-       "recent": [
-        3,
-        16,
-        5
-       ],
-       "base": 7,
-       "approx": 1,
-       "multiple": 0.67,
-       "like_rate": 0.0,
-       "burst": 0.25,
-       "label": "막힘"
-      }
-     },
      "appfinds_ph": {
       "flag": "PH",
       "posts": 4,
@@ -659,6 +626,49 @@
        "label": "막힘"
       }
      },
+     "appfinds_id": {
+      "flag": "ID",
+      "posts": 5,
+      "avg": 7,
+      "max": 17,
+      "hours": {
+       "8": {
+        "n": 3,
+        "score": 1.39,
+        "median": 10
+       },
+       "18": {
+        "n": 1,
+        "score": 0.42,
+        "median": 3
+       },
+       "20": {
+        "n": 1,
+        "score": 0.14,
+        "median": 1
+       }
+      },
+      "best_hour": 8,
+      "best_n": 3,
+      "state": "active",
+      "note": "2026-11-18 사용자 지정 A1/A2/A3 발행 요청으로 운영 재개",
+      "until": null,
+      "health": {
+       "n": 4,
+       "last": 5,
+       "recent": [
+        3,
+        16,
+        5
+       ],
+       "base": 7,
+       "approx": 1,
+       "multiple": 0.67,
+       "like_rate": 0.0,
+       "burst": 0.25,
+       "label": "막힘"
+      }
+     },
      "appfinds_my": {
       "flag": "MY",
       "posts": 3,
@@ -667,18 +677,18 @@
       "hours": {
        "8": {
         "n": 1,
-        "score": 1.4,
+        "score": 1.31,
         "median": 7
        },
        "18": {
         "n": 1,
-        "score": 1.2,
+        "score": 1.12,
         "median": 6
        },
        "20": {
         "n": 1,
-        "score": 0.4,
-        "median": 2
+        "score": 0.56,
+        "median": 3
        }
       },
       "best_hour": 8,
@@ -742,23 +752,23 @@
      },
      "appfindsuk8": {
       "flag": "GB",
-      "posts": 3,
-      "avg": 3,
+      "posts": 4,
+      "avg": 2,
       "max": 4,
       "hours": {
        "8": {
         "n": 1,
-        "score": 1.2,
+        "score": 1.45,
         "median": 4
        },
        "18": {
-        "n": 1,
-        "score": 0.6,
-        "median": 2
+        "n": 2,
+        "score": 0.55,
+        "median": 1
        },
        "20": {
         "n": 1,
-        "score": 1.2,
+        "score": 1.45,
         "median": 4
        }
       },
@@ -2063,38 +2073,6 @@
    "done": []
   },
   {
-   "account": "appfindsuk8",
-   "project": "trace",
-   "country": "GB",
-   "flag": "🇬🇧",
-   "utc": "2026-11-28T18:30:00+00:00",
-   "local": "2026-11-28 18:30",
-   "text": "Anyone with an iPhone\ntry this just once!\nsince I started using it, I genuinely don't forget anything ✨\n---\nmedia: -\nThis is the app\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_gb_appfindsuk8&mt=8",
-   "media": [
-    "trace/x1128/9606_A_en-AU.png",
-    "trace/x1128/9606_F_en-AU.png",
-    "trace/x1128/9606_E_en-AU.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
-   "account": "appfindsna9",
-   "project": "trace",
-   "country": "US",
-   "flag": "🇺🇸",
-   "utc": "2026-11-28T23:00:00+00:00",
-   "local": "2026-11-28 18:00",
-   "text": "Hey, iPhone people\ntry this just once!\never since I started using it, I honestly don't forget anything ✨\n---\nmedia: -\nThis is the app\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_us_appfindsna9&mt=8",
-   "media": [
-    "trace/x1128/cat_A_en-US.png",
-    "trace/x1128/cat_F_en-US.png",
-    "trace/x1128/cat_E_en-US.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
    "account": "appfinds_anz",
    "project": "trace",
    "country": "AU",
@@ -2488,7 +2466,7 @@
    "account": "appfindsuk8",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-12",
+   "until": "2026-12-13",
    "reason": "48시간 조회수 100 미만 3회 연속 (4, 2, 4)"
   }
  ],
@@ -2504,6 +2482,50 @@
  ],
  "hits": [],
  "posts": [
+  {
+   "id": "17977693290179425",
+   "account": "appfindsna9",
+   "project": "trace",
+   "country": "US",
+   "flag": "🇺🇸",
+   "utc": "2026-11-28T23:02:36+00:00",
+   "date": "2026-11-28",
+   "local": "11/28 18:02",
+   "text": "Hey, iPhone people\ntry this just once!\never since I started using it, I honestly don't forget anything ✨",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@appfindsna9/post/DgTY5lnIE-4",
+   "views": 14,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "18086744777378056",
+   "account": "appfindsuk8",
+   "project": "trace",
+   "country": "GB",
+   "flag": "🇬🇧",
+   "utc": "2026-11-28T18:32:58+00:00",
+   "date": "2026-11-28",
+   "local": "11/28 18:32",
+   "text": "Anyone with an iPhone\ntry this just once!\nsince I started using it, I genuinely don't forget anything ✨",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@appfindsuk8/post/DgS6CuklPe5",
+   "views": 1,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
   {
    "id": "18117190238058545",
    "account": "appfinds_ph",
@@ -2538,7 +2560,7 @@
    "text": "Sejak tampil di lock screen, sekarang aku nggak pernah lupa tugas lagi",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@appfinds_id/post/DgSXqryFR-d",
-   "views": 0,
+   "views": 1,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -2560,7 +2582,7 @@
    "text": "Sejak letak kat lock screen\ntak pernah lupa apa nak buat dah",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@appfinds_my/post/DgSQ2ooEaOD",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
