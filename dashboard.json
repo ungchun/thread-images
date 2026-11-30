@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T22:46:30.433560+00:00",
+ "generated": "2026-11-30T08:42:31.079267+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -335,9 +335,9 @@
      "kr": "야, 아이폰 쓰는 사람들\n이거 진짜 한 번만 써봐!\n쓰고 나서는 진짜 뭘 까먹는 일이 없어졌어 💕",
      "note": "도라에몽 2장. 09/16 세트와 본문 동일 — 같은 계정 재발행이라 09/22 R04 사례(84,459→514)와 같은 조건.",
      "posts": 1,
-     "views": 47,
+     "views": 48,
      "likes": 2,
-     "median": 47,
+     "median": 48,
      "score": 1.04,
      "sample": 1,
      "er_score": null,
@@ -345,7 +345,7 @@
      "variants": {
       "새API": {
        "posts": 1,
-       "median": 47,
+       "median": 48,
        "score": 1.04,
        "sample": 1,
        "er_score": null,
@@ -458,14 +458,19 @@
       "median": 7
      },
      "8": {
-      "n": 5,
-      "score": 0.96,
-      "median": 70
+      "n": 6,
+      "score": 0.94,
+      "median": 38
+     },
+     "9": {
+      "n": 1,
+      "score": 0.14,
+      "median": 9
      },
      "10": {
       "n": 1,
-      "score": 0.41,
-      "median": 11
+      "score": 0.52,
+      "median": 12
      },
      "11": {
       "n": 2,
@@ -479,17 +484,17 @@
      },
      "13": {
       "n": 5,
-      "score": 0.55,
+      "score": 0.6,
       "median": 34
      },
      "14": {
       "n": 3,
-      "score": 0.94,
+      "score": 1.0,
       "median": 9
      },
      "17": {
       "n": 2,
-      "score": 0.53,
+      "score": 0.5,
       "median": 6
      },
      "18": {
@@ -499,34 +504,39 @@
      },
      "19": {
       "n": 23,
-      "score": 0.8,
+      "score": 0.75,
       "median": 7
      },
      "20": {
       "n": 12,
-      "score": 0.91,
+      "score": 0.9,
       "median": 8
      },
      "21": {
       "n": 3,
-      "score": 1.65,
-      "median": 44
+      "score": 2.09,
+      "median": 48
      },
      "22": {
       "n": 1,
-      "score": 0.52,
+      "score": 0.44,
       "median": 5
      },
      "23": {
       "n": 1,
-      "score": 0.15,
-      "median": 13
+      "score": 0.16,
+      "median": 14
      }
     },
     "wday": {
+     "월": {
+      "n": 2,
+      "score": 0.2,
+      "median": 7
+     },
      "화": {
       "n": 22,
-      "score": 0.95,
+      "score": 0.98,
       "median": 12
      },
      "수": {
@@ -541,20 +551,20 @@
      },
      "토": {
       "n": 21,
-      "score": 1.0,
-      "median": 11
+      "score": 1.13,
+      "median": 12
      },
      "일": {
       "n": 3,
-      "score": 1.34,
+      "score": 1.56,
       "median": 98
      }
     },
     "media": {
      "CAROUSEL_ALBUM": {
-      "n": 66,
-      "score": 0.94,
-      "median": 10
+      "n": 68,
+      "score": 0.83,
+      "median": 9
      },
      "IMAGE": {
       "n": 5,
@@ -566,33 +576,33 @@
      "pim.pm_02": {
       "flag": "TH",
       "posts": 5,
-      "avg": 86,
-      "max": 305,
+      "avg": 87,
+      "max": 306,
       "hours": {
        "8": {
         "n": 1,
-        "score": 3.55,
-        "median": 305
+        "score": 3.52,
+        "median": 306
        },
        "13": {
         "n": 1,
         "score": 0.55,
-        "median": 47
+        "median": 48
        },
        "19": {
         "n": 1,
-        "score": 0.52,
-        "median": 45
+        "score": 0.53,
+        "median": 46
        },
        "20": {
         "n": 1,
-        "score": 0.23,
-        "median": 20
+        "score": 0.24,
+        "median": 21
        },
        "23": {
         "n": 1,
-        "score": 0.15,
-        "median": 13
+        "score": 0.16,
+        "median": 14
        }
       },
       "best_hour": 8,
@@ -618,28 +628,33 @@
      },
      "ashgrey._02": {
       "flag": "VN",
-      "posts": 5,
-      "avg": 73,
+      "posts": 6,
+      "avg": 62,
       "max": 148,
       "hours": {
        "8": {
         "n": 2,
-        "score": 1.15,
+        "score": 1.34,
         "median": 84
+       },
+       "9": {
+        "n": 1,
+        "score": 0.14,
+        "median": 9
        },
        "13": {
         "n": 1,
-        "score": 0.49,
-        "median": 36
+        "score": 0.6,
+        "median": 38
        },
        "18": {
         "n": 1,
-        "score": 0.18,
+        "score": 0.21,
         "median": 13
        },
        "20": {
         "n": 1,
-        "score": 2.03,
+        "score": 2.36,
         "median": 148
        }
       },
@@ -649,18 +664,18 @@
       "note": "최대 도달. 오전 8시가 압도적(42만~118만), 저녁은 3천대",
       "until": null,
       "health": {
-       "n": 4,
-       "last": 148,
+       "n": 5,
+       "last": 71,
        "recent": [
-        95,
         27,
-        148
+        148,
+        71
        ],
-       "base": 61,
+       "base": 71,
        "approx": 0,
-       "multiple": 2.43,
-       "like_rate": 0.72,
-       "burst": 0.25,
+       "multiple": 1.0,
+       "like_rate": 0.57,
+       "burst": 0.2,
        "label": "저조"
       }
      },
@@ -747,23 +762,23 @@
      "mae.dw_04": {
       "flag": "US",
       "posts": 3,
-      "avg": 32,
-      "max": 69,
+      "avg": 33,
+      "max": 70,
       "hours": {
        "12": {
         "n": 1,
-        "score": 0.43,
+        "score": 0.42,
         "median": 14
        },
        "19": {
         "n": 1,
-        "score": 0.46,
+        "score": 0.45,
         "median": 15
        },
        "21": {
         "n": 1,
-        "score": 2.11,
-        "median": 69
+        "score": 2.12,
+        "median": 70
        }
       },
       "best_hour": 21,
@@ -786,68 +801,26 @@
        "label": "저조"
       }
      },
-     "mint.le_06": {
-      "flag": "VN",
-      "posts": 3,
-      "avg": 26,
-      "max": 44,
-      "hours": {
-       "10": {
-        "n": 1,
-        "score": 0.41,
-        "median": 11
-       },
-       "14": {
-        "n": 1,
-        "score": 0.94,
-        "median": 25
-       },
-       "21": {
-        "n": 1,
-        "score": 1.65,
-        "median": 44
-       }
-      },
-      "best_hour": 21,
-      "best_n": 1,
-      "state": "active",
-      "note": "",
-      "until": null,
-      "health": {
-       "n": 2,
-       "last": 43,
-       "recent": [
-        25,
-        43
-       ],
-       "base": 34,
-       "approx": 0,
-       "multiple": 1.26,
-       "like_rate": 0.0,
-       "burst": 0.0,
-       "label": "저조"
-      }
-     },
      "ivy_.k09": {
       "flag": "US",
       "posts": 4,
-      "avg": 25,
-      "max": 37,
+      "avg": 26,
+      "max": 40,
       "hours": {
        "18": {
         "n": 1,
-        "score": 1.07,
+        "score": 1.04,
         "median": 27
        },
        "19": {
         "n": 2,
-        "score": 0.73,
+        "score": 0.71,
         "median": 18
        },
        "20": {
         "n": 1,
-        "score": 1.47,
-        "median": 37
+        "score": 1.54,
+        "median": 40
        }
       },
       "best_hour": 20,
@@ -866,6 +839,54 @@
        "base": 26,
        "approx": 0,
        "multiple": 0.31,
+       "like_rate": 0.0,
+       "burst": 0.0,
+       "label": "막힘"
+      }
+     },
+     "mint.le_06": {
+      "flag": "VN",
+      "posts": 4,
+      "avg": 23,
+      "max": 48,
+      "hours": {
+       "8": {
+        "n": 1,
+        "score": 0.26,
+        "median": 6
+       },
+       "10": {
+        "n": 1,
+        "score": 0.52,
+        "median": 12
+       },
+       "14": {
+        "n": 1,
+        "score": 1.13,
+        "median": 26
+       },
+       "21": {
+        "n": 1,
+        "score": 2.09,
+        "median": 48
+       }
+      },
+      "best_hour": 21,
+      "best_n": 1,
+      "state": "active",
+      "note": "",
+      "until": null,
+      "health": {
+       "n": 3,
+       "last": 12,
+       "recent": [
+        25,
+        43,
+        12
+       ],
+       "base": 25,
+       "approx": 0,
+       "multiple": 0.48,
        "like_rate": 0.0,
        "burst": 0.0,
        "label": "막힘"
@@ -986,6 +1007,59 @@
        "label": "저조"
       }
      },
+     "rara.2k_": {
+      "flag": "ID",
+      "posts": 5,
+      "avg": 11,
+      "max": 38,
+      "hours": {
+       "8": {
+        "n": 1,
+        "score": 0.09,
+        "median": 1
+       },
+       "14": {
+        "n": 1,
+        "score": 0.79,
+        "median": 9
+       },
+       "17": {
+        "n": 1,
+        "score": 0.35,
+        "median": 4
+       },
+       "19": {
+        "n": 1,
+        "score": 3.33,
+        "median": 38
+       },
+       "22": {
+        "n": 1,
+        "score": 0.44,
+        "median": 5
+       }
+      },
+      "best_hour": 19,
+      "best_n": 1,
+      "state": "active",
+      "note": "인도네시아. 9/7 합류. 앱 현지화 미완",
+      "until": null,
+      "health": {
+       "n": 4,
+       "last": 5,
+       "recent": [
+        1,
+        9,
+        5
+       ],
+       "base": 6,
+       "approx": 0,
+       "multiple": 0.83,
+       "like_rate": 4.55,
+       "burst": 0.0,
+       "label": "막힘"
+      }
+     },
      "nur.aina_04": {
       "flag": "MY",
       "posts": 3,
@@ -1026,59 +1100,6 @@
        "like_rate": 0.0,
        "burst": 0.5,
        "label": "저조"
-      }
-     },
-     "rara.2k_": {
-      "flag": "ID",
-      "posts": 5,
-      "avg": 9,
-      "max": 29,
-      "hours": {
-       "8": {
-        "n": 1,
-        "score": 0.1,
-        "median": 1
-       },
-       "14": {
-        "n": 1,
-        "score": 0.94,
-        "median": 9
-       },
-       "17": {
-        "n": 1,
-        "score": 0.42,
-        "median": 4
-       },
-       "19": {
-        "n": 1,
-        "score": 3.02,
-        "median": 29
-       },
-       "22": {
-        "n": 1,
-        "score": 0.52,
-        "median": 5
-       }
-      },
-      "best_hour": 19,
-      "best_n": 1,
-      "state": "active",
-      "note": "인도네시아. 9/7 합류. 앱 현지화 미완",
-      "until": null,
-      "health": {
-       "n": 4,
-       "last": 5,
-       "recent": [
-        1,
-        9,
-        5
-       ],
-       "base": 6,
-       "approx": 0,
-       "multiple": 0.83,
-       "like_rate": 4.55,
-       "burst": 0.0,
-       "label": "막힘"
       }
      },
      "inkling01": {
@@ -1293,6 +1314,43 @@
        "label": "저조"
       }
      },
+     "o2ndot": {
+      "flag": "FR",
+      "posts": 3,
+      "avg": 2,
+      "max": 4,
+      "hours": {
+       "19": {
+        "n": 2,
+        "score": 1.12,
+        "median": 3
+       },
+       "20": {
+        "n": 1,
+        "score": 0.75,
+        "median": 2
+       }
+      },
+      "best_hour": 19,
+      "best_n": 2,
+      "state": "active",
+      "note": "2026-11-24 오너 지정 트레이스 홍보(x1124) 발행 요청으로 운영 재개",
+      "until": null,
+      "health": {
+       "n": 2,
+       "last": 2,
+       "recent": [
+        2,
+        2
+       ],
+       "base": 2,
+       "approx": 0,
+       "multiple": 1.0,
+       "like_rate": 0.0,
+       "burst": 0.0,
+       "label": "저조"
+      }
+     },
      "dot2day_": {
       "flag": "DE",
       "posts": 3,
@@ -1323,43 +1381,6 @@
         3
        ],
        "base": 3,
-       "approx": 0,
-       "multiple": 1.0,
-       "like_rate": 0.0,
-       "burst": 0.0,
-       "label": "저조"
-      }
-     },
-     "o2ndot": {
-      "flag": "FR",
-      "posts": 3,
-      "avg": 2,
-      "max": 3,
-      "hours": {
-       "19": {
-        "n": 2,
-        "score": 1.07,
-        "median": 2
-       },
-       "20": {
-        "n": 1,
-        "score": 0.86,
-        "median": 2
-       }
-      },
-      "best_hour": 19,
-      "best_n": 2,
-      "state": "active",
-      "note": "2026-11-24 오너 지정 트레이스 홍보(x1124) 발행 요청으로 운영 재개",
-      "until": null,
-      "health": {
-       "n": 2,
-       "last": 2,
-       "recent": [
-        2,
-        2
-       ],
-       "base": 2,
        "approx": 0,
        "multiple": 1.0,
        "like_rate": 0.0,
@@ -2471,44 +2492,12 @@
  "window_days": 30,
  "scheduled": [
   {
-   "account": "mint.le_06",
-   "project": "trace",
-   "country": "VN",
-   "flag": "🇻🇳",
-   "utc": "2026-11-30T01:30:00+00:00",
-   "local": "2026-11-30 08:30",
-   "text": "mấy bạn dùng iPhone ơi\ncái này phải cài liền nha!\nviệc cần làm hiện trên màn hình khóa, hết quên luôn 💕\n---\nmedia: -\nChính là app này\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_vn_mint.le_06&mt=8",
-   "media": [
-    "trace/x1128/9612_A_vi-VN.png",
-    "trace/x1128/9612_F_vi-VN.png",
-    "trace/x1128/9612_E_vi-VN.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
-   "account": "ashgrey._02",
-   "project": "trace",
-   "country": "VN",
-   "flag": "🇻🇳",
-   "utc": "2026-11-30T02:30:00+00:00",
-   "local": "2026-11-30 09:30",
-   "text": "ủa… sao không ai nói là có thể đưa nguyên lịch trình lên màn hình khóa vậy??!!\n---\nmedia: -\nChính là app này\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_vn_ashgrey._02&mt=8",
-   "media": [
-    "trace/x1128/9611_A_vi-VN.png",
-    "trace/x1128/9611_F_vi-VN.png",
-    "trace/x1128/9611_E_vi-VN.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
    "account": "elle__jm",
    "project": "trace",
    "country": "AU",
    "flag": "🇦🇺",
-   "utc": "2026-11-30T08:30:00+00:00",
-   "local": "2026-11-30 19:30",
+   "utc": "2026-11-30T08:56:31.362074+00:00",
+   "local": "2026-11-30 19:56",
    "text": "hang on… why did no one tell me\nyou can put your entire schedule on the lock screen??!!\n---\nmedia: -\nThis is the app\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_au_elle__jm&mt=8",
    "media": [
     "trace/x1128/9611_A_en-AU.png",
@@ -2516,7 +2505,10 @@
     "trace/x1128/9611_E_en-AU.png"
    ],
    "ig": [],
-   "done": []
+   "done": [
+    "reply-threads:17998042067900669",
+    "threads"
+   ]
   },
   {
    "account": "inkling01",
@@ -3240,18 +3232,18 @@
    "until": null
   },
   "ashgrey._02": {
-   "n": 4,
-   "last": 148,
+   "n": 5,
+   "last": 71,
    "recent": [
-    95,
     27,
-    148
+    148,
+    71
    ],
-   "base": 61,
+   "base": 71,
    "approx": 0,
-   "multiple": 2.43,
-   "like_rate": 0.72,
-   "burst": 0.25,
+   "multiple": 1.0,
+   "like_rate": 0.57,
+   "burst": 0.2,
    "label": "저조",
    "state": "active",
    "until": null
@@ -3452,18 +3444,19 @@
    "until": null
   },
   "mint.le_06": {
-   "n": 2,
-   "last": 43,
+   "n": 3,
+   "last": 12,
    "recent": [
     25,
-    43
+    43,
+    12
    ],
-   "base": 34,
+   "base": 25,
    "approx": 0,
-   "multiple": 1.26,
+   "multiple": 0.48,
    "like_rate": 0.0,
    "burst": 0.0,
-   "label": "저조",
+   "label": "막힘",
    "state": "active",
    "until": null
   },
@@ -3601,8 +3594,15 @@
    "account": "ivy_.k09",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-13",
+   "until": "2026-12-14",
    "reason": "48시간 조회수 100 미만 3회 연속 (26, 29, 8)"
+  },
+  {
+   "account": "mint.le_06",
+   "from": "active",
+   "to": "rest",
+   "until": "2026-12-14",
+   "reason": "48시간 조회수 100 미만 3회 연속 (25, 43, 12)"
   },
   {
    "account": "rara.2k_",
@@ -3641,6 +3641,72 @@
  "hits": [],
  "posts": [
   {
+   "id": "17998042067900669",
+   "account": "elle__jm",
+   "project": "trace",
+   "country": "AU",
+   "flag": "🇦🇺",
+   "utc": "2026-11-30T08:32:20+00:00",
+   "date": "2026-11-30",
+   "local": "11/30 19:32",
+   "text": "hang on… why did no one tell me\nyou can put your entire schedule on the lock screen??!!",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@elle__jm/post/DgW-5Y0nNm3",
+   "views": 0,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "18358309834269336",
+   "account": "ashgrey._02",
+   "project": "trace",
+   "country": "VN",
+   "flag": "🇻🇳",
+   "utc": "2026-11-30T02:32:10+00:00",
+   "date": "2026-11-30",
+   "local": "11/30 09:32",
+   "text": "ủa… sao không ai nói là có thể đưa nguyên lịch trình lên màn hình khóa vậy??!!",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@ashgrey._02/post/DgWVsJEEQOd",
+   "views": 9,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "18117354422155923",
+   "account": "mint.le_06",
+   "project": "trace",
+   "country": "VN",
+   "flag": "🇻🇳",
+   "utc": "2026-11-30T01:32:15+00:00",
+   "date": "2026-11-30",
+   "local": "11/30 08:32",
+   "text": "mấy bạn dùng iPhone ơi\ncái này phải cài liền nha!\nviệc cần làm hiện trên màn hình khóa, hết quên luôn 💕",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@mint.le_06/post/DgWO0tljJRj",
+   "views": 6,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
    "id": "18000722457112818",
    "account": "ivy_.k09",
    "project": "trace",
@@ -3652,7 +3718,7 @@
    "text": "ever since I put it on my lock screen\nI haven't forgotten a single to-do",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@ivy_.k09/post/DgT7M2AjesI",
-   "views": 37,
+   "views": 40,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3674,7 +3740,7 @@
    "text": "been using an iPhone for 10 years\nand only just found out it can do this…\nthis is unreal😳",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@mae.dw_04/post/DgTth-yDrR1",
-   "views": 69,
+   "views": 70,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3762,7 +3828,7 @@
    "text": "Coucou les utilisateurs d'iPhone\nessayez ça au moins une fois !\ndepuis que je l'utilise, je n'oublie plus rien ✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@o2ndot/post/DgS2pA4GgiG",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3894,7 +3960,7 @@
    "text": "นี่ คนที่ใช้ iPhone\nลองอันนี้ดูสักครั้งนะ!\nพอใช้แล้ว ไม่ลืมอะไรอีกเลยจริง ๆ💕",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@pim.pm_02/post/DgSUQlwG5-R",
-   "views": 20,
+   "views": 21,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -4114,7 +4180,7 @@
    "text": "từ hồi để lên màn hình khóa\nchưa quên việc gì luôn á",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@mint.le_06/post/DgRPiv2DkLo",
-   "views": 11,
+   "views": 12,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -4136,7 +4202,7 @@
    "text": "mấy bạn dùng iPhone ơi\ncái này phải cài liền nha!\nviệc cần làm hiện trên màn hình khóa, hết quên luôn 💕",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@ashgrey._02/post/DgRB2vqDAbC",
-   "views": 70,
+   "views": 71,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -4378,7 +4444,7 @@
    "text": "ดูทั้งเดือนธันวาคมบน Mac แล้ว ปลายปีไม่น่ากลัวเท่าไหร่แล้ว",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@pim.pm_02/post/DgK93ljFcF-",
-   "views": 13,
+   "views": 14,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -4444,13 +4510,13 @@
    "text": "Lên lịch tháng 12 trên iPad xong, màn hình khóa điện thoại cũng hiện luôn",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@mint.le_06/post/DgKsuX2oeDG",
-   "views": 44,
+   "views": 48,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 0,
+   "clicks": 1,
    "round": null,
    "variant": null
   },
@@ -4884,7 +4950,7 @@
    "text": "Ai xài iPhone ơi\nthử cái này liền đi nha!\nTừ hồi dùng, mình chẳng quên gì nữa luôn ✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@mint.le_06/post/DgHbPdlFbSX",
-   "views": 25,
+   "views": 26,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -4928,7 +4994,7 @@
    "text": "นี่ คนที่ใช้ iPhone\nต้องลองอันนี้จริง ๆ นะ!\nพอใช้แล้ว ไม่ลืมอะไรอีกเลยจริง ๆ💕",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@pim.pm_02/post/DgHUYddkWX7",
-   "views": 47,
+   "views": 48,
    "likes": 2,
    "replies": 1,
    "reposts": 1,
@@ -4950,7 +5016,7 @@
    "text": "Này, ai đang dùng iPhone\nnhất định phải thử cái này!\nDùng rồi là thật sự không quên việc gì nữa ✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@ashgrey._02/post/DgHQ9yhjp6s",
-   "views": 36,
+   "views": 38,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -5148,7 +5214,7 @@
    "text": "ฟีเจอร์ที่หลายคนพิสูจน์แล้วว่าได้ผล! \nใครใช้ iPhone ต้องลอง! \nรับรองว่าไม่มีวันลืมอีกแน่นอน! ✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@pim.pm_02/post/DgBmOH0D_S3",
-   "views": 305,
+   "views": 306,
    "likes": 1,
    "replies": 1,
    "reposts": 0,
@@ -5214,7 +5280,7 @@
    "text": "Wallpaper Natal bikinan AI ini gemes banget 🐶🐱\n\nBuat pribadi bebas save aja ya 🥰\n\nAku coba bikin anjing & kucing\npakai syal merah di malam bersalju 🎄\n\nAda yang mau bikin versi anabul sendiri?\nKalau banyak yang mau,\nnanti aku share prompt-nya 🫶",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@rara.2k_/post/Df4gy69FmTY",
-   "views": 29,
+   "views": 38,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -5236,7 +5302,7 @@
    "text": "วอลเปเปอร์คริสต์มาสที่ทำจาก AI น่ารักเกินไปแล้ว 🐶🐱\n\nใช้ส่วนตัวเซฟไปได้เลยนะ 🥰\n\nลองทำน้องหมาน้องแมวพันผ้าพันคอสีแดง\nท่ามกลางคืนหิมะตก 🎄\n\nใครอยากทำให้น้องที่บ้านบ้างยกมือ 🙋\nถ้ามีคนอยากได้เยอะ\nเดี๋ยวแจกพรอมต์ให้เลย 🫶",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@pim.pm_02/post/Df4dYm-lZSb",
-   "views": 45,
+   "views": 46,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -5344,7 +5410,7 @@
   "beatriz03._a 인스타: HTTP Error 400: Bad Request",
   "daily03dew 인스타: HTTP Error 400: Bad Request",
   "dot2day_ 인스타: HTTP Error 400: Bad Request",
-  "elif.dm_05 게시물: 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 09-Nov-26 23:07:08 PST. The current time is Sunday, 29-Nov-26 14:44:52 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AbgCUzI95W3kJvAvuORth6K\"}}",
+  "elif.dm_05 게시물: 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 09-Nov-26 23:07:08 PST. The current time is Monday, 30-Nov-26 00:40:58 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AdOfd8atvE4xeXAAYAKIGAQ\"}}",
   "elle__jm 인스타: HTTP Error 400: Bad Request",
   "kai_.03b 인스타: HTTP Error 400: Bad Request",
   "lune__v34 인스타: HTTP Error 400: Bad Request",

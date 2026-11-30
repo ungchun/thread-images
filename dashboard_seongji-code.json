@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-29T22:47:43.968923+00:00",
+ "generated": "2026-11-30T08:43:27.790297+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -444,9 +444,9 @@
    "insights": {
     "hour": {
      "7": {
-      "n": 2,
-      "score": 0.35,
-      "median": 384
+      "n": 3,
+      "score": 0.39,
+      "median": 140
      },
      "8": {
       "n": 6,
@@ -455,7 +455,7 @@
      },
      "9": {
       "n": 3,
-      "score": 0.34,
+      "score": 0.59,
       "median": 105
      },
      "10": {
@@ -486,7 +486,7 @@
      "16": {
       "n": 2,
       "score": 0.64,
-      "median": 514
+      "median": 516
      },
      "17": {
       "n": 4,
@@ -526,9 +526,9 @@
     },
     "wday": {
      "월": {
-      "n": 2,
-      "score": 2.26,
-      "median": 903
+      "n": 3,
+      "score": 0.4,
+      "median": 441
      },
      "화": {
       "n": 1,
@@ -548,7 +548,7 @@
      "금": {
       "n": 3,
       "score": 0.16,
-      "median": 123
+      "median": 124
      },
      "토": {
       "n": 15,
@@ -563,9 +563,9 @@
     },
     "media": {
      "CAROUSEL_ALBUM": {
-      "n": 36,
-      "score": 0.7,
-      "median": 50
+      "n": 37,
+      "score": 0.69,
+      "median": 48
      },
      "IMAGE": {
       "n": 8,
@@ -575,25 +575,25 @@
      "TEXT_POST": {
       "n": 2,
       "score": 0.51,
-      "median": 473
+      "median": 474
      }
     },
     "accounts": {
      "daily.life_gram": {
       "flag": "TW",
       "posts": 13,
-      "avg": 1092,
-      "max": 8517,
+      "avg": 1093,
+      "max": 8521,
       "hours": {
        "7": {
         "n": 2,
         "score": 0.35,
-        "median": 384
+        "median": 385
        },
        "8": {
         "n": 2,
         "score": 4.0,
-        "median": 4372
+        "median": 4374
        },
        "9": {
         "n": 1,
@@ -613,12 +613,12 @@
        "16": {
         "n": 1,
         "score": 0.8,
-        "median": 869
+        "median": 871
        },
        "17": {
         "n": 3,
         "score": 0.11,
-        "median": 123
+        "median": 124
        },
        "19": {
         "n": 1,
@@ -665,7 +665,7 @@
        },
        "9": {
         "n": 1,
-        "score": 0.32,
+        "score": 0.31,
         "median": 105
        },
        "10": {
@@ -686,7 +686,7 @@
        "16": {
         "n": 1,
         "score": 0.48,
-        "median": 160
+        "median": 161
        },
        "18": {
         "n": 2,
@@ -695,8 +695,8 @@
        },
        "19": {
         "n": 1,
-        "score": 4.12,
-        "median": 1372
+        "score": 4.13,
+        "median": 1376
        },
        "20": {
         "n": 1,
@@ -841,13 +841,13 @@
       "hours": {
        "10": {
         "n": 1,
-        "score": 1.71,
+        "score": 1.67,
         "median": 36
        },
        "20": {
         "n": 1,
-        "score": 0.29,
-        "median": 6
+        "score": 0.33,
+        "median": 7
        }
       },
       "best_hour": 10,
@@ -905,48 +905,6 @@
        "label": "저조"
       }
      },
-     "linh.ngx_02": {
-      "flag": "VN",
-      "posts": 3,
-      "avg": 11,
-      "max": 30,
-      "hours": {
-       "8": {
-        "n": 1,
-        "score": 2.57,
-        "median": 30
-       },
-       "9": {
-        "n": 1,
-        "score": 0.34,
-        "median": 4
-       },
-       "19": {
-        "n": 1,
-        "score": 0.09,
-        "median": 1
-       }
-      },
-      "best_hour": 8,
-      "best_n": 1,
-      "state": "active",
-      "note": "",
-      "until": null,
-      "health": {
-       "n": 2,
-       "last": 1,
-       "recent": [
-        30,
-        1
-       ],
-       "base": 15,
-       "approx": 0,
-       "multiple": 0.06,
-       "like_rate": 0.0,
-       "burst": 0.0,
-       "label": "저조"
-      }
-     },
      "claire.mw_02": {
       "flag": "US",
       "posts": 2,
@@ -981,6 +939,54 @@
        "like_rate": 0.0,
        "burst": 0.0,
        "label": "저조"
+      }
+     },
+     "linh.ngx_02": {
+      "flag": "VN",
+      "posts": 4,
+      "avg": 10,
+      "max": 30,
+      "hours": {
+       "7": {
+        "n": 1,
+        "score": 0.39,
+        "median": 4
+       },
+       "8": {
+        "n": 1,
+        "score": 2.93,
+        "median": 30
+       },
+       "9": {
+        "n": 1,
+        "score": 0.59,
+        "median": 6
+       },
+       "19": {
+        "n": 1,
+        "score": 0.1,
+        "median": 1
+       }
+      },
+      "best_hour": 8,
+      "best_n": 1,
+      "state": "active",
+      "note": "",
+      "until": null,
+      "health": {
+       "n": 3,
+       "last": 6,
+       "recent": [
+        30,
+        1,
+        6
+       ],
+       "base": 6,
+       "approx": 0,
+       "multiple": 1.0,
+       "like_rate": 0.0,
+       "burst": 0.33,
+       "label": "막힘"
       }
      },
      "seoyn.k_97": {
@@ -2314,22 +2320,6 @@
    ]
   },
   {
-   "account": "linh.ngx_02",
-   "project": "trace",
-   "country": "VN",
-   "flag": "🇻🇳",
-   "utc": "2026-11-30T00:30:00+00:00",
-   "local": "2026-11-30 07:30",
-   "text": "từ hồi để lên màn hình khóa\nchưa quên việc gì luôn á\n---\nmedia: -\nChính là app này\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_vn_linh.ngx_02&mt=8",
-   "media": [
-    "trace/x1128/cat_A_vi-VN.png",
-    "trace/x1128/cat_F_vi-VN.png",
-    "trace/x1128/cat_E_vi-VN.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
    "account": "aisyah.zr_05",
    "project": "trace",
    "country": "MY",
@@ -2782,18 +2772,19 @@
    "until": null
   },
   "linh.ngx_02": {
-   "n": 2,
-   "last": 1,
+   "n": 3,
+   "last": 6,
    "recent": [
     30,
-    1
+    1,
+    6
    ],
-   "base": 15,
+   "base": 6,
    "approx": 0,
-   "multiple": 0.06,
+   "multiple": 1.0,
    "like_rate": 0.0,
-   "burst": 0.0,
-   "label": "저조",
+   "burst": 0.33,
+   "label": "막힘",
    "state": "active",
    "until": null
   },
@@ -2879,6 +2870,13 @@
    "from": "rest",
    "to": "paused",
    "reason": "복귀 테스트 2건 모두 500 미만 (89, 84)"
+  },
+  {
+   "account": "linh.ngx_02",
+   "from": "active",
+   "to": "rest",
+   "until": "2026-12-14",
+   "reason": "48시간 조회수 100 미만 3회 연속 (30, 1, 6)"
   }
  ],
  "violations": [
@@ -3241,14 +3239,36 @@
    "country": "TW",
    "project": "trace",
    "utc": "2026-11-16T09:29:22+00:00",
-   "views": 435,
-   "likes": 134,
+   "views": 441,
+   "likes": 136,
    "reposts": 0,
    "text": "拯救 P 人的 4 款 App 🫠\n不用計畫、不用自律，丟給它們就好\n介紹跟連結放留言 👇 你們 P 人都靠什麼活下來的？",
    "link": "https://www.threads.com/@trace_tw_gram/post/DfzCT5Rk7qA"
   }
  ],
  "posts": [
+  {
+   "id": "18121597804786603",
+   "account": "linh.ngx_02",
+   "project": "trace",
+   "country": "VN",
+   "flag": "🇻🇳",
+   "utc": "2026-11-30T00:32:43+00:00",
+   "date": "2026-11-30",
+   "local": "11/30 07:32",
+   "text": "từ hồi để lên màn hình khóa\nchưa quên việc gì luôn á",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@linh.ngx_02/post/DgWIAi0iW1E",
+   "views": 4,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
   {
    "id": "18123124201972637",
    "account": "claire.mw_02",
@@ -3393,7 +3413,7 @@
    "text": "teka… bakit walang nagsabi\nna pwede palang ilagay lahat ng schedule sa lock screen??!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@bea.cruz_03/post/DgSQ48lES4n",
-   "views": 6,
+   "views": 7,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3481,7 +3501,7 @@
    "text": "ủa… sao không ai nói là có thể đưa nguyên lịch trình lên màn hình khóa vậy??!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@linh.ngx_02/post/DgRIrD6kXdR",
-   "views": 4,
+   "views": 6,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3745,13 +3765,13 @@
    "text": "ロック画面にキティちゃんのメモ帳を置いて使ってる♡\n可愛すぎて、何でもかんでも書き込みたくなる…▓",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@aoi_1124_gram/post/DgFHmoPn6_z",
-   "views": 1372,
+   "views": 1376,
    "likes": 13,
    "replies": 3,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 24,
+   "clicks": 26,
    "round": null,
    "variant": null
   },
@@ -3767,7 +3787,7 @@
    "text": "▓▓▓",
    "kind": "TEXT_POST",
    "link": "https://www.threads.com/@trace_tw_gram/post/DgCarF1kzT_",
-   "views": 869,
+   "views": 871,
    "likes": 55,
    "replies": 0,
    "reposts": 0,
@@ -3789,13 +3809,13 @@
    "text": "用 iPhone 的大家！\n你們都用哪個行事曆 App 啊？👀\n換了好多個行事曆 App，終於找到我的本命了!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace_tw_gram/post/DgBa7tRk670",
-   "views": 629,
+   "views": 630,
    "likes": 1,
    "replies": 1,
    "reposts": 1,
    "quotes": 0,
    "shares": 0,
-   "clicks": 5,
+   "clicks": 6,
    "round": null,
    "variant": null
   },
@@ -3899,7 +3919,7 @@
    "text": "用 iPhone 的人看過來！\n我之前用過、大家都很喜歡的桌布\n年底就來免費分享給大家！\n這次全部大放送✨\n(照片裡的只是其中一部分，還有更多喔！▓)",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@trace_tw_gram/post/Df9UpAbk6O_",
-   "views": 123,
+   "views": 124,
    "likes": 1,
    "replies": 0,
    "reposts": 0,
@@ -3927,7 +3947,7 @@
    "reposts": 0,
    "quotes": 0,
    "shares": 1,
-   "clicks": 2,
+   "clicks": 3,
    "round": null,
    "variant": null
   },
@@ -3943,13 +3963,13 @@
    "text": "📝 予定もやることも多すぎる人におすすめの管理術！🌟\n\n① 予定は色分けして一目でわかるようにする\n② ToDoはカテゴリー別に分けて整理する\n③ 大事な予定や締切はカウントダウンで管理\n④ 毎日確認するものはロック画面にまとめる\n\n私はこんな感じで管理してる！☺️\nスマホを見るだけで確認できるのが本当に便利。",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Df6jkran0la",
-   "views": 160,
+   "views": 161,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 6,
+   "clicks": 7,
    "round": null,
    "variant": null
   },
@@ -3993,7 +4013,7 @@
    "reposts": 0,
    "quotes": 0,
    "shares": 1,
-   "clicks": 14,
+   "clicks": 15,
    "round": null,
    "variant": null
   },
@@ -4009,13 +4029,13 @@
    "text": "欸，用 iPhone 的人\n真的要用這個耶！\n用過之後\n真的完全不會再忘記事情了✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace_tw_gram/post/Df5wYGPk-hf",
-   "views": 8517,
+   "views": 8521,
    "likes": 12,
    "replies": 4,
    "reposts": 0,
    "quotes": 0,
    "shares": 4,
-   "clicks": 108,
+   "clicks": 112,
    "round": null,
    "variant": null
   },
@@ -4059,7 +4079,7 @@
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 64,
+   "clicks": 66,
    "round": null,
    "variant": null
   },
@@ -4103,7 +4123,7 @@
    "reposts": 0,
    "quotes": 0,
    "shares": 1,
-   "clicks": 43,
+   "clicks": 44,
    "round": null,
    "variant": null
   },
@@ -4119,8 +4139,8 @@
    "text": "拯救 P 人的 4 款 App 🫠\n不用計畫、不用自律，丟給它們就好\n介紹跟連結放留言 👇 你們 P 人都靠什麼活下來的？",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@trace_tw_gram/post/DfzCT5Rk7qA",
-   "views": 435,
-   "likes": 134,
+   "views": 441,
+   "likes": 136,
    "replies": 4,
    "reposts": 0,
    "quotes": 0,
@@ -4389,7 +4409,7 @@
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 50,
+   "clicks": 51,
    "round": null,
    "variant": null
   },
