@@ -1,8 +1,9 @@
-"""Exact, user-authorized reservations for jeongmin_trace, 2026-11-28..12-09.
+"""Exact, user-authorized Kitty reservations for jeongmin_trace.
 
 Only account exclusion and the fixed-time recommendation are excepted. The
 existing runner, one-post-per-day limit, reply recovery and locking still apply.
 """
+import argparse
 import hashlib
 import json
 from datetime import datetime, timedelta, timezone
@@ -10,29 +11,40 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent
-DIRECTORY = ROOT / "campaigns/20261128-jeongmin-kitty"
-PREFIX = "texts/trace/20261128-jeongmin-kitty/"
+ORIGINAL_CAMPAIGN = "20261128-jeongmin-kitty"
+CONTINUATION_CAMPAIGN = "20261210-jeongmin-kitty"
+CAMPAIGNS = {
+    ORIGINAL_CAMPAIGN: (2026, 11, 28, 12),
+    CONTINUATION_CAMPAIGN: (2026, 12, 10, 13),
+}
+TEXT_ROOT = "texts/trace/"
+PREFIX = f"{TEXT_ROOT}{ORIGINAL_CAMPAIGN}/"
 
 
-def manifest():
-    data = json.loads((DIRECTORY / "manifest.json").read_text())
+def manifest(campaign=ORIGINAL_CAMPAIGN):
+    year, month, date, count = CAMPAIGNS[campaign]
+    data = json.loads((ROOT / "campaigns" / campaign / "manifest.json").read_text())
     assert data["publish_authorized"] is True
     posts = data["posts"]
-    assert len(posts) == 12 and len({p["textfile"] for p in posts}) == 12
-    start = datetime(2026, 11, 28, tzinfo=ZoneInfo("Asia/Seoul"))
+    assert len(posts) == count and len({p["textfile"] for p in posts}) == count
+    start = datetime(year, month, date, tzinfo=ZoneInfo("Asia/Seoul"))
     for index, row in enumerate(posts):
         day = start + timedelta(days=index)
         expected = day.replace(hour=10 if day.weekday() == 5 else 11 if day.weekday() == 6 else 9)
         assert row["account"] == "jeongmin_trace"
         assert datetime.fromisoformat(row["scheduled_utc"]) == expected.astimezone(timezone.utc)
-        assert len(row["images"]) == 3
+        assert row["textfile"].startswith(f"{TEXT_ROOT}{campaign}/")
+        assert len(row["images"]) == len(row["sha256"]) == 3
     return data
 
 
 def entry(when, account, textfile, images, caption):
-    if not textfile.startswith(PREFIX):
+    if not textfile.startswith(TEXT_ROOT):
         return None
-    matches = [p for p in manifest()["posts"] if p["textfile"] == textfile]
+    campaign, _, _ = textfile[len(TEXT_ROOT):].partition("/")
+    if campaign not in CAMPAIGNS:
+        return None
+    matches = [p for p in manifest(campaign)["posts"] if p["textfile"] == textfile]
     assert len(matches) == 1, "Unknown Kitty campaign reservation"
     row = matches[0]
     assert (when, account, images, caption) == (
@@ -50,14 +62,14 @@ def authorized_states(states, when, account, textfile, images, caption):
     return {**states, account: {**states.get(account, {}), "state": "active"}}
 
 
-def preflight():
+def preflight(campaign=ORIGINAL_CAMPAIGN):
     """Read-only: check the actual Actions secret, all reservations and serving."""
     from concurrent.futures import ThreadPoolExecutor
     from urllib.request import urlopen
     from campaign_publish import api
     from run import RAW, creds, parse, reply_block
 
-    data = manifest()
+    data = manifest(campaign)
     token, uid = creds("jeongmin_trace")
     identity = api(token, "me", fields="id,username")
     assert identity == {"id": str(uid), "username": "jeongmin_trace"}
@@ -75,6 +87,12 @@ def preflight():
         assert len(candidates) == 1
         when, account, textfile, images, ig, done = candidates[0]
         assert not ig and not done and row["caption"] not in captions
+        day = datetime.fromisoformat(when).astimezone(ZoneInfo("Asia/Seoul")).date()
+        assert sum(
+            scheduled_account == account
+            and datetime.fromisoformat(scheduled_when).astimezone(ZoneInfo("Asia/Seoul")).date() == day
+            for scheduled_when, scheduled_account, *_ in scheduled
+        ) == 1, f"Multiple {account} reservations on {day}"
         entry(when, account, textfile, images, row["caption"])
         inline = (ROOT / textfile).read_text().partition("\n---\n")[2].strip()
         reply, media, _ = reply_block(inline, account)
@@ -91,9 +109,13 @@ def preflight():
               "token_valid": True, "publish_scope": True, "expires_at": debug["expires_at"],
               "reservations_verified": len(data["posts"]), "images_verified": len(checked),
               "reply_verified": True, "published_during_preflight": 0}
-    (DIRECTORY / "preflight.json").write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    (ROOT / "campaigns" / campaign / "preflight.json").write_text(
+        json.dumps(report, ensure_ascii=False, indent=2) + "\n"
+    )
     print(json.dumps(report, ensure_ascii=False))
 
 
 if __name__ == "__main__":
-    preflight()
+    parser = argparse.ArgumentParser(description=preflight.__doc__)
+    parser.add_argument("--campaign", choices=CAMPAIGNS, default=ORIGINAL_CAMPAIGN)
+    preflight(parser.parse_args().campaign)

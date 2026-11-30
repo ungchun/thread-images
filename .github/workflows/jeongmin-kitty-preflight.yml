@@ -1,6 +1,14 @@
 name: jeongmin-kitty-preflight
 on:
   workflow_dispatch:
+    inputs:
+      campaign:
+        description: 'Kitty reservations to verify'
+        type: choice
+        default: '20261128-jeongmin-kitty'
+        options:
+          - '20261128-jeongmin-kitty'
+          - '20261210-jeongmin-kitty'
 permissions:
   contents: read
 jobs:
@@ -9,12 +17,13 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Verify identity, reservations, replies and remote images without publishing
-        run: python3 kitty_campaign.py
+        run: python3 kitty_campaign.py --campaign "$KITTY_CAMPAIGN"
         env:
+          KITTY_CAMPAIGN: ${{ inputs.campaign }}
           THREADS_ACCOUNTS: ${{ secrets.THREADS_ACCOUNTS }}
           THREADS_MUN_JEONG_MIN: ${{ secrets.THREADS_MUN_JEONG_MIN }}
           THREADS_JEONGMIN_TRACE: ${{ secrets.THREADS_JEONGMIN_TRACE }}
       - uses: actions/upload-artifact@v4
         with:
           name: jeongmin-kitty-preflight
-          path: campaigns/20261128-jeongmin-kitty/preflight.json
+          path: campaigns/${{ inputs.campaign }}/preflight.json
