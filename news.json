@@ -9,6 +9,7 @@
  "promo_min_news": 5,
  "veto_hours": 6,
  "lookahead_hours": 18,
+ "outcome_hit_likes": {"_설명": "판정 평가: 판정 24~60시간 뒤 그 소재 Threads 검색 글 중 최고 좋아요가 이 이상이면 터진 소재로 센다. v1 값은 12/01 낱말 연구의 상위 글 분포에서 잡았다", "KR": 100, "JP": 150, "TW": 300},
  "topic_gap_days": 3,
  "accounts": {
   "ac_dd91":     {"country": "KR", "lang": "ko",    "control": "seoyn.k_97", "baseline": 12, "slots": ["07:40", "19:10"]},
@@ -21,6 +22,11 @@
    {"name": "뉴시스 사회", "url": "https://www.newsis.com/RSS/society.xml"},
    {"name": "한국경제 경제", "url": "https://www.hankyung.com/feed/economy"},
    {"name": "연합뉴스 사회", "url": "https://www.yna.co.kr/rss/society.xml"},
+   {"name": "연합뉴스 경제", "url": "https://www.yna.co.kr/rss/economy.xml"},
+   {"name": "연합뉴스 문화", "url": "https://www.yna.co.kr/rss/culture.xml"},
+   {"name": "동아일보 전체", "url": "https://rss.donga.com/total.xml"},
+   {"name": "매일경제 전체", "url": "https://www.mk.co.kr/rss/30000001/"},
+   {"name": "SBS 사회", "url": "https://news.sbs.co.kr/news/SectionRssFeed.do?sectionId=03"},
    {"name": "Google Trends KR", "url": "https://trends.google.com/trending/rss?geo=KR", "kind": "trends"}
   ],
   "JP": [
@@ -39,6 +45,284 @@
    {"name": "中央社 生活醫藥", "url": "https://feeds.feedburner.com/rsscna/lifehealth"},
    {"name": "Google Trends TW", "url": "https://trends.google.com/trending/rss?geo=TW", "kind": "trends"}
   ]
+ },
+ "beats": {
+  "KR": {
+   "holiday": {
+    "w": 25,
+    "words": [
+     "공휴일",
+     "연휴",
+     "대체공휴일",
+     "빨간날",
+     "연차",
+     "명절",
+     "설날",
+     "추석",
+     "쉬는 날"
+    ]
+   },
+   "ticket": {
+    "w": 22,
+    "words": [
+     "티켓팅",
+     "예매",
+     "선예매",
+     "콘서트",
+     "페스티벌",
+     "팬미팅",
+     "KTX",
+     "SRT",
+     "내한"
+    ]
+   },
+   "sale": {
+    "w": 18,
+    "words": [
+     "세일",
+     "할인",
+     "블프",
+     "블랙프라이데이",
+     "올영",
+     "특가",
+     "쿠폰",
+     "반값"
+    ]
+   },
+   "rule": {
+    "w": 18,
+    "words": [
+     "시행",
+     "인상",
+     "요금",
+     "연말정산",
+     "달라지는",
+     "오른다",
+     "인하",
+     "환급"
+    ]
+   },
+   "iphone": {
+    "w": 15,
+    "words": [
+     "아이폰",
+     "iOS",
+     "애플",
+     "에어팟",
+     "갤럭시",
+     "업데이트"
+    ]
+   },
+   "season": {
+    "w": 15,
+    "words": [
+     "크리스마스",
+     "유성우",
+     "해돋이",
+     "첫눈",
+     "새해",
+     "송년",
+     "벚꽃",
+     "단풍",
+     "한파"
+    ]
+   },
+   "planner": {
+    "w": 12,
+    "words": [
+     "다이어리",
+     "새해 계획",
+     "플래너",
+     "MBTI",
+     "J형",
+     "P형",
+     "버킷리스트"
+    ]
+   }
+  },
+  "JP": {
+   "holiday": {
+    "w": 25,
+    "words": [
+     "連休",
+     "祝日",
+     "年末年始",
+     "振替休日",
+     "有休",
+     "帰省",
+     "お盆",
+     "GW",
+     "休業"
+    ]
+   },
+   "ticket": {
+    "w": 22,
+    "words": [
+     "チケット",
+     "当落",
+     "抽選",
+     "一般発売",
+     "先行",
+     "ライブ",
+     "ツアー",
+     "予約開始",
+     "新幹線"
+    ]
+   },
+   "sale": {
+    "w": 18,
+    "words": [
+     "福袋",
+     "初売り",
+     "セール",
+     "半額",
+     "割引",
+     "キャンペーン",
+     "期間限定",
+     "新発売",
+     "発売"
+    ]
+   },
+   "rule": {
+    "w": 18,
+    "words": [
+     "値上げ",
+     "改定",
+     "締め切り",
+     "ふるさと納税",
+     "料金",
+     "制度",
+     "終了",
+     "義務化"
+    ]
+   },
+   "iphone": {
+    "w": 15,
+    "words": [
+     "iPhone",
+     "iOS",
+     "Apple",
+     "AirPods",
+     "アップデート"
+    ]
+   },
+   "season": {
+    "w": 15,
+    "words": [
+     "クリスマス",
+     "流星群",
+     "初日の出",
+     "大晦日",
+     "紅葉",
+     "桜",
+     "年賀状",
+     "冬至",
+     "寒波"
+    ]
+   },
+   "planner": {
+    "w": 12,
+    "words": [
+     "手帳",
+     "抱負",
+     "カレンダー",
+     "予定",
+     "スケジュール"
+    ]
+   }
+  },
+  "TW": {
+   "holiday": {
+    "w": 25,
+    "words": [
+     "連假",
+     "補班",
+     "放假",
+     "補假",
+     "請假",
+     "春節",
+     "元旦",
+     "清明",
+     "端午",
+     "中秋",
+     "行事曆"
+    ]
+   },
+   "ticket": {
+    "w": 22,
+    "words": [
+     "搶票",
+     "開賣",
+     "訂票",
+     "售票",
+     "演唱會",
+     "台鐵",
+     "高鐵",
+     "購票"
+    ]
+   },
+   "sale": {
+    "w": 18,
+    "words": [
+     "雙12",
+     "雙11",
+     "優惠",
+     "折扣",
+     "發票",
+     "點數",
+     "回饋",
+     "買一送一",
+     "週年慶"
+    ]
+   },
+   "rule": {
+    "w": 18,
+    "words": [
+     "漲價",
+     "新制",
+     "上路",
+     "調漲",
+     "調降",
+     "補助",
+     "普發",
+     "健保",
+     "票價"
+    ]
+   },
+   "iphone": {
+    "w": 15,
+    "words": [
+     "iPhone",
+     "iOS",
+     "蘋果",
+     "AirPods",
+     "更新"
+    ]
+   },
+   "season": {
+    "w": 15,
+    "words": [
+     "跨年",
+     "聖誕",
+     "流星雨",
+     "節氣",
+     "冬至",
+     "寒流",
+     "賞楓",
+     "櫻花"
+    ]
+   },
+   "planner": {
+    "w": 12,
+    "words": [
+     "新年計畫",
+    "J人",
+     "P人",
+     "手帳",
+     "MBTI"
+    ]
+   }
+  }
  },
  "threads_keywords": {
   "KR": ["티켓팅", "올리브영세일", "아이폰", "다이어리", "연말정산", "크리스마스", "황금연휴", "새해계획"],

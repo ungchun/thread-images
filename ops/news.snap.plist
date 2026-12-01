@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 뉴스 계정 2시간 수집(LLM 없음). 설치:
+     cp ops/news.snap.plist ~/Library/LaunchAgents/com.trace.news.snap.plist && launchctl load ~/Library/LaunchAgents/com.trace.news.snap.plist -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.trace.news.snap</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/zsh</string><string>/Users/yoo/github/thread-images-news/news_snap.sh</string></array>
+  <key>StartInterval</key><integer>7200</integer>
+  <key>RunAtLoad</key><true/>
+  <key>StandardOutPath</key><string>/Users/yoo/.cache/trace-news/snap.launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/yoo/.cache/trace-news/snap.launchd.log</string>
+</dict>
+</plist>

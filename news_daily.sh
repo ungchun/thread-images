@@ -20,7 +20,12 @@ trap 'rmdir $LOCK 2>/dev/null' EXIT
 
 cd $WT || exit 1
 # 늘 origin/main에서 시작한다. 앞 실행이 못 올린 커밋은 버린다(다음 실행이 빈 자리를 다시 채운다)
+rm -f $WT/ops/promo_guard.py   # 아래에서 복사해 두는 검사기. 나중에 main에 들어와도 checkout이 막히지 않게 먼저 치운다
 git fetch -q origin && git checkout -q --detach origin/main && git reset -q --hard origin/main || { print "$(stamp) git 맞추기 실패" >> $LOG; exit 1; }
+
+# 커밋 훅(ops/promo_guard.py scan-staged)은 메인 체크아웃에만 있는 검사기와 금고를 쓴다. 최신본을 가져와 같은 금고로 검사한다
+cp $MAIN/ops/promo_guard.py $WT/ops/promo_guard.py 2>/dev/null
+export PROMO_VAULT=$MAIN/accounts/promo_codes.json PROMO_ISSUED=$MAIN/accounts/promo_issued.jsonl
 
 due=$(python3 news.py due 2>&1)
 if [ -z "$due" ]; then
@@ -28,14 +33,17 @@ if [ -z "$due" ]; then
   exit 0
 fi
 print "$(stamp) 시작\n$due" >> $LOG
-python3 news.py collect $(print -r -- "$due" | cut -f2 | sort -u) >> $LOG 2>&1
+countries=$(print -r -- "$due" | cut -f2 | sort -u)
+python3 news.py collect ${=countries} >> $LOG 2>&1
+python3 news_radar.py rank ${=countries} --show 15 >> $LOG 2>&1
 
 start=$(date -u +%Y-%m-%dT%H:%M:%S)
-summary=$("$HOME/.local/bin/claude" -p "/news [무인 예약 실행 — 사람 입력 아님] news.py due의 빈 자리를 스킬 절차 1~7, 9대로 채운다. 소식은 오늘 collect 결과에서 고른다(이미 모아 두었다). git과 news.py ship은 쓰지 않는다(러너가 올린다). 마땅한 소재가 없으면 그 자리는 비운다. 마지막 출력은 절차 9의 정리만 한국어로 쓴다." \
+summary=$("$HOME/.local/bin/claude" -p "/news [무인 예약 실행 — 사람 입력 아님] news.py due의 빈 자리를 스킬 절차 1~7, 9대로 채운다. 후보표(news_radar.py rank)는 이미 만들어 두었다. 판정은 news.py judge로 모두 기록하고, 예약은 --cluster나 --evergreen을 단다. 오늘이 월요일이면 research/news/learn.md의 고칠 점도 스킬 '배우기'대로 본다. git과 news.py ship은 쓰지 않는다(러너가 올린다). 마땅한 소재가 없으면 그 자리는 비운다. 마지막 출력은 절차 9의 정리만 한국어로 쓴다." \
   --permission-mode acceptEdits \
   --allowedTools "Bash" "Read" "Write" "Edit" "Skill" "WebFetch" 2>&1)
 print -r -- "$summary" >> $LOG
 
+python3 news.py learn >> $LOG 2>&1
 python3 news.py ship -m "news: 무인 예약 $(date '+%m/%d %H:%M')" >> $LOG 2>&1
 shipped=$?
 print "$(stamp) 끝 (올리기 종료 코드 $shipped)" >> $LOG

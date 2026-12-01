@@ -4,10 +4,14 @@
 글을 고르고 쓰는 건 /news 스킬(사람 또는 news_daily.sh의 claude -p)이 한다. 이 파일은 그 앞뒤만 맡는다:
 모으기 → 채울 자리 계산 → 초안 검사 → 예약(gate.py 통과 때만) → 성과 비교.
 
-  python3 news.py collect [KR JP TW]        후보 모으기 → ~/.cache/trace-news/<날짜>/<나라>.json
+  python3 news.py collect [KR JP TW] [--no-threads]   후보 모으기 → ~/.cache/trace-news/<날짜>/<나라>.json + snap/
   python3 news.py due [--hours N]           앞으로 채울 자리(계정·현지 시각·뉴스/홍보). 기본 news.json lookahead_hours 안
   python3 news.py check <계정> <본문> [--promo]
-  python3 news.py add <계정> <현지 YYYY-MM-DDTHH:MM> <본문> --topic 키 [--source URL] [--promo 이미지,이미지] [--allow 낱말]
+  python3 news.py add <계정> <현지 YYYY-MM-DDTHH:MM> <본문> --topic 키 [--source URL] (--cluster 후보ID | --evergreen | --promo 이미지,…) [--allow 낱말]
+  python3 news.py probe <나라> "<검색어>"      그 소재가 지금 Threads에서 도는지(최근 글 좋아요). 판정 근거로 쓴다
+  python3 news.py judge <나라>  < 줄마다 {"id","verdict":"pass|fail","fit":0~100,"reason","q"}   판정 기록 → news/judgments.jsonl
+  python3 news.py outcome [--max N]          24~60시간 지난 판정의 소재를 다시 검색해 결과를 남긴다(~/.cache/trace-news/outcomes.jsonl)
+  python3 news.py learn                     나간 글 조회수·판정 적중률(precision@k)·고칠 점 → research/news/learn.md
   python3 news.py cancel <본문>             아직 안 나간 예약을 지우고 기록에 취소로 남긴다
   python3 news.py report                    뉴스·홍보·기준값·대조 계정 비교 → research/news/report.md
   python3 news.py ship [-m 메시지]          뉴스 경로만 커밋해 main에 올린다(부딪히면 schedule.txt만 다시 맞춘다)
@@ -15,10 +19,12 @@
 지키는 것: robots.txt가 허용한 공개 RSS·목록만 읽는다. 한 사이트에 5초 간격. 막히면 그 소스만 건너뛴다(우회하지 않는다).
 """
 import hashlib
+import html
 import json
 import re
 import statistics
 import subprocess
+from collections import defaultdict
 import sys
 import time
 import urllib.parse
@@ -71,7 +77,7 @@ def start():
 def read_log():
     if not LOG.exists():
         return []
-    return [json.loads(x) for x in LOG.read_text(encoding="utf-8").splitlines() if x.strip()]
+    return [json.loads(x) for x in LOG.read_text(encoding="utf-8").split("\n") if x.strip()]
 
 
 def schedule_rows():
@@ -162,7 +168,8 @@ def parse_feed(raw, src):
         when = _text(it, "pubDate", "{http://purl.org/dc/elements/1.1/}date", "{http://www.w3.org/2005/Atom}updated")
         desc = "" if src.get("title_only") else re.sub(r"<[^>]+>", "", _text(
             it, "description", "{http://purl.org/rss/1.0/}description", "{http://www.w3.org/2005/Atom}summary"))[:200]
-        row = {"source": src["name"], "title": title, "link": link, "time": when, "summary": desc}
+        row = {"source": src["name"], "title": html.unescape(title), "link": link, "time": when,
+               "summary": html.unescape(desc)}
         bm = it.find("{http://www.hatena.ne.jp/info/xmlns#}bookmarkcount")
         if bm is not None:
             row["signal"] = f"북마크 {bm.text}"
@@ -189,12 +196,28 @@ def parse_ptt(raw, src):
     return out
 
 
-def collect(countries):
+def signal_n(sig):
+    """'북마크 211'·'推 85'·'推 爆'·'推 X3'·'검색 2000+' → 숫자. 없으면 None."""
+    if not sig:
+        return None
+    if "爆" in sig:
+        return 100
+    m = re.search(r"(-?)X(\d+)", sig)
+    if m:
+        return -10 * int(m.group(2))
+    m = re.search(r"([\d,]+)", sig)
+    return int(m.group(1).replace(",", "")) if m else 0
+
+
+def collect(countries, threads_too=True):
+    """소스를 읽어 오늘 파일(<날짜>/<나라>.json, 마지막 값)과 스냅샷(snap/<나라>/<UTC>.json)에 쓴다.
+    스냅샷이 쌓여야 news_radar가 오르는 속도를 잰다. threads_too=False면 Threads 검색은 건너뛴다(자주 도는 수집용)."""
     sys.path.insert(0, str(ROOT))
     import scout                     # Threads 로그아웃 검색(이 레포의 정찰과 같은 방식)
     day = datetime.now(ZoneInfo("Asia/Seoul")).date().isoformat()
     outdir = CACHE / day
     outdir.mkdir(parents=True, exist_ok=True)
+    stamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M")
     for cc in countries:
         items, errors = [], []
         for src in CONF["sources"][cc]:
@@ -203,8 +226,10 @@ def collect(countries):
                 items += parse_ptt(raw, src) if src.get("kind") == "ptt" else parse_feed(raw, src)
             except Exception as e:       # 막히거나 깨진 소스는 그 소스만 건너뛴다
                 errors.append(f"{src['name']}: {e}")
+        for it in items:
+            it["n"] = signal_n(it.get("signal"))
         threads = []
-        for q in CONF["threads_keywords"][cc]:
+        for q in (CONF["threads_keywords"][cc] if threads_too else []):
             try:
                 posts = scout.parse(scout.fetch(q))
             except Exception as e:
@@ -215,9 +240,17 @@ def collect(countries):
                                             | {"text": p["text"][:160]} for p in recent[:5]]})
             time.sleep(4)
         path = outdir / f"{cc}.json"
-        path.write_text(json.dumps({"generated": datetime.now(timezone.utc).isoformat(), "country": cc,
-                                    "items": items, "threads": threads, "errors": errors},
-                                   ensure_ascii=False, indent=1), encoding="utf-8")
+        doc = {"generated": datetime.now(timezone.utc).isoformat(), "country": cc,
+               "items": items, "threads": threads, "errors": errors}
+        if not threads_too and path.exists():     # 오늘 파일의 Threads 검색 결과는 마지막으로 잰 값을 남긴다
+            doc["threads"] = json.loads(path.read_text(encoding="utf-8")).get("threads", [])
+        path.write_text(json.dumps(doc, ensure_ascii=False, indent=1), encoding="utf-8")
+        snap = CACHE / "snap" / cc
+        snap.mkdir(parents=True, exist_ok=True)
+        (snap / f"{stamp}.json").write_text(json.dumps({**doc, "threads": threads}, ensure_ascii=False), encoding="utf-8")
+        for old in snap.glob("*.json"):           # 7일 넘은 스냅샷은 지운다
+            if old.stem < (datetime.now(timezone.utc) - timedelta(days=7)).strftime("%Y%m%dT%H%M"):
+                old.unlink()
         print(f"{cc}: 기사 {len(items)}건 · 스레드 검색 {len(threads)}개 · 실패 {len(errors)} → {path}")
         for e in errors:
             print("   !", e)
@@ -325,10 +358,19 @@ def check(account, textfile, promo=False, topic=None, source=None, allow=()):
     return errs
 
 
-def add(account, local, textfile, topic, source=None, promo_images=None, allow=(), now=None):
+def add(account, local, textfile, topic, source=None, promo_images=None, allow=(), now=None, cluster=None, evergreen=False):
     now = now or datetime.now(timezone.utc)
     promo = promo_images is not None
     errs = check(account, textfile, promo, topic, source, allow)
+    picked = None
+    if not promo:                    # 뉴스 글은 어디서 골랐는지 남겨야 배울 수 있다
+        if cluster:
+            import news_radar
+            picked = news_radar.find(account_cfg(account)["country"], cluster)
+            if not picked:
+                errs.append(f"후보표(~/.cache/trace-news/rank/)에 없는 cluster {cluster} — news_radar.py rank를 먼저 돌린다")
+        elif not evergreen:
+            errs.append("뉴스 글은 --cluster <후보ID>(후보표에서 고름)나 --evergreen(queue.md 상시 소재)을 단다")
     when = datetime.fromisoformat(local).replace(tzinfo=tz(account)).astimezone(timezone.utc)
     if when < now + timedelta(hours=CONF["veto_hours"]):
         errs.append(f"예약 시각이 {CONF['veto_hours']}시간 안 — 오너가 거를 시간을 둔다")
@@ -347,6 +389,10 @@ def add(account, local, textfile, topic, source=None, promo_images=None, allow=(
     entry = {"at": now.isoformat(), "account": account, "country": account_cfg(account)["country"],
              "when": when.isoformat(), "textfile": textfile, "topic": topic, "source": source,
              "kind": "promo" if promo else "news", "allow": list(allow)}
+    if picked:
+        entry["cluster"] = {k: picked[k] for k in ("id", "title", "score", "parts", "beat", "links")}
+    if evergreen:
+        entry["evergreen"] = True
     LOG.write_text(before_log + json.dumps(entry, ensure_ascii=False) + "\n", encoding="utf-8")
     gate = subprocess.run([sys.executable, str(ROOT / "gate.py")], capture_output=True, text=True, cwd=ROOT)
     if gate.returncode:
@@ -473,6 +519,212 @@ def views_by_id():
     return out
 
 
+# ── 판정·결과·배우기 ───────────────────────────────────
+
+JUDGE = ROOT / "news" / "judgments.jsonl"
+OUTCOMES = ROOT / "news" / "outcomes.jsonl"            # 커밋되는 사본(learn이 캐시에서 합친다)
+OUT_CACHE = CACHE / "outcomes.jsonl"                   # 2시간 수집이 쓰는 곳(작업 트리는 매번 초기화된다)
+
+
+def jsonl(path):
+    return [json.loads(x) for x in (path.read_text(encoding="utf-8").split("\n") if path.exists() else []) if x.strip()]   # splitlines는 본문 속 U+2028에서도 자른다
+
+
+def probe(cc, q, since=None, quiet=False):
+    """Threads 로그아웃 검색. since(UTC) 뒤의 글만 센다(기본 7일)."""
+    sys.path.insert(0, str(ROOT))
+    import scout
+    since = since or datetime.now(timezone.utc) - timedelta(days=7)
+    posts = [p for p in scout.parse(scout.fetch(q)) if p["utc"] >= since.isoformat()]
+    posts.sort(key=lambda p: -(p["likes"] or 0))
+    res = {"q": q, "country": cc, "at": datetime.now(timezone.utc).isoformat(), "n": len(posts),
+           "max_likes": max([p["likes"] or 0 for p in posts], default=0),
+           "top": [{"likes": p["likes"], "replies": p["replies"], "utc": p["utc"], "link": p["link"], "text": p["text"][:80]}
+                   for p in posts[:3]]}
+    (CACHE / "probe").mkdir(parents=True, exist_ok=True)
+    with open(CACHE / "probe" / f"{datetime.now(timezone.utc):%Y-%m-%d}.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(res, ensure_ascii=False) + "\n")
+    if not quiet:
+        print(f"{q}: 최근 글 {res['n']}개 · 최고 좋아요 {res['max_likes']}")
+        for p in res["top"]:
+            age = (datetime.now(timezone.utc) - datetime.fromisoformat(p["utc"])).total_seconds() / 3600
+            print(f"  ♥{p['likes']} 💬{p['replies']} {age:.0f}시간 전 {p['text']}")
+    return res
+
+
+def judge(cc, lines):
+    """후보표 판정을 기록한다. 고른 것과 안 고른 것을 다 남긴다(배우기의 재료)."""
+    import news_radar
+    rank = json.loads((news_radar.RANK / f"{cc}.json").read_text(encoding="utf-8"))
+    by_id = {c["id"]: c for c in rank["top"]}
+    probes = {}
+    for r in jsonl(CACHE / "probe" / f"{datetime.now(timezone.utc):%Y-%m-%d}.jsonl"):
+        probes[r["q"]] = r["max_likes"]
+    out, errs = [], []
+    for x in lines:
+        if not x.strip():
+            continue
+        j = json.loads(x)
+        c = by_id.get(j.get("id"))
+        if not c:
+            errs.append(f"후보표에 없는 id {j.get('id')}")
+        elif j.get("verdict") not in ("pass", "fail") or not str(j.get("reason", "")).strip() or not isinstance(j.get("fit"), int):
+            errs.append(f"{j.get('id')}: verdict(pass|fail)·fit(정수)·reason이 다 있어야 한다")
+        else:
+            out.append({"at": datetime.now(timezone.utc).isoformat(), "country": cc, "rank_at": rank["generated"],
+                        "id": c["id"], "title": c["title"], "score": c["score"], "parts": c["parts"], "beat": c["beat"],
+                        "verdict": j["verdict"], "fit": j["fit"], "reason": j["reason"].strip(),
+                        "q": (j.get("q") or "").strip() or None, "probe_likes": probes.get((j.get("q") or "").strip())})
+    for e in errs:
+        print("  ✗", e)
+    if errs:
+        return False
+    JUDGE.parent.mkdir(exist_ok=True)
+    with open(JUDGE, "a", encoding="utf-8") as f:
+        for r in out:
+            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    print(f"{cc} 판정 {len(out)}건 기록(통과 {sum(r['verdict'] == 'pass' for r in out)})")
+    return True
+
+
+def outcome(max_n=8, now=None):
+    """판정 24~60시간 뒤 그 소재를 Threads에서 다시 검색해 터졌는지 남긴다. 2시간 수집이 부른다."""
+    now = now or datetime.now(timezone.utc)
+    done = {(r["id"], r["q"]) for r in jsonl(OUT_CACHE) + jsonl(OUTCOMES)}
+    todo = [j for j in jsonl(JUDGE) if j.get("q") and (j["id"], j["q"]) not in done
+            and now - timedelta(hours=60) <= datetime.fromisoformat(j["at"]) <= now - timedelta(hours=24)]
+    seen = set()
+    for j in todo[:max_n]:
+        if (j["id"], j["q"]) in seen:
+            continue
+        seen.add((j["id"], j["q"]))
+        try:
+            r = probe(j["country"], j["q"], since=datetime.fromisoformat(j["at"]) - timedelta(hours=24), quiet=True)
+        except Exception as e:
+            print("  ! 검색 실패", j["q"], e)
+            break                     # 막히면 이번 회차는 멈춘다(다음 회차에 다시)
+        OUT_CACHE.parent.mkdir(parents=True, exist_ok=True)
+        with open(OUT_CACHE, "a", encoding="utf-8") as f:
+            f.write(json.dumps({"id": j["id"], "q": j["q"], "country": j["country"], "judged_at": j["at"],
+                                "at": r["at"], "n": r["n"], "max_likes": r["max_likes"]}, ensure_ascii=False) + "\n")
+        time.sleep(4)
+    print(f"결과 확인 {len(seen)}건")
+
+
+def spearman(xs, ys):
+    def ranks(v):
+        order = sorted(range(len(v)), key=lambda i: v[i])
+        r = [0.0] * len(v)
+        i = 0
+        while i < len(v):
+            j = i
+            while j + 1 < len(v) and v[order[j + 1]] == v[order[i]]:
+                j += 1
+            for k in range(i, j + 1):
+                r[order[k]] = (i + j) / 2
+            i = j + 1
+        return r
+    if len(xs) < 3:
+        return None
+    rx, ry = ranks(xs), ranks(ys)
+    mx, my = statistics.mean(rx), statistics.mean(ry)
+    num = sum((a - mx) * (b - my) for a, b in zip(rx, ry))
+    den = (sum((a - mx) ** 2 for a in rx) * sum((b - my) ** 2 for b in ry)) ** 0.5
+    return num / den if den else None
+
+
+def judged_eval(judgments, outcomes, hit_likes, k=3):
+    """나라 하나의 판정 평가. 반환: dict(n, base, prec_pass, lift, p_at_k, rho_score, rho_fit)"""
+    res = {(o["id"], o["q"]): o["max_likes"] for o in outcomes}
+    rows = [(j, res[(j["id"], j["q"])]) for j in judgments if j.get("q") and (j["id"], j["q"]) in res]
+    if not rows:
+        return {"n": 0}
+    hit = lambda likes: likes >= hit_likes
+    base = sum(hit(l) for _, l in rows) / len(rows)
+    passed = [(j, l) for j, l in rows if j["verdict"] == "pass"]
+    prec = sum(hit(l) for _, l in passed) / len(passed) if passed else None
+    runs = defaultdict(list)
+    for j, l in rows:
+        runs[j["rank_at"]].append((j, l))
+    topk = [x for r in runs.values() for x in sorted(r, key=lambda t: -t[0]["fit"])[:k]]
+    pk = sum(hit(l) for _, l in topk) / len(topk)
+    return {"n": len(rows), "base": base, "prec_pass": prec, "lift": (prec / base) if prec is not None and base else None,
+            "p_at_k": pk, "rho_score": spearman([j["score"] for j, _ in rows], [l for _, l in rows]),
+            "rho_fit": spearman([j["fit"] for j, _ in rows], [l for _, l in rows])}
+
+
+def learn():
+    """캐시의 결과를 커밋 사본에 합치고, 나간 글·판정 성적과 고칠 점을 research/news/learn.md에 쓴다."""
+    have = {(r["id"], r["q"]) for r in jsonl(OUTCOMES)}
+    new = [r for r in jsonl(OUT_CACHE) if (r["id"], r["q"]) not in have]
+    if new:
+        OUTCOMES.parent.mkdir(exist_ok=True)
+        with open(OUTCOMES, "a", encoding="utf-8") as f:
+            for r in new:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    outcomes, judgments, log = jsonl(OUTCOMES), jsonl(JUDGE), jsonl(LOG)
+    v = views_by_id()
+    pid_of = {tf: pid for _, _, pid, tf in posted_rows()}
+    cancelled = {e["textfile"] for e in log if e.get("status") == "cancelled"}
+    adds = [e for e in log if "account" in e and e["textfile"] not in cancelled]
+    fit_of = {j["id"]: j["fit"] for j in judgments}
+    md = ["# 뉴스 계정 배우기", "", f"갱신 {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC. news.py learn이 만든다. "
+          "조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.", "", "## 나간 글", "",
+          "| 나간 시각(UTC) | 계정 | 종류 | 소재(beat) | 후보 점수 | 판정 fit | 조회 | 기준 배수 |", "|---|---|---|---|---|---|---|---|"]
+    by_beat, by_slot = defaultdict(list), defaultdict(list)
+    for e in adds:
+        pid = pid_of.get(e["textfile"])
+        if not pid:
+            continue
+        views = v.get(pid)
+        cfg = CONF["accounts"].get(e["account"])
+        c = e.get("cluster") or {}
+        beat = c.get("beat") or ("상시" if e.get("evergreen") else e["kind"])
+        mult = f"{views / cfg['baseline']:.1f}" if views is not None and cfg else "-"
+        md.append(f"| {e['when'][:16]} | {e['account']} | {e['kind']} | {beat} | {c.get('score', '-')} | "
+                  f"{fit_of.get(c.get('id'), '-')} | {views if views is not None else '-'} | {mult} |")
+        if views is not None and cfg and e["kind"] == "news":
+            by_beat[(cfg["country"], beat)].append(views / cfg["baseline"])
+            hour = datetime.fromisoformat(e["when"]).astimezone(tz(e["account"])).hour
+            by_slot[(cfg["country"], "아침" if hour < 14 else "저녁")].append(views / cfg["baseline"])
+    md += ["", "## 소재별·시간대별(뉴스 글, 기준값 배수의 중앙값)", ""]
+    for name, d in (("소재", by_beat), ("시간대", by_slot)):
+        for (cc, b), xs in sorted(d.items()):
+            md.append(f"- {cc} {name} {b}: {len(xs)}개, 중앙값 {statistics.median(xs):.1f}배")
+    md += ["", "## 판정 적중(Threads에서 그 소재가 터졌나)", "",
+           "판정 24~60시간 뒤 같은 검색어로 다시 찾아, 최고 좋아요가 나라별 기준(news.json outcome_hit_likes) 이상이면 터짐으로 센다. "
+           "precision@3은 회차마다 fit 상위 3개 중 터진 비율, lift는 통과 판정의 적중률 ÷ 전체 적중률, ρ는 순위 상관이다.", "",
+           "| 나라 | 결과 있는 판정 | 전체 적중률 | 통과 적중률 | lift | precision@3 | ρ(후보 점수) | ρ(fit) |", "|---|---|---|---|---|---|---|---|"]
+    f = lambda x, p=False: "-" if x is None else (f"{x:.0%}" if p else f"{x:.2f}")
+    evals = {}
+    for cc in CONF["sources"]:
+        r = judged_eval([j for j in judgments if j["country"] == cc], outcomes, CONF["outcome_hit_likes"][cc])
+        evals[cc] = r
+        if r["n"]:
+            md.append(f"| {cc} | {r['n']} | {f(r['base'], 1)} | {f(r['prec_pass'], 1)} | {f(r['lift'])} | {f(r['p_at_k'], 1)} | "
+                      f"{f(r['rho_score'])} | {f(r['rho_fit'])} |")
+        else:
+            md.append(f"| {cc} | 0 | - | - | - | - | - | - |")
+    md += ["", "## 오너가 뺀 글(거부 라벨)", ""]
+    md += [f"- {e['at'][:16]} {e['textfile']}" for e in log if e.get("status") == "cancelled"] or ["- 없음"]
+    md += ["", "## 고칠 점 제안(자동)", ""]
+    tips = []
+    for (cc, b), xs in sorted(by_beat.items()):
+        if len(xs) >= 3 and statistics.median(xs) < 2:
+            tips.append(f"{cc} 소재 {b}: {len(xs)}개 중앙값 {statistics.median(xs):.1f}배 — 줄이거나 쓰는 법을 바꾼다")
+        if len(xs) >= 2 and statistics.median(xs) >= 5:
+            tips.append(f"{cc} 소재 {b}: {len(xs)}개 중앙값 {statistics.median(xs):.1f}배 — 늘린다(news.json beats 가중치↑)")
+    for cc, r in evals.items():
+        if r["n"] >= 15 and r.get("lift") is not None and r["lift"] <= 1.1:
+            tips.append(f"{cc} 판정: 통과 적중률이 전체와 다르지 않다(lift {r['lift']:.2f}) — profile 고르는 법을 다시 본다")
+        if r["n"] >= 15 and r.get("rho_score") is not None and r["rho_score"] < 0.1:
+            tips.append(f"{cc} 후보 점수가 결과와 상관이 없다(ρ {r['rho_score']:.2f}) — news_radar 가중치를 다시 본다")
+    md += [f"- {t}" for t in tips] or ["- 아직 근거가 모자란다(소재별 3개·판정 결과 15개부터 제안한다)"]
+    out = ROOT / "research" / "news" / "learn.md"
+    out.write_text("\n".join(md) + "\n", encoding="utf-8")
+    print(f"learn: 결과 {len(new)}건 합침 · 판정 {len(judgments)}건 · 제안 {len(tips)}건 → {out.relative_to(ROOT)}")
+
+
 def report():
     v = views_by_id()
     rows = ["# 뉴스 계정 파일럿 성과", "",
@@ -518,8 +770,19 @@ def _selfcheck():
     ptt = ('<div class="r-ent"><div class="nrec"><span class="hl f3">12</span></div><div class="title">\n'
            '<a href="/bbs/Lifeismoney/M.1.A.html">[情報] 測試</a></div></div><div class="r-list-sep"></div>'
            '<div class="r-ent"><div class="nrec"></div><div class="title"><a href="/bbs/x">[公告] 置底</a></div></div>')
+    assert [signal_n(x) for x in ("북마크 211", "推 85", "推 爆", "推 X3", "검색 2,000+", None)] == [211, 85, 100, -30, 2000, None]
     got = parse_ptt(ptt.encode(), {"name": "p"})
     assert len(got) == 1 and got[0]["signal"] == "推 12" and got[0]["title"] == "[情報] 測試", got
+    assert parse_feed(sample.replace("<title>T", "<title>A&amp;#13197;B").encode(), {"name": "s"})[0]["title"] == "A㎍B"
+    import tempfile
+    with tempfile.NamedTemporaryFile("w", suffix=".jsonl", delete=False, encoding="utf-8") as t:
+        t.write(json.dumps({"text": "a\u2028b"}, ensure_ascii=False) + "\n")
+    assert jsonl(Path(t.name)) == [{"text": "a\u2028b"}]       # 본문 속 줄 구분 문자에서 자르지 않는다
+    assert abs(spearman([1, 2, 3, 4], [10, 20, 30, 40]) - 1) < 1e-9 and spearman([1, 2], [1, 2]) is None
+    js = [{"id": str(i), "q": "q", "verdict": "pass" if i < 2 else "fail", "fit": 90 - i * 10, "score": 50 - i,
+           "rank_at": "r"} for i in range(4)]
+    ev = judged_eval(js, [{"id": str(i), "q": "q", "max_likes": l} for i, l in enumerate([500, 0, 0, 200])], 150)
+    assert ev["n"] == 4 and ev["base"] == 0.5 and ev["prec_pass"] == 0.5 and abs(ev["p_at_k"] - 1 / 3) < 1e-9, ev
     print("ok")
 
 
@@ -531,7 +794,7 @@ if __name__ == "__main__":
         return args[args.index(name) + 1] if name in args else default
 
     if cmd == "collect":
-        collect([x for x in args[1:]] or list(CONF["sources"]))
+        collect([x for x in args[1:] if not x.startswith("--")] or list(CONF["sources"]), "--no-threads" not in args)
     elif cmd == "due":
         for s in due(hours=float(opt("--hours", 0)) or None):
             print(f"{s['account']}\t{s['country']}\t{s['local']}\t{s['kind']}")
@@ -542,12 +805,21 @@ if __name__ == "__main__":
     elif cmd == "add":
         imgs = opt("--promo")
         ok = add(args[1], args[2], args[3], opt("--topic"), opt("--source"),
-                 imgs.split(",") if imgs else None, tuple(x for i, x in enumerate(args) if i and args[i - 1] == "--allow"))
+                 imgs.split(",") if imgs else None, tuple(x for i, x in enumerate(args) if i and args[i - 1] == "--allow"),
+                 cluster=opt("--cluster"), evergreen="--evergreen" in args)
         sys.exit(0 if ok else 1)
     elif cmd == "cancel":
         sys.exit(0 if cancel(args[1]) else 1)
     elif cmd == "report":
         report()
+    elif cmd == "probe":
+        probe(args[1], args[2])
+    elif cmd == "judge":
+        sys.exit(0 if judge(args[1], sys.stdin.read().splitlines()) else 1)
+    elif cmd == "outcome":
+        outcome(int(opt("--max", 8)))
+    elif cmd == "learn":
+        learn()
     elif cmd == "since":
         print("\n".join(since(args[1])))
     elif cmd == "posted":

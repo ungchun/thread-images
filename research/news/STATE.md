@@ -15,7 +15,7 @@
 - 대조 계정은 seoyn.k_97, mio._k27, shu.lin_03이다. 홍보 짝 글만 받는다.
 - 단계: 12/03~ 하루 1개, 12/10~ 하루 2개. 판정일은 12/17이다. 홍보는 뉴스 5개가 쌓인 뒤 뉴스 6개마다 1번이다.
 - 글만 올린다. 4열에 `text`를 넣으면 run.py가 TEXT로 발행한다. 답글 첫 줄은 `media: -`, 다음 줄에 출처를 단다.
-- 무인 실행: launchd `ops/news.daily.plist`(06:10·17:40 KST) → `news_daily.sh`. 전용 작업 트리 `~/github/thread-images-news`를 origin/main에 맞춘 뒤 실행한다.
+- 무인 실행: launchd `ops/news.daily.plist`(06:10·17:40 KST) → `news_daily.sh`(collect → rank → claude 판정·예약 → learn → ship). 2시간 수집은 `ops/news.snap.plist` → `news_snap.sh`. 전용 작업 트리 `~/github/thread-images-news`를 origin/main에 맞춘 뒤 실행한다.
   1. `news.py due`로 채울 자리를 본다(6~18시간 뒤).
   2. `collect`로 소식을 모은다.
   3. `claude -p "/news …"`가 글을 쓰고 `news.py add`로 넣는다. add는 gate.py를 거친다.
@@ -37,14 +37,36 @@
   - TW 20:29: 公視, 9個連假, 0補班.
   - 날짜는 원문 확인을 거쳤고 요일은 python으로 계산했다.
 
-## 남은 것 (2단계: 고르는 머리 — 12/03 17:40 첫 무인 실행 전까지)
+## 2단계: 고르는 머리 (12/01 완료)
 
-- [ ] 스냅샷을 쌓는다. 2시간마다 LLM 없이 collect를 돌리고, 결과는 `~/.cache/trace-news/snap/`에 둔다.
-- [ ] 열기(heat): 북마크·推·Threads 좋아요가 오르는 속도와 여러 매체에 같이 난 수로 계산한다.
-- [ ] 묶기(cluster): 제목 글자 n-gram 유사도로 같은 소식을 묶는다.
-- [ ] 순위(rank): heat + 소재(beat) 맞춤 + 날짜 가까움 + 금지어 감점으로 나라별 상위 후보표를 만든다.
-- [ ] 판정 기록: 스킬은 후보표를 보고 통과·탈락과 이유를 `news/judgments.jsonl`에 남긴다. 고른 것과 안 고른 것을 다 남긴다.
-- [ ] 배우기: 나간 글 조회수 × 소재·형식·시각 → 소재별 성적표 → 주 1회 profile.md 고칠 점 제안.
-- [ ] 평가: 12/17에 판정 정확도(precision@k)를 본다. 오너 거부(cancel)는 라벨로 쓴다.
-- [ ] 위가 끝나면 launchd를 설치한다. 그 전에는 무인 실행이 없다.
+- [x] **스냅샷.** `news_snap.sh`가 2시간마다 LLM 없이 돈다(launchd `ops/news.snap.plist`).
+  - `collect --no-threads`로 `~/.cache/trace-news/snap/<나라>/<UTC>.json`을 쌓는다(7일 보관).
+  - 이어서 후보표를 갱신하고 판정 결과를 확인한다.
+- [x] **열기·묶기·순위.** `news_radar.py`.
+  - 열기: 북마크·推·검색량의 시간당 증가 ÷ 소스 상위 5%.
+  - 묶기: 한국어는 낱말(조사 뗌), 일본어·중국어는 2글자 조각. idf 겹침 0.4.
+  - 순위: 열기 35, 퍼짐 15, 검색 10, 소재 25, 날짜 15. 금지 소재와 7일 안에 쓴 소식은 뺀다.
+  - 결과는 `~/.cache/trace-news/rank/<나라>.json` 상위 40개다.
+- [x] **판정 기록.** `news.py probe`(그 소식이 Threads에서 도는지)와 `news.py judge` → `news/judgments.jsonl`. 첫 판정 24건이 들어 있다(12/01, 세션에서 직접).
+- [x] **결과·평가.**
+  - `news.py outcome`: 판정 24~60시간 뒤 같은 검색어를 다시 찾는다. 기록은 `~/.cache/trace-news/outcomes.jsonl`.
+  - `news.py learn`: 그 기록을 `news/outcomes.jsonl`에 합치고 `research/news/learn.md`를 쓴다. 들어가는 것은 나간 글 조회수 × 소재·시간대, precision@3, lift, ρ, 거부 라벨, 고칠 점 제안이다.
+  - 월요일 아침 실행은 근거가 충분한 제안을 profile.md에 반영한다.
+- [x] **add.** 뉴스 글은 `--cluster <후보 id>`나 `--evergreen`을 달아야 들어간다(배우기 연결).
+- [x] **한국 소스 늘림.** 연합 경제·문화, 동아, 매경, SBS 사회. robots로 막힌 곳은 제외했다(네이버·한겨레·뉴스1·더쿠·인스티즈·네이트판).
+
+## 아는 한계
+
+- **한국은 열기가 0이다.** 허용된 커뮤니티 인기 지표가 없어 퍼짐·Trends·probe에 기댄다.
+- **probe는 Threads 로그아웃 검색이다.**
+  - 여러 낱말이면 0건이 잘 나오고, 넓은 낱말은 소식과 무관한 큰 글이 잡힌다. 그래서 결과 평가는 대리 지표다.
+  - 진짜 라벨은 우리 글 조회수다.
+  - 검색어는 "그 소식에만 있는 가장 좁은 낱말"로 쓴다(스킬 3).
+- **판정 결과 기준은 v1 값이다.** news.json `outcome_hit_likes`(KR 100·JP 150·TW 300). 결과가 30개쯤 쌓이면 나라별 분포를 보고 다시 잡는다.
+
+## 남은 것
+
+- [ ] 12/03 17:40 첫 무인 판정·예약을 확인한다. pending/news.md와 `~/.cache/trace-news/daily.log`을 본다.
+- [ ] 12/08(월) 첫 learn 제안을 확인한다.
 - [ ] 12/10에 홍보 이미지 세트 후보를 미리 고른다(나라별 반응 있던 Trace 세트).
+- [ ] 12/17 판정: report.md(조회수 기준)와 learn.md(판정 적중)를 같이 본다.

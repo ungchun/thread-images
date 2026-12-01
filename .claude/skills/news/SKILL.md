@@ -9,8 +9,12 @@ description: 한중일 뉴스 파일럿 계정(ac_dd91·haru._81a·yuting._066)�
 
 ```
 news.json                 파일럿 계정·대조 계정·단계(ramp)·홍보 간격·소스·Threads 검색 낱말
-news.py                   collect · due · check · add · cancel · ship · report
+news.py                   collect · due · probe · judge · check · add · cancel · ship · outcome · learn · report
+news_radar.py             고르는 머리: 스냅샷 → 열기(오르는 속도) → 묶기 → 순위 → 후보표
 news/log.jsonl            add·cancel 기록. gate.py가 파일럿 계정 예약이 news.py로 들어왔는지 이걸로 본다
+news/judgments.jsonl      후보 판정 기록(고른 것·안 고른 것 모두). news/outcomes.jsonl은 판정 24~60시간 뒤 결과
+research/news/learn.md    나간 글 성적·판정 적중률·고칠 점(news.py learn이 만든다)
+~/.cache/trace-news/rank/<나라>.json   후보표(news_radar.py rank). 2시간 수집(news_snap.sh)이 갱신한다
 texts/trace/news/<kr|jp|tw>/   뉴스 본문(글만). --- 아래 첫 줄 media: -, 다음 줄 출처
 texts/trace/npromo/       파일럿·대조 계정 홍보 본문. images/trace/npromo/ 그림
 ~/.cache/trace-news/<날짜>/<나라>.json   collect 결과(커밋하지 않는다)
@@ -21,8 +25,26 @@ texts/trace/npromo/       파일럿·대조 계정 홍보 본문. images/trace/n
 모든 명령은 레포 루트에서 실행한다. 무인 실행은 러너가 `/Users/yoo/github/thread-images-news` 작업 트리를 origin/main에 맞춘 뒤 부른다. **git은 직접 쓰지 않는다.** 올리기는 마지막에 `news.py ship`이 하고, 무인 실행이면 러너가 한다.
 
 1. **자리 보기.** `python3 news.py due`를 실행한다. 비어 있으면 거기서 끝낸다. 각 줄은 `계정 나라 현지시각 news|promo`다. 시각은 계정 현지 시각이고, 이미 ±25분 흔들어 놓은 값이라 그대로 쓴다.
-2. **후보 읽기.** 오늘(KST) `~/.cache/trace-news/<YYYY-MM-DD>/<나라>.json`이 없으면 `python3 news.py collect <나라…>`를 돌린다. `items`는 기사(제목·요약·signal)이고, `threads`는 낱말별 Threads 상위 글이며, `errors`는 막힌 소스다.
-3. **고르기.** profile.md의 "고르는 법"대로 고른다. 지금 오르는 것, 계정 소재(beat)에 드는 것, 날짜가 가까운 것이 앞이다. collect에 마땅한 게 없으면 `research/news/queue.md`의 상시 소재를 쓰고, 쓴 줄에 `[x 날짜 계정]`을 표시한다. 그것도 없으면 그 자리는 비운다.
+2. **후보표 읽기.** `python3 news_radar.py rank <나라…>`를 돌리고 `~/.cache/trace-news/rank/<나라>.json`을 읽는다. 무인 실행이면 러너가 이미 돌려 두었다. 후보마다 다음이 들어 있다.
+   - `score`와 그 쪼갬 `parts`: 열기(오르는 속도), 퍼짐(여러 매체), 검색(Trends), 소재(beat 맞춤), 날짜(가까움).
+   - `items`: 묶인 기사들. 제목·요약·signal·링크가 있다.
+   - `threads`: 낱말별 Threads 상위 글.
+   원자료(`<날짜>/<나라>.json`)는 후보표로 모자랄 때만 본다.
+3. **판정.** profile.md "고르는 법"의 fit 기준으로 판정한다. 점수 상위 15개를 보고, 그 아래 40위 안에서 눈에 띄는 것도 본다.
+   - 통과 후보와 경계 후보(나라마다 6개까지)는 `python3 news.py probe <나라> "<검색어>"`로 지금 Threads에서 도는지 본다.
+     - 검색어는 **그 소식에만 있는 가장 좁은 낱말 하나**다. 예: 「계절관리제」, 「どん兵衛」, 「春節機票」.
+     - 「미세먼지」처럼 넓은 말은 소식과 무관하게 늘 커서 판정도 평가도 흐린다.
+     - 로그아웃 검색은 여러 낱말이면 0건이 잘 나온다.
+     - 좋아요 숫자만 보지 말고 상위 글 본문이 정말 그 소식 얘기인지 읽는다.
+   - 본 후보는 고른 것이든 버린 것이든 다 기록한다. 이 기록이 배우기와 12/17 평가의 재료다.
+     ```
+     python3 news.py judge <나라> <<'EOF'
+     {"id":"<후보 id>","verdict":"pass","fit":72,"reason":"한 줄 이유","q":"<probe 검색어 또는 생략>"}
+     {"id":"…","verdict":"fail","fit":20,"reason":"…"}
+     EOF
+     ```
+   - 고르기: 통과 중 fit이 가장 높은 것을 쓴다. 나라 안에서 같은 날 비슷한 소식 여러 개를 하나의 "날짜 정리"로 묶어도 된다. 그때 대표 id 하나로 add한다.
+   - fit 60 이상 통과가 없으면 `research/news/queue.md`의 상시 소재를 쓰고, 쓴 줄에 `[x 날짜 계정]`을 표시한다. 그것도 없으면 그 자리는 비운다.
 4. **사실 확인.** 고른 소식의 원문을 WebFetch로 읽는다. 본문의 날짜·숫자는 원문에 있는 것만 쓴다. 원문 사이트가 robots.txt로 AI 수집을 막으면(Yahoo!ニュース 등) 본문을 가져오지 않는다. 대신 같은 사실을 공식 발표·다른 매체에서 찾는다. 그래도 없으면 그 소재를 버린다. 요일은 python으로 계산해 맞춘다.
 5. **쓰기.** profile.md의 "쓰는 법"과 계정 페르소나대로 쓴다. 파일은 `texts/trace/news/<kr|jp|tw>/<YYMMDD>_<계정>_<영문 짧은 키>.txt`다.
    ```
@@ -31,14 +53,26 @@ texts/trace/npromo/       파일럿·대조 계정 홍보 본문. images/trace/n
    media: -
    출처: 매체명 https://…        ← 일본 出典：, 대만 來源：
    ```
-6. **예약.** `python3 news.py add <계정> <현지시각> <파일> --topic <나라-소재-키> --source <원문 URL>`을 실행한다. add는 검사·기록·gate.py를 다 거치고, 막히면 예약하지 않고 되돌린다. 걸린 이유를 고쳐 다시 넣는다. 고칠 수 없으면(같은 소재가 3일 안에 나감 등) 다른 소재로 바꾸거나 자리를 비운다. 금지 소재 낱말에 걸렸지만 생활 안내라 괜찮으면 `--allow 낱말`을 붙인다. 이 판단은 profile.md "올리지 않는 글"을 따른다.
+6. **예약.** `python3 news.py add <계정> <현지시각> <파일> --topic <나라-소재-키> --source <원문 URL> --cluster <후보 id>`를 실행한다. 상시 소재면 `--cluster` 대신 `--evergreen`을 단다. 어디서 골랐는지 남아야 나간 글 조회수와 이어 배운다. add는 검사·기록·gate.py를 다 거치고, 막히면 예약하지 않고 되돌린다. 걸린 이유를 고쳐 다시 넣는다. 고칠 수 없으면(같은 소재가 3일 안에 나감 등) 다른 소재로 바꾸거나 자리를 비운다. 금지 소재 낱말에 걸렸지만 생활 안내라 괜찮으면 `--allow 낱말`을 붙인다. 이 판단은 profile.md "올리지 않는 글"을 따른다.
 7. **홍보 자리(promo)**일 때:
    - 그 나라에서 이미 반응이 있었던 Trace 이미지 세트를 고른다. posted.log와 dashboard*.json 조회수에서 고르고, 원본은 `done/images/` 아래에 있다. 고른 세트를 `images/trace/npromo/<YYMMDD>_<계정>_<n>.png`로 복사한다.
    - 본문은 최근 뉴스 소재와 이어지게 새로 써서 `texts/trace/npromo/<YYMMDD>_<계정>.txt`에 둔다. `---` 답글은 쓰지 않아 계정 고정 답글(앱 링크)이 붙게 한다. 광고 표기는 하지 않는다.
    - 예약: `python3 news.py add <계정> <시각> <파일> --topic promo-<키> --promo trace/npromo/<그림>,…`.
    - **대조 계정 짝 글:** 같은 날 news.json의 `control` 계정에도 같은 그림으로 따로 쓴 문구를 1~3시간 어긋나게 넣는다. 그림은 `<YYMMDD>_<대조계정>_<n>.png`로 따로 복사한다. 대조 계정이 그날 이미 글이 있으면 다음 날로 넘긴다.
 8. **올리기.** 무인 실행이면 하지 않는다(러너가 한다). 세션이면 `python3 news.py ship -m "news: <요약>"`을 실행한다.
-9. **남기기.** 이번에 넣은 것을 한 줄씩 정리한다: 계정, 현지 시각, 첫 줄, 소재 키, 출처. 버린 소재와 이유도 짧게 적는다. 무인 실행이면 이 정리가 마지막 출력이다(러너가 오너 알림에 붙인다).
+9. **남기기.** 이번에 넣은 것을 한 줄씩 정리한다: 계정, 현지 시각, 첫 줄, 소재 키, 출처, 후보 id·fit. 판정한 수(통과/탈락)와 버린 주요 소재의 이유도 짧게 적는다. 무인 실행이면 이 정리가 마지막 출력이다(러너가 오너 알림에 붙인다).
+
+## 배우기
+
+러너가 매 실행 끝에 `python3 news.py learn`을 돌린다. 이 명령은 2시간 수집이 모은 판정 결과를 `news/outcomes.jsonl`에 합치고 `research/news/learn.md`를 새로 쓴다. learn.md에는 다음이 들어간다.
+- 나간 글 표: 소재·후보 점수·fit·조회수·기준값 배수.
+- 소재별·시간대별 중앙값.
+- 판정 적중: 전체 적중률, 통과 적중률, lift, precision@3, 점수·fit과 결과의 순위 상관.
+- 오너가 뺀 글(거부 라벨)과 고칠 점 제안.
+
+**월요일 아침 실행**에서는 learn.md의 "고칠 점 제안"을 읽는다.
+- 근거가 충분한 제안(소재별 3개 이상, 판정 결과 15개 이상)은 profile.md에 반영한다. "고친 기록"에 날짜와 숫자 근거를 남기고, 절차 9 정리에 적는다.
+- news.json(소재 가중치·단계)은 무인 실행에서 고치지 않는다. 제안만 정리에 적고, 세션에서 오너와 본 뒤 고친다.
 
 ## 빼기(오너 거부권)
 

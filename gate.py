@@ -111,7 +111,7 @@ def news_logged():
     """news.py add가 기록한(취소되지 않은) 본문 경로."""
     f = ROOT / "news" / "log.jsonl"
     live = set()
-    for x in (f.read_text(encoding="utf-8").splitlines() if f.exists() else []):
+    for x in (f.read_text(encoding="utf-8").split("\n") if f.exists() else []):
         r = json.loads(x) if x.strip() else {}
         if r.get("status") == "cancelled":
             live.discard(r["textfile"])
