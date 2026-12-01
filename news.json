@@ -1,0 +1,48 @@
+{
+ "_설명": "뉴스 계정 파일럿 설정(2026-12-01 오너 지시). 죽은 한중일 계정에 앱(일정·생활)과 어울리는 화제 글을 자동으로 올리고, 홍보는 간간이 끼운다. news.py와 /news 스킬이 읽는다. 기준 문서는 research/news/profile.md, 진행 상태는 research/news/STATE.md.",
+ "ramp": [
+  {"from": "2026-12-03", "per_day": 1},
+  {"from": "2026-12-10", "per_day": 2}
+ ],
+ "judge_on": "2026-12-17",
+ "promo_every": 7,
+ "promo_min_news": 5,
+ "veto_hours": 6,
+ "lookahead_hours": 18,
+ "topic_gap_days": 3,
+ "accounts": {
+  "ac_dd91":     {"country": "KR", "lang": "ko",    "control": "seoyn.k_97", "baseline": 12, "slots": ["07:40", "19:10"]},
+  "haru._81a":   {"country": "JP", "lang": "ja",    "control": "mio._k27",   "baseline": 67, "slots": ["07:20", "21:10"]},
+  "yuting._066": {"country": "TW", "lang": "zh-TW", "control": "shu.lin_03", "baseline": 44, "slots": ["08:10", "20:40"]}
+ },
+ "sources": {
+  "KR": [
+   {"name": "경향신문 전체", "url": "https://www.khan.co.kr/rss/rssdata/total_news.xml"},
+   {"name": "뉴시스 사회", "url": "https://www.newsis.com/RSS/society.xml"},
+   {"name": "한국경제 경제", "url": "https://www.hankyung.com/feed/economy"},
+   {"name": "연합뉴스 사회", "url": "https://www.yna.co.kr/rss/society.xml"},
+   {"name": "Google Trends KR", "url": "https://trends.google.com/trending/rss?geo=KR", "kind": "trends"}
+  ],
+  "JP": [
+   {"name": "マイナビニュース", "url": "https://news.mynavi.jp/rss/index"},
+   {"name": "はてブ 暮らし", "url": "https://b.hatena.ne.jp/hotentry/life.rss"},
+   {"name": "ITmedia", "url": "https://rss.itmedia.co.jp/rss/2.0/itmedia_all.xml"},
+   {"name": "Impress Watch", "url": "https://www.watch.impress.co.jp/data/rss/1.0/ipw/feed.rdf"},
+   {"name": "Yahoo!ニュース 国内", "url": "https://news.yahoo.co.jp/rss/topics/domestic.xml", "title_only": true},
+   {"name": "Yahoo!ニュース IT", "url": "https://news.yahoo.co.jp/rss/topics/it.xml", "title_only": true},
+   {"name": "Google Trends JP", "url": "https://trends.google.com/trending/rss?geo=JP", "kind": "trends"}
+  ],
+  "TW": [
+   {"name": "自由時報 生活", "url": "https://news.ltn.com.tw/rss/life.xml"},
+   {"name": "PTT 省錢板", "url": "https://www.ptt.cc/bbs/Lifeismoney/index.html", "kind": "ptt"},
+   {"name": "Yahoo奇摩 生活", "url": "https://tw.news.yahoo.com/rss/lifestyle"},
+   {"name": "中央社 生活醫藥", "url": "https://feeds.feedburner.com/rsscna/lifehealth"},
+   {"name": "Google Trends TW", "url": "https://trends.google.com/trending/rss?geo=TW", "kind": "trends"}
+  ]
+ },
+ "threads_keywords": {
+  "KR": ["티켓팅", "올리브영세일", "아이폰", "다이어리", "연말정산", "크리스마스", "황금연휴", "새해계획"],
+  "JP": ["連休", "年末年始", "当落", "初売り", "福袋", "値上げ", "手帳", "iOS"],
+  "TW": ["連假", "補班", "搶票", "雙12", "跨年", "漲價", "J人", "iOS更新"]
+ }
+}

@@ -96,6 +96,30 @@ def rest_open(info, day):
     return info.get("state") == "rest" and info.get("until") and day >= date.fromisoformat(info["until"])
 
 
+def news_pilot(account, d):
+    """news.json 파일럿 계정이면 그 날짜의 하루 글 수 상한, 아니면 None. 시작 전 날짜도 None."""
+    f = ROOT / "news.json"
+    if not f.exists():
+        return None
+    conf = json.loads(f.read_text(encoding="utf-8"))
+    if account not in conf.get("accounts", {}) or d < date.fromisoformat(conf["ramp"][0]["from"]):
+        return None
+    return max(s["per_day"] for s in conf["ramp"] if date.fromisoformat(s["from"]) <= d)
+
+
+def news_logged():
+    """news.py add가 기록한(취소되지 않은) 본문 경로."""
+    f = ROOT / "news" / "log.jsonl"
+    live = set()
+    for x in (f.read_text(encoding="utf-8").splitlines() if f.exists() else []):
+        r = json.loads(x) if x.strip() else {}
+        if r.get("status") == "cancelled":
+            live.discard(r["textfile"])
+        elif "account" in r:
+            live.add(r["textfile"])
+    return live
+
+
 def check():
     st, ds = status(), dashboards()
     label = labels(ds)
@@ -161,8 +185,14 @@ def check():
             until = f" ({info['until']}까지)" if info.get("until") else ""
             errs.append(f"{tag} — {BLOCKED.get(info.get('state'), info.get('state'))} 계정{until}")
         day_count[(a, d)].add(f"sched:{when}")
-        if not campaign and len(day_count[(a, d)]) > DAILY_CAP:
-            errs.append(f"{tag} — 하루 {DAILY_CAP}개 상한 초과 ({len(day_count[(a, d)])}건, 현지 날짜 기준)")
+        cap = (info or {}).get("daily_cap", DAILY_CAP)
+        pilot = news_pilot(a, d)
+        if pilot is not None:             # 뉴스 파일럿 계정: 날짜별 단계(news.json ramp)가 상한이고, news.py로 넣은 줄만 받는다
+            cap = min(cap, pilot)
+            if textfile not in news_logged():
+                errs.append(f"{tag} — 뉴스 파일럿 계정({textfile}). 이 기간 글은 news.py add로만 넣는다(홍보는 --promo)")
+        if not campaign and len(day_count[(a, d)]) > cap:
+            errs.append(f"{tag} — 하루 {cap}개 상한 초과 ({len(day_count[(a, d)])}건, 현지 날짜 기준)")
         tf = ROOT / textfile
         if tf.exists():
             blocks, notes = lint_for_account(tf.read_text(encoding="utf-8"), a, ROOT)

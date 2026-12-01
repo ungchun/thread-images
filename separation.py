@@ -72,7 +72,7 @@ def usages(root):
             continue
         imgs = []
         for col in c[3:5]:
-            imgs += [image_key(root, x) for x in col.lstrip("!").split(",") if x.strip() and x.strip() != "-"]
+            imgs += [image_key(root, x) for x in col.lstrip("!").split(",") if x.strip() not in ("", "-", "text")]   # text: 글만 올리는 줄
         out.append({"account": c[1], "when": _utc(c[0]), "images": imgs, "sentences": reply_sentences(_read(root, c[2]))})
     f = root / "posted.log"
     for line in f.read_text(encoding="utf-8").splitlines() if f.exists() else []:

@@ -39,7 +39,7 @@ SCHEDULE = ROOT / "schedule.txt"
 DONE = ROOT / "done"
 STATUS = ROOT / "accounts" / "status.json"
 POSTED_LOG = ROOT / "posted.log"
-DAILY_CAP = 1          # 계정당 하루(현지 날짜) 1개
+DAILY_CAP = 1          # 계정당 하루(현지 날짜) 1개. status.json의 daily_cap이 있으면 그 계정만 그 값(뉴스 계정 단계 늘리기)
 REST_TESTS = 2         # 휴식 종료 뒤 복귀 테스트 건수. 1건은 우연에 너무 흔들려 2건으로 본다(2026-10-22 승인)
 OPEN_STATES = {"active", "official"}
 REPLY_DELAY_MIN = 25   # cron이 30분 간격이라 25분이면 바로 다음 회차에 답글이 나간다
@@ -160,7 +160,7 @@ def hold_reason(account, now, states, count=None):
             return "resttest"       # 복귀 테스트는 끝났다. 48시간 판정 뒤 status.json을 바꾼다
     elif state not in OPEN_STATES:
         return state or "unknown"   # paused·banned·dead
-    if count(account, datetime.combine(today, datetime.min.time(), tz)) >= DAILY_CAP:
+    if count(account, datetime.combine(today, datetime.min.time(), tz)) >= info.get("daily_cap", DAILY_CAP):
         return "cap"
     return None
 
@@ -340,18 +340,21 @@ def parse(line):
     """한 줄을 (시각, 계정, 본문, threads이미지, ig이미지, 완료집합)으로 푼다."""
     f = line.split("\t")
     when, account, textfile = f[0], f[1], f[2]
-    tw = [] if len(f) < 4 or f[3] == "-" else f[3].lstrip("!").split(",")
+    tw = [] if len(f) < 4 or f[3] in ("-", "text") else f[3].lstrip("!").split(",")
     ig = [] if len(f) < 5 or f[4] == "-" else f[4].split(",")
     done = set(f[5].replace("done:", "").split(",")) if len(f) > 5 and f[5] else set()
     if len(f) > 3 and f[3].startswith("!"):
         done.add("!")                          # 스포일러 표시. done 집합에 실어 render까지 보존한다
+    if len(f) > 3 and f[3] == "text":
+        done.add("text")                       # 글만 올리는 Threads 글(뉴스 계정). 같은 방식으로 render까지 보존한다
     return when, account, textfile, tw, ig, done
 
 
 def render(when, account, textfile, tw, ig, done):
     mark = "!" if "!" in done else ""
-    done = done - {"!"}
-    cols = [when, account, textfile, mark + (",".join(tw) or "-"), ",".join(ig) or "-"]
+    col = "text" if "text" in done else mark + (",".join(tw) or "-")
+    done = done - {"!", "text"}
+    cols = [when, account, textfile, col, ",".join(ig) or "-"]
     if done:
         cols.append("done:" + ",".join(sorted(done)))
     return "\t".join(cols)
@@ -411,7 +414,8 @@ def main():
             changed = True
 
         # 새 본문을 올리기 직전에만 운영 규칙을 본다. 답글 재시도(위)는 이미 나간 글이라 막지 않는다.
-        if "threads" not in done and tw_imgs and campaign is None:
+        tw_on = bool(tw_imgs) or "text" in done   # 글만 올리는 줄도 Threads 대상이다
+        if "threads" not in done and tw_on and campaign is None:
             try:
                 scoped_states = kitty_campaign.authorized_states(
                     states, when, account, textfile, tw_imgs, body)
@@ -429,7 +433,7 @@ def main():
 
         # 이미지가 준비 안 된 플랫폼은 건너뛴다. 예약은 남아 다음 회차에 다시 본다.
         targets = []
-        if "threads" not in done and tw_imgs:
+        if "threads" not in done and tw_on:
             targets.append(("threads", THREADS, tw_imgs, False))
         if "ig" not in done and ig_imgs:
             targets.append(("ig", INSTAGRAM, ig_imgs, True))
@@ -471,9 +475,9 @@ def main():
         # 예약한 플랫폼이 전부 끝났을 때만 줄을 지운다. 파일 정리는 루프 뒤에서 한다 —
         # 여러 줄이 같은 파일(공통 인트로 영상 등)을 쓰면 여기서 옮기는 순간
         # 뒤 줄이 "이미지 없음"으로 죽는다.
-        need = {n for n, imgs in (("threads", tw_imgs), ("ig", ig_imgs)) if imgs}
+        need = {n for n, on in (("threads", tw_on), ("ig", bool(ig_imgs))) if on}
         reply_pending = any(d.startswith("reply-") for d in done)
-        if need and need <= (done - {"!"}) and not reply_pending:
+        if need and need <= (done - {"!", "text"}) and not reply_pending:
             finished.append((textfile, tw_imgs, ig_imgs))
             changed = True
         else:
@@ -540,6 +544,7 @@ def _selfcheck():
     assert media_kind("a.mov", "U", ig=True) == {"media_type": "REELS", "video_url": "U"}
     _check_archive()
     _check_hold()
+    _check_text_only()
     t, e = spoilers("a||bc||d ||éf||")
     assert t == "abcd éf" and e == [{"entity_type": "SPOILER", "offset": 1, "length": 2},
                                     {"entity_type": "SPOILER", "offset": 5, "length": 2}], (t, e)
@@ -570,9 +575,23 @@ def _check_hold():
     assert hold_reason("inkling01", now, st, zero) == "rest"      # 대만 11/05 11:00 < until
     assert hold_reason("shu.lin_03", now, st, zero) is None       # 복귀 테스트 첫 건
     assert hold_reason("shu.lin_03", now, st, two) == "resttest"
+    st["ac_dd91"] = {"state": "active", "daily_cap": 2}           # 뉴스 계정: 그 계정만 하루 2개
+    assert hold_reason("ac_dd91", now, st, one) is None
+    assert hold_reason("ac_dd91", now, st, two) == "cap"
     seen = []
     hold_reason("pim.pm_02", now, st, lambda a, s: seen.append(s) or 0)
     assert seen[0].isoformat() == "2026-11-05T00:00:00+07:00", seen   # 현지 자정부터 센다
+
+
+def _check_text_only():
+    """글만 올리는 줄(4열 text): 미디어 없이 Threads 대상이고, 다시 쓸 때 text 표시가 남는다."""
+    line = "2026-12-03T10:00:00+00:00\tac_dd91\ttexts/trace/news/kr/a.txt\ttext\t-"
+    when, a, tf, tw, ig, done = parse(line)
+    assert tw == [] and ig == [] and done == {"text"}, (tw, ig, done)
+    assert render(when, a, tf, tw, ig, done) == line
+    done |= {"reply-threads:123"}
+    assert render(when, a, tf, tw, ig, done).endswith("\ttext\t-\tdone:reply-threads:123")
+    assert parse(render(when, a, tf, tw, ig, done))[5] == {"text", "reply-threads:123"}
 
 
 def _check_archive():

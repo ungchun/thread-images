@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<!-- 설치: cp ops/news.daily.plist ~/Library/LaunchAgents/com.trace.news.daily.plist && launchctl load ~/Library/LaunchAgents/com.trace.news.daily.plist
+     해제: launchctl unload ~/Library/LaunchAgents/com.trace.news.daily.plist
+     매일 06:10·17:40(한국 시각). 아침 실행은 그날 저녁 자리를, 저녁 실행은 다음 날 아침 자리를 채운다(news.json lookahead_hours 18, veto_hours 6).
+     Actions 발행(매시 :00·:30)과 겹치지 않게 10분 비켜 둔다. Mac이 자고 있었으면 깨어날 때 돈다.
+     전용 작업 트리에서 돈다: git -C ~/github/thread-images worktree add ~/github/thread-images-news origin/main -->
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.trace.news.daily</string>
+  <key>ProgramArguments</key>
+  <array><string>/bin/zsh</string><string>-lc</string><string>/Users/yoo/github/thread-images-news/news_daily.sh</string></array>
+  <key>StartCalendarInterval</key>
+  <array>
+    <dict><key>Hour</key><integer>6</integer><key>Minute</key><integer>10</integer></dict>
+    <dict><key>Hour</key><integer>17</integer><key>Minute</key><integer>40</integer></dict>
+  </array>
+  <key>StandardOutPath</key><string>/Users/yoo/.cache/trace-news/launchd.log</string>
+  <key>StandardErrorPath</key><string>/Users/yoo/.cache/trace-news/launchd.log</string>
+</dict>
+</plist>
