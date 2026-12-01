@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-01T02:37:56.976587+00:00",
+ "generated": "2026-12-01T22:54:29.750994+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -445,7 +445,7 @@
     "hour": {
      "8": {
       "n": 12,
-      "score": 1.22,
+      "score": 1.2,
       "median": 6
      },
      "18": {
@@ -454,19 +454,19 @@
       "median": 6
      },
      "19": {
-      "n": 2,
-      "score": 1.17,
-      "median": 11
+      "n": 3,
+      "score": 1.4,
+      "median": 7
      },
      "20": {
       "n": 4,
-      "score": 0.4,
-      "median": 2
+      "score": 0.47,
+      "median": 3
      },
      "21": {
       "n": 1,
-      "score": 0.67,
-      "median": 9
+      "score": 0.73,
+      "median": 10
      },
      "22": {
       "n": 1,
@@ -477,22 +477,22 @@
     "wday": {
      "월": {
       "n": 3,
-      "score": 0.67,
+      "score": 0.73,
       "median": 6
      },
      "화": {
-      "n": 9,
-      "score": 0.87,
+      "n": 10,
+      "score": 0.91,
       "median": 6
      },
      "수": {
       "n": 9,
-      "score": 1.32,
+      "score": 1.28,
       "median": 7
      },
      "목": {
       "n": 3,
-      "score": 1.18,
+      "score": 1.0,
       "median": 5
      },
      "토": {
@@ -503,13 +503,13 @@
     },
     "media": {
      "CAROUSEL_ALBUM": {
-      "n": 29,
-      "score": 0.94,
+      "n": 30,
+      "score": 1.02,
       "median": 6
      },
      "IMAGE": {
       "n": 1,
-      "score": 1.18,
+      "score": 1.0,
       "median": 5
      }
     },
@@ -522,23 +522,23 @@
       "hours": {
        "8": {
         "n": 1,
-        "score": 0.81,
+        "score": 0.8,
         "median": 11
        },
        "18": {
         "n": 1,
-        "score": 1.11,
+        "score": 1.09,
         "median": 15
        },
        "19": {
         "n": 1,
-        "score": 1.41,
+        "score": 1.38,
         "median": 19
        },
        "21": {
         "n": 1,
-        "score": 0.67,
-        "median": 9
+        "score": 0.73,
+        "median": 10
        }
       },
       "best_hour": 19,
@@ -565,18 +565,18 @@
      "trace.planner.tw": {
       "flag": "TW",
       "posts": 2,
-      "avg": 11,
-      "max": 13,
+      "avg": 12,
+      "max": 14,
       "hours": {
        "8": {
         "n": 1,
-        "score": 1.13,
-        "median": 13
+        "score": 1.12,
+        "median": 14
        },
        "18": {
         "n": 1,
-        "score": 0.87,
-        "median": 10
+        "score": 0.88,
+        "median": 11
        }
       },
       "best_hour": 8,
@@ -607,18 +607,18 @@
       "hours": {
        "8": {
         "n": 3,
-        "score": 1.32,
+        "score": 1.28,
         "median": 10
        },
        "18": {
         "n": 1,
-        "score": 0.53,
+        "score": 0.51,
         "median": 4
        },
        "20": {
         "n": 1,
-        "score": 0.26,
-        "median": 2
+        "score": 0.38,
+        "median": 3
        }
       },
       "best_hour": 8,
@@ -736,26 +736,26 @@
      "appfinds_anz": {
       "flag": "AU",
       "posts": 4,
-      "avg": 4,
-      "max": 6,
+      "avg": 5,
+      "max": 7,
       "hours": {
        "8": {
         "n": 2,
-        "score": 0.82,
+        "score": 0.7,
         "median": 3
        },
        "18": {
         "n": 1,
-        "score": 1.41,
+        "score": 1.2,
         "median": 6
        },
        "19": {
         "n": 1,
-        "score": 0.94,
-        "median": 4
+        "score": 1.4,
+        "median": 7
        }
       },
-      "best_hour": 18,
+      "best_hour": 19,
       "best_n": 1,
       "state": "active",
       "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
@@ -778,22 +778,27 @@
      },
      "trace.planner.jp": {
       "flag": "JP",
-      "posts": 2,
-      "avg": 3,
-      "max": 6,
+      "posts": 3,
+      "avg": 4,
+      "max": 7,
       "hours": {
        "8": {
         "n": 1,
-        "score": 1.71,
+        "score": 1.29,
         "median": 6
        },
        "18": {
         "n": 1,
-        "score": 0.29,
+        "score": 0.21,
         "median": 1
+       },
+       "19": {
+        "n": 1,
+        "score": 1.5,
+        "median": 7
        }
       },
-      "best_hour": 8,
+      "best_hour": 19,
       "best_n": 1,
       "state": "official",
       "note": "트레이스 공식 계정 일본 (정민 님 토큰, 10/23 등록)",
@@ -882,7 +887,7 @@
       "best_hour": null,
       "best_n": 0,
       "state": "active",
-      "note": "2026-11-24 오너 지정 트레이스 홍보(x1124) 발행 요청으로 운영 재개",
+      "note": "뉴스 파일럿(2026-12-03~12-17, news.json): 이 기간 글은 news.py add로만. 하루 상한은 news.json ramp가 날짜별로 정하고 daily_cap 2는 run.py용. 이전: 2026-11-24 오너 지정 트레이스 홍보(x1124) 발행 요청으로 운영 재개",
       "until": null,
       "health": {
        "n": 0,
@@ -1138,7 +1143,7 @@
       "best_hour": null,
       "best_n": 0,
       "state": "active",
-      "note": "",
+      "note": "뉴스 파일럿(2026-12-03~12-17, news.json): 이 기간 글은 news.py add로만. 하루 상한은 news.json ramp가 날짜별로 정하고 daily_cap 2는 run.py용",
       "until": null,
       "health": {
        "n": 0,
@@ -1458,7 +1463,7 @@
       "best_hour": null,
       "best_n": 0,
       "state": "active",
-      "note": "",
+      "note": "뉴스 파일럿(2026-12-03~12-17, news.json): 이 기간 글은 news.py add로만. 하루 상한은 news.json ramp가 날짜별로 정하고 daily_cap 2는 run.py용",
       "until": null,
       "health": {
        "n": 0,
@@ -2094,41 +2099,6 @@
    "done": []
   },
   {
-   "account": "appfindsna9",
-   "project": "trace",
-   "country": "US",
-   "flag": "🇺🇸",
-   "utc": "2026-12-01T02:26:38.735807+00:00",
-   "local": "2026-11-30 21:26",
-   "text": "wait… why did nobody tell me\nyou can put your whole schedule on your lock screen??!!\n---\nmedia: -\nThis is the app\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_us_appfindsna9&mt=8",
-   "media": [
-    "trace/x1128/9606_A_en-US.png",
-    "trace/x1128/9606_F_en-US.png",
-    "trace/x1128/9606_E_en-US.png"
-   ],
-   "ig": [],
-   "done": [
-    "reply-threads:18116799374127125",
-    "threads"
-   ]
-  },
-  {
-   "account": "trace.planner.jp",
-   "project": "trace",
-   "country": "JP",
-   "flag": "🇯🇵",
-   "utc": "2026-12-01T10:00:00+00:00",
-   "local": "2026-12-01 19:00",
-   "text": "iPhone使ってる人、12月のロック画面これにしてみて\nスマホを見るたびに今月の予定がぜんぶ目に入るから\n忘年会もクリスマスも、もううっかり忘れない☁️\n---\ndelay: 30\nmedia: -\nこのロック画面は、iPhoneアプリ「Trace」で作れます\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_jp_trace.planner.jp&mt=8",
-   "media": [
-    "trace/cal/2612/month_jp_hand.jpg",
-    "trace/cal/2612/month_jp_lock.png",
-    "trace/cal/2612/month_jp_close.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
    "account": "appfinds_anz",
    "project": "trace",
    "country": "AU",
@@ -2383,35 +2353,35 @@
    "account": "appfinds_anz",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-15",
+   "until": "2026-12-16",
    "reason": "48시간 조회수 100 미만 3회 연속 (1, 3, 3)"
   },
   {
    "account": "appfinds_id",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-15",
+   "until": "2026-12-16",
    "reason": "48시간 조회수 100 미만 3회 연속 (16, 5, 2)"
   },
   {
    "account": "appfinds_my",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-15",
+   "until": "2026-12-16",
    "reason": "48시간 조회수 100 미만 3회 연속 (7, 0, 3)"
   },
   {
    "account": "appfinds_ph",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-15",
+   "until": "2026-12-16",
    "reason": "48시간 조회수 100 미만 3회 연속 (6, 19, 4)"
   },
   {
    "account": "appfindsna9",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-14",
+   "until": "2026-12-15",
    "reason": "48시간 조회수 100 미만 3회 연속 (11, 19, 15)"
   },
   {
@@ -2435,6 +2405,28 @@
  "hits": [],
  "posts": [
   {
+   "id": "18375747049246078",
+   "account": "trace.planner.jp",
+   "project": "trace",
+   "country": "JP",
+   "flag": "🇯🇵",
+   "utc": "2026-12-01T10:02:29+00:00",
+   "date": "2026-12-01",
+   "local": "12/01 19:02",
+   "text": "iPhone使ってる人、12月のロック画面これにしてみて\nスマホを見るたびに今月の予定がぜんぶ目に入るから\n忘年会もクリスマスも、もううっかり忘れない☁️",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@trace.planner.jp/post/DgZuAn6oBo-",
+   "views": 7,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
    "id": "18116799374127125",
    "account": "appfindsna9",
    "project": "trace",
@@ -2446,7 +2438,7 @@
    "text": "wait… why did nobody tell me\nyou can put your whole schedule on your lock screen??!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@appfindsna9/post/DgY3FWuFpgj",
-   "views": 9,
+   "views": 10,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -2644,7 +2636,7 @@
    "text": "Sejak tampil di lock screen, sekarang aku nggak pernah lupa tugas lagi",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@appfinds_id/post/DgSXqryFR-d",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -2688,7 +2680,7 @@
    "text": "hang on… why did no one tell me\nyou can put your entire schedule on the lock screen??!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@appfinds_anz/post/DgRx41EEZhR",
-   "views": 4,
+   "views": 7,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -2930,7 +2922,7 @@
    "text": "沒想到把行程放到鎖定畫面上，會這麼好看 🥹🥹",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace.planner.tw/post/DgJMnxwmQT1",
-   "views": 13,
+   "views": 14,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -3106,7 +3098,7 @@
    "text": "內建行程的鎖定畫面桌布 🗓️✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace.planner.tw/post/DgHv0fXoPPM",
-   "views": 10,
+   "views": 11,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
