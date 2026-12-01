@@ -47,6 +47,14 @@ due=$(python3 news.py due 2>>$LOG) || { print "$(stamp) news.py due 실패 — �
 due=$(print -r -- "$due" | awk -F'\t' 'NF>=4')
 if [ -z "$due" ]; then
   print "$(stamp) 빈 자리 없음" >> $LOG
+  # 채울 자리가 없어도 나간 글 링크는 알린다(12.5시간: 06:10·17:40 사이가 최대 12.5시간이라 빠짐없이)
+  posted=$(python3 news.py posted 12.5)
+  if [ -n "$posted" ]; then
+    { print "## $(date '+%Y-%m-%d %H:%M') 뉴스 계정 — 나간 글"; print -r -- "$posted"; print
+      [ -f $MAIN/pending/news.md ] && cat $MAIN/pending/news.md; true
+    } > $MAIN/pending/news.md.tmp && mv $MAIN/pending/news.md.tmp $MAIN/pending/news.md
+    osascript -e "display notification \"나간 글 $(print -r -- "$posted" | wc -l | tr -d ' ')건 — pending/news.md\" with title \"Trace 뉴스 계정\"" 2>/dev/null
+  fi
   exit 0
 fi
 print "$(stamp) 시작\n$due" >> $LOG
@@ -70,14 +78,14 @@ print "$(stamp) 끝 (올리기 종료 코드 $shipped)" >> $LOG
 
 # 오너 알림: 이번에 넣은 예약 + 지난 12시간에 나간 글 링크 → pending/news.md 맨 위, 맥 알림
 added=$(python3 news.py since $start)
-posted=$(python3 news.py posted 12)
+posted=$(python3 news.py posted 12.5)
 n=$( [ -n "$added" ] && print -r -- "$added" | wc -l | tr -d ' ' || print 0)
 if [ $shipped -eq 0 ]; then state="올림"; else state="못 올림 — $LOG 확인"; fi
 {
   print "## $(date '+%Y-%m-%d %H:%M') 뉴스 계정 예약 ${n}건 ($state)"
   [ -n "$added" ] && print -r -- "$added"
   [ -n "$added" ] && print "빼려면 세션에 \"뉴스 글 빼: <파일>\"이라고 하거나 \`$WT/news_cancel.sh <파일>\`. 나가기 6시간 전까지."
-  [ -n "$posted" ] && { print "지난 12시간에 나간 글:"; print -r -- "$posted"; }
+  [ -n "$posted" ] && { print "최근 나간 글:"; print -r -- "$posted"; }
   print "<details><summary>정리</summary>\n"
   print -r -- "$summary" | tail -40
   print "</details>\n"
