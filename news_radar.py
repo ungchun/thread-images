@@ -13,6 +13,7 @@
 import hashlib
 import json
 import math
+import os
 import re
 import statistics
 from collections import defaultdict
@@ -25,6 +26,7 @@ CONF = json.loads((ROOT / "news.json").read_text(encoding="utf-8"))
 CACHE = Path.home() / ".cache" / "trace-news"
 SNAP = CACHE / "snap"
 RANK = CACHE / "rank"
+HIST_D = 3             # 지난 후보표를 이만큼 남긴다(판정과 예약 사이에 표가 다시 만들어져도 id를 찾게)
 
 WINDOW_H = 24          # 묶기·순위 대상: 최근 24시간 스냅샷에 보인 글
 VEL_GAP_H = 1.0        # 속도는 최신 스냅샷과 이만큼 이상 앞선 스냅샷을 비교한다
@@ -42,7 +44,9 @@ DATE_RE = {
     "JP": re.compile(r"(\d{1,2})月(\d{1,2})日|(\d{1,2})/(\d{1,2})|来年|年明け|来週|今週末"),
     "TW": re.compile(r"(\d{1,2})月(\d{1,2})日|(\d{1,2})/(\d{1,2})|明年|下週|本週"),
 }
-EFFECT_RE = re.compile(r"부터|시행|から|開始|スタート|起|上路|開賣|開放|마감|締め切り|截止")
+# 날짜가 걸린 시작·마감 말. から·起 같은 흔한 조사·글자는 날짜 바로 뒤일 때만 센다(一起·引起 제외)
+EFFECT_RE = re.compile(r"부터|시행|마감|(?:日|月|時)から|開始|スタート|締め切り|(?:日|月|號|号)起|上路|開賣|開放|截止")
+SUBJ_RE = re.compile(r"[「『《〈]([^」』》〉]{1,30})[」』》〉]")   # 일본·대만 제목의 주어(상호·작품명)
 
 
 # ── 스냅샷 ───────────────────────────────────────────
@@ -59,7 +63,10 @@ def snapshots(cc, now=None, hours=48):
 
 
 def key(item):
-    return item.get("link") or item["source"] + "|" + item["title"]
+    """글 하나의 이름. Google Trends 피드는 모든 항목의 link가 같아 제목으로 가른다."""
+    if "Trends" in item.get("source", "") or not item.get("link"):
+        return item["source"] + "|" + item["title"]
+    return item["link"]
 
 
 def published(item):
@@ -107,14 +114,15 @@ def item_heat(vel):
     for s, vs in by_src.items():
         vs = sorted(vs)
         scale[s] = max(vs[min(len(vs) - 1, int(len(vs) * SCALE_PCT))], 1e-9)
-    return {k: min(v / (scale[s] * S_CAP), 1.0) * 2 if v > 0 else 0.0 for k, (v, _, s) in vel.items()}
+    return {k: min(v / (scale[s] * S_CAP), 1.0) if v > 0 else 0.0 for k, (v, _, s) in vel.items()}
 
 
 # ── 묶기 ─────────────────────────────────────────────
 
 def tokens(title):
-    """한국어는 낱말(조사 뗌), 일본어·중국어는 한자·가나 2글자 조각, 영문·숫자는 낱말."""
-    t = re.sub(r"[\[【(（〈《「『].*?[\]】)）〉》」』]", " ", title)     # [속보]·【漫画】 같은 머리표
+    """한국어는 낱말(조사 뗌), 일본어·중국어는 한자·가나 2글자 조각(히라가나끼리는 뺀다), 영문·숫자는 낱말.
+    [속보]·【漫画】 같은 짧은 머리표만 지운다. 「」『』《》 안은 주어라 남긴다."""
+    t = re.sub(r"[\[【][^\]】]{0,10}[\]】]", " ", title)
     out = set()
     for w in re.findall(r"[가-힣]+", t):
         for p in PARTICLES:
@@ -124,14 +132,29 @@ def tokens(title):
         if len(w) >= 2 and w not in STOP:
             out.add(w)
     for run in re.findall(r"[぀-ヿ一-鿿]+", t):
-        out |= {run[i:i + 2] for i in range(len(run) - 1)} - STOP
+        out |= {run[i:i + 2] for i in range(len(run) - 1)
+                if not re.fullmatch(r"[぀-ゟ]{2}", run[i:i + 2])} - STOP   # から·ます 같은 문법 조각 제외
     out |= {w.lower() for w in re.findall(r"[A-Za-z]{2,}|\d{2,}", t)}
     return out
 
 
+def subject(title):
+    """「すき家」·《進擊的巨人》처럼 괄호로 짚은 주어의 조각."""
+    out = set()
+    for m in SUBJ_RE.findall(title):
+        out |= tokens(m) or {m}
+    return out
+
+
+def different_subject(a, b):
+    """둘 다 주어를 짚었는데 겹치지 않으면 같은 틀의 다른 소식이다(「丸亀製麺」が値上げ vs 「すき家」が値上げ)."""
+    return bool(a) and bool(b) and not (a & b)
+
+
 def cluster(items):
-    """[{rep, items, toks}] — idf 가중 겹침(작은 쪽 기준)이 SIM 이상이면 같은 소재."""
+    """[{items, toks, subj}] — idf 가중 겹침(작은 쪽 기준)이 SIM 이상이고 주어가 갈리지 않으면 같은 소재."""
     toks = [tokens(i["title"]) for i in items]
+    subs = [subject(i["title"]) for i in items]
     df = defaultdict(int)
     for ts in toks:
         for w in ts:
@@ -139,13 +162,13 @@ def cluster(items):
     n = max(len(items), 1)
     idf = {w: math.log(1 + n / c) for w, c in df.items()}
     groups = []
-    for it, ts in zip(items, toks):
+    for it, ts, sj in zip(items, toks, subs):
         if not ts:
             continue
         best, best_s = None, 0.0
         for g in groups:
             shared = ts & g["toks"]
-            if len(shared) < 2:
+            if len(shared) < 2 or different_subject(sj, g["subj"]):
                 continue
             s = sum(idf[w] for w in shared) / min(sum(idf[w] for w in ts), sum(idf[w] for w in g["toks"]))
             if s > best_s:
@@ -153,8 +176,9 @@ def cluster(items):
         if best and best_s >= SIM:
             best["items"].append(it)
             best["toks"] |= ts
+            best["subj"] |= sj
         else:
-            groups.append({"items": [it], "toks": set(ts)})
+            groups.append({"items": [it], "toks": set(ts), "subj": set(sj)})
     return groups
 
 
@@ -189,7 +213,7 @@ def date_pts(cc, text, today):
                 continue
         else:
             pts = max(pts, 6)                      # 내년·다음 달 같은 말
-    if EFFECT_RE.search(text):
+    if pts and EFFECT_RE.search(text):            # 날짜가 있을 때만 "그날부터"를 더 친다
         pts = min(15, pts + 4)
     return pts
 
@@ -207,18 +231,20 @@ def beat_hot(doc, cc):
 
 def used_recent(days=7):
     """최근에 쓴 소재의 출처 링크와 제목 낱말(같은 소식 다시 쓰지 않기)."""
+    from news import cancelled_files
     f = ROOT / "news" / "log.jsonl"
     cut = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
-    links, toks = set(), []
+    gone = cancelled_files()                       # 오너가 뺀 글의 소식은 다시 후보가 될 수 있다
+    links, toks = set(), []                      # toks: [(낱말, 주어)]
     for x in (f.read_text(encoding="utf-8").split("\n") if f.exists() else []):
         e = json.loads(x) if x.strip() else {}
-        if e.get("at", "") >= cut and e.get("status") != "cancelled":
+        if e.get("at", "") >= cut and e.get("status") != "cancelled" and e.get("textfile") not in gone:
             if e.get("source"):
                 links.add(e["source"])
             for l in (e.get("cluster") or {}).get("links", []):
                 links.add(l)
             if (e.get("cluster") or {}).get("title"):
-                toks.append(tokens(e["cluster"]["title"]))
+                toks.append((tokens(e["cluster"]["title"]), subject(e["cluster"]["title"])))
     return links, toks
 
 
@@ -229,11 +255,12 @@ def rank(cc, now=None):
     if not snaps:
         return []
     heat = item_heat(velocities(snaps))
-    latest = {}
+    latest, first = {}, {}
     for t, doc in snaps:
-        if now - t <= timedelta(hours=WINDOW_H):
-            for it in doc.get("items", []):
-                latest[key(it)] = {**it, "seen": t.isoformat()}
+        for it in doc.get("items", []):
+            first.setdefault(key(it), t.isoformat())
+            if now - t <= timedelta(hours=WINDOW_H):
+                latest[key(it)] = {**it, "seen": t.isoformat(), "first": first[key(it)]}
     trends = [i for i in latest.values() if "Trends" in i["source"]]
     items = [i for i in latest.values() if "Trends" not in i["source"]]
     with_threads = [d for _, d in snaps if d.get("threads")]
@@ -248,7 +275,9 @@ def rank(cc, now=None):
         if any(w in text for w in BANNED[cc]):
             continue
         links = [i["link"] for i in its if i.get("link")]
-        if used_links & set(links) or any(len(g["toks"] & u) >= max(3, 0.6 * min(len(u), len(g["toks"]))) for u in used_toks):
+        if used_links & set(links) or any(not different_subject(g["subj"], us)
+                                          and len(g["toks"] & u) >= max(3, 0.6 * min(len(u), len(g["toks"])))
+                                          for u, us in used_toks):
             continue
         h = max(heat.get(key(i), 0.0) for i in its)
         srcs = {i["source"] for i in its}
@@ -266,27 +295,42 @@ def rank(cc, now=None):
         date_p = date_pts(cc, text, today)
         score = round(heat_p + spread_p + trend_p + beat_p + date_p, 1)
         rep = max(its, key=lambda i: (heat.get(key(i), 0), len(i.get("summary") or "")))
-        cid = hashlib.sha1(("|".join(sorted(links)) or rep["title"]).encode()).hexdigest()[:10]
+        # id는 묶음에서 가장 먼저 본 글로 정한다. 새 기사가 붙거나 빠져도 그 글이 창 안에 있는 한 같은 id다
+        anchor = min(its, key=lambda i: (i["first"], key(i)))
+        cid = hashlib.sha1(key(anchor).encode()).hexdigest()[:10]
         out.append({"id": cid, "country": cc, "title": rep["title"], "score": score,
                     "parts": {"heat": round(heat_p, 1), "spread": spread_p, "trend": round(trend_p, 1),
                               "beat": round(beat_p, 1), "date": date_p},
                     "beat": b, "beat_word": word, "sources": sorted(srcs), "links": links[:5],
                     "items": [{k: i.get(k) for k in ("source", "title", "link", "signal", "time", "summary")} for i in its[:6]]})
     out.sort(key=lambda c: -c["score"])
-    RANK.mkdir(parents=True, exist_ok=True)
-    (RANK / f"{cc}.json").write_text(json.dumps({"generated": now.isoformat(), "country": cc,
-                                                 "snapshots": len(snaps), "top": out[:TOP],
-                                                 "threads": threads},
-                                                ensure_ascii=False, indent=1), encoding="utf-8")
+    doc = json.dumps({"generated": now.isoformat(), "country": cc, "snapshots": len(snaps), "top": out[:TOP],
+                      "threads": threads}, ensure_ascii=False, indent=1)
+    hist = RANK / "hist" / cc
+    hist.mkdir(parents=True, exist_ok=True)
+    write_atomic(RANK / f"{cc}.json", doc)        # 판정 세션이 읽는 중에 2시간 수집이 다시 써도 반쯤 쓴 파일을 보지 않게
+    write_atomic(hist / f"{now:%Y%m%dT%H%M}.json", doc)
+    for f in hist.glob("*.json"):
+        if f.stem < f"{now - timedelta(days=HIST_D):%Y%m%dT%H%M}":
+            f.unlink()
     return out[:TOP]
 
 
+def write_atomic(path, text):
+    tmp = path.with_name(path.name + f".{os.getpid()}.tmp")
+    tmp.write_text(text, encoding="utf-8")
+    os.replace(tmp, path)
+
+
 def find(cc, cid):
-    f = RANK / f"{cc}.json"
-    if f.exists():
-        for c in json.loads(f.read_text(encoding="utf-8"))["top"]:
-            if c["id"] == cid:
-                return c
+    """지금 후보표에서, 없으면 지난 3일 후보표(최신부터)에서 id를 찾는다. 찾은 표의 시각을 rank_at으로 단다."""
+    files = [RANK / f"{cc}.json"] + sorted((RANK / "hist" / cc).glob("*.json"), reverse=True)
+    for f in files:
+        if f.exists():
+            doc = json.loads(f.read_text(encoding="utf-8"))
+            for c in doc["top"]:
+                if c["id"] == cid:
+                    return {**c, "rank_at": doc["generated"]}
     return None
 
 
@@ -310,6 +354,17 @@ def _selfcheck():
     snaps = [(t0, {"items": [{"source": "h", "title": "x", "link": "L", "n": 10}]}),
              (t0 + timedelta(hours=2), {"items": [{"source": "h", "title": "x", "link": "L", "n": 50}]})]
     assert velocities(snaps)["L"][0] == 20.0
+    # 리뷰(12/01) 회귀: 같은 틀 다른 주어는 따로, Trends는 제목으로 가르기, 흔한 から·起에 날짜 점수 없음, 기준값 2배에서 만점
+    jp = [{"source": "a", "title": "「丸亀製麺」が12月から値上げ 一部商品", "link": "j1"},
+          {"source": "b", "title": "「すき家」が12月から値上げへ 一部商品", "link": "j2"},
+          {"source": "c", "title": "丸亀製麺、12月から値上げ 一部商品で", "link": "j3"}]
+    assert sorted(len(g["items"]) for g in cluster(jp)) == [1, 2], [[i["link"] for i in g["items"]] for g in cluster(jp)]
+    tr = "https://trends.google.com/trending/rss?geo=JP"
+    assert key({"source": "Google Trends JP", "title": "a", "link": tr}) != key({"source": "Google Trends JP", "title": "b", "link": tr})
+    assert date_pts("JP", "新商品がこれから登場", today) == 0 and date_pts("TW", "一起來看", today) == 0
+    assert date_pts("JP", "12月5日から開始", today) == 15
+    h = item_heat({str(i): (float(i), 0, "s") for i in range(1, 101)})
+    assert abs(h["50"] - 50 / 192) < 1e-9 and h["96"] == 0.5 and h["100"] < 1, (h["50"], h["96"])
     print("ok")
 
 

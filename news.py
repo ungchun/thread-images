@@ -303,6 +303,14 @@ def kind_next(tl):
 
 # ── 검사 ─────────────────────────────────────────────
 
+def cancelled_files(log=None):
+    """마지막 기록이 취소인 본문(취소 뒤 다시 넣었으면 살아 있다)."""
+    live = {}
+    for e in log if log is not None else read_log():
+        live[e["textfile"]] = e.get("status") != "cancelled"
+    return {tf for tf, ok in live.items() if not ok}
+
+
 def account_cfg(account):
     """파일럿 계정이면 그 설정, 대조 계정이면 짝 파일럿의 나라와 control_of, 아니면 None."""
     if account in CONF["accounts"]:
@@ -348,8 +356,9 @@ def check(account, textfile, promo=False, topic=None, source=None, allow=()):
                 errs.append(f"올리지 않는 소재 낱말 '{w}' — 정말 괜찮으면 --allow {w}")
     gap = timedelta(days=CONF["topic_gap_days"])
     cut = (datetime.now(timezone.utc) - gap).isoformat()
+    gone = cancelled_files()
     for e in read_log():
-        if e.get("status") == "cancelled" or e["at"] < cut or (promo and e.get("kind") == "promo"):
+        if e.get("status") == "cancelled" or e["textfile"] in gone or e["at"] < cut or (promo and e.get("kind") == "promo"):
             continue
         if topic and e.get("topic") == topic:
             errs.append(f"같은 소재 '{topic}'를 {e['account']}가 {CONF['topic_gap_days']}일 안에 썼다")
@@ -429,6 +438,8 @@ def cancel(textfile):
 
 # ── 올리기 ───────────────────────────────────────────
 
+UNION = ["schedule.txt", "news/log.jsonl", "news/judgments.jsonl", "news/outcomes.jsonl"]
+REGEN = ["research/news/learn.md", "research/news/report.md"]
 SHIP_PATHS = ["schedule.txt", "news", "texts/trace/news", "texts/trace/npromo", "images/trace/npromo", "research/news"]
 TRAILER = "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
@@ -438,18 +449,21 @@ def git(*a):
 
 
 def ship(msg, tries=5):
-    """뉴스 경로만 커밋해 main에 올린다. Actions(run.py)가 schedule.txt를 같이 고쳐 부딪히면
-    저쪽 schedule.txt에 우리가 더한 줄만 다시 붙여 이어 간다. 다른 파일이 부딪히면 멈춘다(덮어쓰지 않는다)."""
+    """뉴스 경로만 커밋해 main에 올린다. 밀려서 부딪히면:
+    - 줄 단위 추가 파일(UNION: schedule.txt·news/*.jsonl)은 저쪽 판에 우리가 더한 줄만 다시 붙인다.
+    - 매번 새로 만드는 보고서(REGEN)는 우리 판을 쓴다.
+    - 그 밖의 파일이 부딪히면 멈춘다(덮어쓰지 않는다)."""
     paths = [p for p in SHIP_PATHS if (ROOT / p).exists()]
     git("add", "--", *paths)
     if git("diff", "--cached", "--quiet").returncode == 0:
         print("올릴 변경 없음")
         return True
-    added = [x[1:] for x in git("diff", "--cached", "-U0", "--", "schedule.txt").stdout.splitlines()
-             if x.startswith("+") and not x.startswith("+++")]
+    added = {f: [x[1:] for x in git("diff", "--cached", "-U0", "--", f).stdout.split("\n")
+                 if x.startswith("+") and not x.startswith("+++")] for f in UNION}
     if git("commit", "-q", "-m", msg + TRAILER).returncode:
         print("커밋 실패")
         return False
+    mine = git("rev-parse", "HEAD").stdout.strip()
     for _ in range(tries):
         if git("push", "-q", "origin", "HEAD:main").returncode == 0:
             print("푸시:", git("rev-parse", "--short", "HEAD").stdout.strip())
@@ -458,14 +472,19 @@ def ship(msg, tries=5):
         r = git("rebase", "--autostash", "origin/main")
         while r.returncode:
             stuck = git("diff", "--name-only", "--diff-filter=U").stdout.split()
-            if stuck != ["schedule.txt"]:
+            other = [f for f in stuck if f not in UNION and f not in REGEN]
+            if not stuck or other:
                 git("rebase", "--abort")
-                print("부딪힌 파일:", stuck, "— 손으로 풀어야 한다. 커밋은 로컬에 남았다")
+                print("부딪힌 파일:", other or stuck, "— 손으로 풀어야 한다. 커밋은 로컬에 남았다(판정은 캐시에도 있다)")
                 return False
-            theirs = git("show", "origin/main:schedule.txt").stdout.rstrip("\n").split("\n")
-            have = set(theirs)
-            (ROOT / "schedule.txt").write_text("\n".join(theirs + [x for x in added if x not in have]) + "\n", encoding="utf-8")
-            git("add", "schedule.txt")
+            for f in stuck:
+                if f in REGEN:
+                    (ROOT / f).write_text(git("show", f"{mine}:{f}").stdout, encoding="utf-8")
+                else:
+                    theirs = git("show", f"origin/main:{f}").stdout.rstrip("\n").split("\n")
+                    have = set(theirs)
+                    (ROOT / f).write_text("\n".join(theirs + [x for x in added[f] if x not in have]) + "\n", encoding="utf-8")
+                git("add", f)
             r = subprocess.run(["git", "-C", str(ROOT), "-c", "core.editor=true", "rebase", "--continue"],
                                capture_output=True, text=True)
         gate = subprocess.run([sys.executable, str(ROOT / "gate.py")], capture_output=True, text=True, cwd=ROOT)
@@ -524,20 +543,21 @@ def views_by_id():
 JUDGE = ROOT / "news" / "judgments.jsonl"
 OUTCOMES = ROOT / "news" / "outcomes.jsonl"            # 커밋되는 사본(learn이 캐시에서 합친다)
 OUT_CACHE = CACHE / "outcomes.jsonl"                   # 2시간 수집이 쓰는 곳(작업 트리는 매번 초기화된다)
+JUDGE_CACHE = CACHE / "judgments.jsonl"                # 판정 캐시 사본
 
 
 def jsonl(path):
     return [json.loads(x) for x in (path.read_text(encoding="utf-8").split("\n") if path.exists() else []) if x.strip()]   # splitlines는 본문 속 U+2028에서도 자른다
 
 
-def probe(cc, q, since=None, quiet=False):
+def probe(cc, q, since=None, quiet=False, kind="judge"):
     """Threads 로그아웃 검색. since(UTC) 뒤의 글만 센다(기본 7일)."""
     sys.path.insert(0, str(ROOT))
     import scout
     since = since or datetime.now(timezone.utc) - timedelta(days=7)
     posts = [p for p in scout.parse(scout.fetch(q)) if p["utc"] >= since.isoformat()]
     posts.sort(key=lambda p: -(p["likes"] or 0))
-    res = {"q": q, "country": cc, "at": datetime.now(timezone.utc).isoformat(), "n": len(posts),
+    res = {"q": q, "country": cc, "kind": kind, "at": datetime.now(timezone.utc).isoformat(), "n": len(posts),
            "max_likes": max([p["likes"] or 0 for p in posts], default=0),
            "top": [{"likes": p["likes"], "replies": p["replies"], "utc": p["utc"], "link": p["link"], "text": p["text"][:80]}
                    for p in posts[:3]]}
@@ -555,23 +575,26 @@ def probe(cc, q, since=None, quiet=False):
 def judge(cc, lines):
     """후보표 판정을 기록한다. 고른 것과 안 고른 것을 다 남긴다(배우기의 재료)."""
     import news_radar
-    rank = json.loads((news_radar.RANK / f"{cc}.json").read_text(encoding="utf-8"))
-    by_id = {c["id"]: c for c in rank["top"]}
-    probes = {}
-    for r in jsonl(CACHE / "probe" / f"{datetime.now(timezone.utc):%Y-%m-%d}.jsonl"):
-        probes[r["q"]] = r["max_likes"]
+    now = datetime.now(timezone.utc)
+    probes = {}                       # 이번 판정 앞 6시간 안의 판정용 probe만(결과 확인 probe는 섞지 않는다)
+    for d in (now - timedelta(days=1), now):
+        for r in jsonl(CACHE / "probe" / f"{d:%Y-%m-%d}.jsonl"):
+            if r.get("kind", "judge") == "judge" and r["at"] >= (now - timedelta(hours=6)).isoformat():
+                probes[r["q"]] = r["max_likes"]
     out, errs = [], []
     for x in lines:
         if not x.strip():
             continue
         j = json.loads(x)
-        c = by_id.get(j.get("id"))
+        c = news_radar.find(cc, j.get("id"))
         if not c:
-            errs.append(f"후보표에 없는 id {j.get('id')}")
+            errs.append(f"후보표(최근 3일)에 없는 id {j.get('id')}")
         elif j.get("verdict") not in ("pass", "fail") or not str(j.get("reason", "")).strip() or not isinstance(j.get("fit"), int):
             errs.append(f"{j.get('id')}: verdict(pass|fail)·fit(정수)·reason이 다 있어야 한다")
+        elif not str(j.get("q") or "").strip():
+            errs.append(f"{j.get('id')}: q(그 소식에만 있는 가장 좁은 검색어)가 있어야 한다 — 탈락도 결과를 재야 평가가 기운다")
         else:
-            out.append({"at": datetime.now(timezone.utc).isoformat(), "country": cc, "rank_at": rank["generated"],
+            out.append({"at": now.isoformat(), "country": cc, "rank_at": c["rank_at"],
                         "id": c["id"], "title": c["title"], "score": c["score"], "parts": c["parts"], "beat": c["beat"],
                         "verdict": j["verdict"], "fit": j["fit"], "reason": j["reason"].strip(),
                         "q": (j.get("q") or "").strip() or None, "probe_likes": probes.get((j.get("q") or "").strip())})
@@ -580,9 +603,11 @@ def judge(cc, lines):
     if errs:
         return False
     JUDGE.parent.mkdir(exist_ok=True)
-    with open(JUDGE, "a", encoding="utf-8") as f:
-        for r in out:
-            f.write(json.dumps(r, ensure_ascii=False) + "\n")
+    JUDGE_CACHE.parent.mkdir(parents=True, exist_ok=True)
+    for path in (JUDGE, JUDGE_CACHE):  # 캐시 사본: 올리기가 실패해 작업 트리가 초기화돼도 learn이 되살린다
+        with open(path, "a", encoding="utf-8") as f:
+            for r in out:
+                f.write(json.dumps(r, ensure_ascii=False) + "\n")
     print(f"{cc} 판정 {len(out)}건 기록(통과 {sum(r['verdict'] == 'pass' for r in out)})")
     return True
 
@@ -591,7 +616,11 @@ def outcome(max_n=8, now=None):
     """판정 24~60시간 뒤 그 소재를 Threads에서 다시 검색해 터졌는지 남긴다. 2시간 수집이 부른다."""
     now = now or datetime.now(timezone.utc)
     done = {(r["id"], r["q"]) for r in jsonl(OUT_CACHE) + jsonl(OUTCOMES)}
-    todo = [j for j in jsonl(JUDGE) if j.get("q") and (j["id"], j["q"]) not in done
+    first = {}
+    for j in all_judgments():         # 같은 (id, q)를 여러 번 판정했으면 첫 판정 기준으로 한 번만 잰다
+        if j.get("q"):
+            first.setdefault((j["id"], j["q"]), j)
+    todo = [j for k, j in first.items() if k not in done
             and now - timedelta(hours=60) <= datetime.fromisoformat(j["at"]) <= now - timedelta(hours=24)]
     seen = set()
     for j in todo[:max_n]:
@@ -599,7 +628,8 @@ def outcome(max_n=8, now=None):
             continue
         seen.add((j["id"], j["q"]))
         try:
-            r = probe(j["country"], j["q"], since=datetime.fromisoformat(j["at"]) - timedelta(hours=24), quiet=True)
+            # 판정 뒤에 올라온 글만 센다("이미 뜨거웠나"가 아니라 "그 뒤 떴나")
+            r = probe(j["country"], j["q"], since=datetime.fromisoformat(j["at"]), quiet=True, kind="outcome")
         except Exception as e:
             print("  ! 검색 실패", j["q"], e)
             break                     # 막히면 이번 회차는 멈춘다(다음 회차에 다시)
@@ -609,6 +639,17 @@ def outcome(max_n=8, now=None):
                                 "at": r["at"], "n": r["n"], "max_likes": r["max_likes"]}, ensure_ascii=False) + "\n")
         time.sleep(4)
     print(f"결과 확인 {len(seen)}건")
+
+
+def all_judgments():
+    """커밋 사본 + 캐시 사본(같은 판정은 한 번)."""
+    seen, out = set(), []
+    for j in jsonl(JUDGE) + jsonl(JUDGE_CACHE):
+        k = (j["at"], j["id"])
+        if k not in seen:
+            seen.add(k)
+            out.append(j)
+    return sorted(out, key=lambda j: j["at"])
 
 
 def spearman(xs, ys):
@@ -636,25 +677,39 @@ def spearman(xs, ys):
 def judged_eval(judgments, outcomes, hit_likes, k=3):
     """나라 하나의 판정 평가. 반환: dict(n, base, prec_pass, lift, p_at_k, rho_score, rho_fit)"""
     res = {(o["id"], o["q"]): o["max_likes"] for o in outcomes}
-    rows = [(j, res[(j["id"], j["q"])]) for j in judgments if j.get("q") and (j["id"], j["q"]) in res]
+    rows, seen = [], set()
+    for j in sorted(judgments, key=lambda j: j["at"]):      # 같은 (id, q)는 첫 판정 하나만
+        key = (j["id"], j.get("q"))
+        if j.get("q") and key in res and key not in seen:
+            seen.add(key)
+            rows.append((j, res[key]))
     if not rows:
-        return {"n": 0}
+        return {"n": 0, "n_fail": 0}
     hit = lambda likes: likes >= hit_likes
     base = sum(hit(l) for _, l in rows) / len(rows)
     passed = [(j, l) for j, l in rows if j["verdict"] == "pass"]
+    n_fail = len(rows) - len(passed)
     prec = sum(hit(l) for _, l in passed) / len(passed) if passed else None
     runs = defaultdict(list)
     for j, l in rows:
         runs[j["rank_at"]].append((j, l))
     topk = [x for r in runs.values() for x in sorted(r, key=lambda t: -t[0]["fit"])[:k]]
     pk = sum(hit(l) for _, l in topk) / len(topk)
-    return {"n": len(rows), "base": base, "prec_pass": prec, "lift": (prec / base) if prec is not None and base else None,
+    return {"n": len(rows), "n_fail": n_fail, "base": base, "prec_pass": prec,
+            "lift": (prec / base) if prec is not None and base and n_fail else None,
             "p_at_k": pk, "rho_score": spearman([j["score"] for j, _ in rows], [l for _, l in rows]),
             "rho_fit": spearman([j["fit"] for j, _ in rows], [l for _, l in rows])}
 
 
 def learn():
     """캐시의 결과를 커밋 사본에 합치고, 나간 글·판정 성적과 고칠 점을 research/news/learn.md에 쓴다."""
+    have_j = {(j["at"], j["id"]) for j in jsonl(JUDGE)}
+    lost = [j for j in jsonl(JUDGE_CACHE) if (j["at"], j["id"]) not in have_j]
+    if lost:                          # 올리기 실패로 작업 트리에서 사라진 판정을 되살린다
+        JUDGE.parent.mkdir(exist_ok=True)
+        with open(JUDGE, "a", encoding="utf-8") as f:
+            for j in lost:
+                f.write(json.dumps(j, ensure_ascii=False) + "\n")
     have = {(r["id"], r["q"]) for r in jsonl(OUTCOMES)}
     new = [r for r in jsonl(OUT_CACHE) if (r["id"], r["q"]) not in have]
     if new:
@@ -662,10 +717,10 @@ def learn():
         with open(OUTCOMES, "a", encoding="utf-8") as f:
             for r in new:
                 f.write(json.dumps(r, ensure_ascii=False) + "\n")
-    outcomes, judgments, log = jsonl(OUTCOMES), jsonl(JUDGE), jsonl(LOG)
+    outcomes, judgments, log = jsonl(OUTCOMES), all_judgments(), jsonl(LOG)
     v = views_by_id()
     pid_of = {tf: pid for _, _, pid, tf in posted_rows()}
-    cancelled = {e["textfile"] for e in log if e.get("status") == "cancelled"}
+    cancelled = cancelled_files(log)
     adds = [e for e in log if "account" in e and e["textfile"] not in cancelled]
     fit_of = {j["id"]: j["fit"] for j in judgments}
     md = ["# 뉴스 계정 배우기", "", f"갱신 {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC. news.py learn이 만든다. "
@@ -715,14 +770,14 @@ def learn():
         if len(xs) >= 2 and statistics.median(xs) >= 5:
             tips.append(f"{cc} 소재 {b}: {len(xs)}개 중앙값 {statistics.median(xs):.1f}배 — 늘린다(news.json beats 가중치↑)")
     for cc, r in evals.items():
-        if r["n"] >= 15 and r.get("lift") is not None and r["lift"] <= 1.1:
+        if r["n"] >= 15 and r["n_fail"] >= 5 and r.get("lift") is not None and r["lift"] <= 1.1:
             tips.append(f"{cc} 판정: 통과 적중률이 전체와 다르지 않다(lift {r['lift']:.2f}) — profile 고르는 법을 다시 본다")
         if r["n"] >= 15 and r.get("rho_score") is not None and r["rho_score"] < 0.1:
             tips.append(f"{cc} 후보 점수가 결과와 상관이 없다(ρ {r['rho_score']:.2f}) — news_radar 가중치를 다시 본다")
     md += [f"- {t}" for t in tips] or ["- 아직 근거가 모자란다(소재별 3개·판정 결과 15개부터 제안한다)"]
     out = ROOT / "research" / "news" / "learn.md"
     out.write_text("\n".join(md) + "\n", encoding="utf-8")
-    print(f"learn: 결과 {len(new)}건 합침 · 판정 {len(judgments)}건 · 제안 {len(tips)}건 → {out.relative_to(ROOT)}")
+    print(f"learn: 판정 {len(lost)}건·결과 {len(new)}건 되살림/합침 · 판정 {len(judgments)}건 · 제안 {len(tips)}건 → {out.relative_to(ROOT)}")
 
 
 def report():
@@ -781,8 +836,13 @@ def _selfcheck():
     assert abs(spearman([1, 2, 3, 4], [10, 20, 30, 40]) - 1) < 1e-9 and spearman([1, 2], [1, 2]) is None
     js = [{"id": str(i), "q": "q", "verdict": "pass" if i < 2 else "fail", "fit": 90 - i * 10, "score": 50 - i,
            "rank_at": "r"} for i in range(4)]
-    ev = judged_eval(js, [{"id": str(i), "q": "q", "max_likes": l} for i, l in enumerate([500, 0, 0, 200])], 150)
-    assert ev["n"] == 4 and ev["base"] == 0.5 and ev["prec_pass"] == 0.5 and abs(ev["p_at_k"] - 1 / 3) < 1e-9, ev
+    for j in js:
+        j["at"] = "2026-12-01T00:00:0" + j["id"]
+    ev = judged_eval(js + [dict(js[0], at="2026-12-02")], [{"id": str(i), "q": "q", "max_likes": l} for i, l in enumerate([500, 0, 0, 200])], 150)
+    assert ev["n"] == 4 and ev["n_fail"] == 2 and ev["base"] == 0.5 and ev["prec_pass"] == 0.5 and abs(ev["p_at_k"] - 1 / 3) < 1e-9, ev
+    assert judged_eval(js[:2], [{"id": "0", "q": "q", "max_likes": 500}, {"id": "1", "q": "q", "max_likes": 0}], 150)["lift"] is None
+    lg = [{"textfile": "a"}, {"textfile": "a", "status": "cancelled"}, {"textfile": "b", "status": "cancelled"}, {"textfile": "b"}]
+    assert cancelled_files(lg) == {"a"}
     print("ok")
 
 

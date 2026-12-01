@@ -104,7 +104,8 @@ def news_pilot(account, d):
     conf = json.loads(f.read_text(encoding="utf-8"))
     if account not in conf.get("accounts", {}) or d < date.fromisoformat(conf["ramp"][0]["from"]):
         return None
-    return max(s["per_day"] for s in conf["ramp"] if date.fromisoformat(s["from"]) <= d)
+    steps = sorted((s for s in conf["ramp"] if date.fromisoformat(s["from"]) <= d), key=lambda s: s["from"])
+    return steps[-1]["per_day"]   # 지금 단계(news.py per_day와 같다). 줄이거나 멈추는 단계도 따른다
 
 
 def news_logged():

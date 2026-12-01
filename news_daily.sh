@@ -11,12 +11,27 @@ mkdir -p $CACHE $MAIN/pending
 LOG=$CACHE/daily.log
 stamp() { date "+%Y-%m-%d %H:%M:%S" }
 
+# 잠금: 디렉터리 + pid. 종료 신호(TERM)로 죽어 잠금이 남아도, pid가 없으면 다음 실행이 치우고 간다
 LOCK=$CACHE/daily.lock.d
 if ! mkdir $LOCK 2>/dev/null; then
-  print "$(stamp) 앞 실행이 아직 돌고 있어 건너뜀" >> $LOG
-  exit 0
+  old=$(cat $LOCK/pid 2>/dev/null)
+  # pid가 살아 있고 잠금이 3시간 안이면 앞 실행이 도는 중이다(3시간 넘으면 pid 재사용으로 보고 치운다)
+  if [ -n "$old" ] && kill -0 $old 2>/dev/null && [ -z "$(find $LOCK -maxdepth 0 -mmin +180)" ]; then
+    print "$(stamp) 앞 실행(pid $old)이 아직 돌고 있어 건너뜀" >> $LOG
+    exit 0
+  fi
+  print "$(stamp) 남은 잠금(pid ${old:-없음}) 치움" >> $LOG
+  rm -rf $LOCK && mkdir $LOCK || exit 1
 fi
-trap 'rmdir $LOCK 2>/dev/null' EXIT
+print $$ > $LOCK/pid
+trap 'rm -rf $LOCK' EXIT
+trap 'rm -rf $LOCK; exit 143' TERM INT HUP
+# 2시간 수집이 돌고 있으면 끝나기를 10분까지 기다린다(작업 트리를 맞추는 동안 코드가 바뀌지 않게)
+for i in {1..60}; do
+  sp=$(cat $CACHE/snap.lock.d/pid 2>/dev/null)
+  [ -n "$sp" ] && kill -0 $sp 2>/dev/null || break
+  sleep 10
+done
 
 cd $WT || exit 1
 # 늘 origin/main에서 시작한다. 앞 실행이 못 올린 커밋은 버린다(다음 실행이 빈 자리를 다시 채운다)
@@ -27,7 +42,9 @@ git fetch -q origin && git checkout -q --detach origin/main && git reset -q --ha
 cp $MAIN/ops/promo_guard.py $WT/ops/promo_guard.py 2>/dev/null
 export PROMO_VAULT=$MAIN/accounts/promo_codes.json PROMO_ISSUED=$MAIN/accounts/promo_issued.jsonl
 
-due=$(python3 news.py due 2>&1)
+# 오류 줄이 빈 자리로 읽히지 않게: 표준 오류는 로그로 보내고, 종료 코드와 4칸(탭) 줄만 믿는다
+due=$(python3 news.py due 2>>$LOG) || { print "$(stamp) news.py due 실패 — 멈춤" >> $LOG; osascript -e 'display notification "news.py due 실패 — daily.log" with title "Trace 뉴스 계정"' 2>/dev/null; exit 1; }
+due=$(print -r -- "$due" | awk -F'\t' 'NF>=4')
 if [ -z "$due" ]; then
   print "$(stamp) 빈 자리 없음" >> $LOG
   exit 0
@@ -38,9 +55,12 @@ python3 news.py collect ${=countries} >> $LOG 2>&1
 python3 news_radar.py rank ${=countries} --show 15 >> $LOG 2>&1
 
 start=$(date -u +%Y-%m-%dT%H:%M:%S)
-summary=$("$HOME/.local/bin/claude" -p "/news [무인 예약 실행 — 사람 입력 아님] news.py due의 빈 자리를 스킬 절차 1~7, 9대로 채운다. 후보표(news_radar.py rank)는 이미 만들어 두었다. 판정은 news.py judge로 모두 기록하고, 예약은 --cluster나 --evergreen을 단다. 오늘이 월요일이면 research/news/learn.md의 고칠 점도 스킬 '배우기'대로 본다. git과 news.py ship은 쓰지 않는다(러너가 올린다). 마땅한 소재가 없으면 그 자리는 비운다. 마지막 출력은 절차 9의 정리만 한국어로 쓴다." \
+# 90분이 지나면 끊는다(perl alarm — 맥에는 timeout 명령이 없다). 걸린 판정·예약은 add 단위로 이미 기록돼 있다
+summary=$(perl -e 'alarm shift; exec @ARGV' 5400 "$HOME/.local/bin/claude" -p "/news [무인 예약 실행 — 사람 입력 아님] news.py due의 빈 자리를 스킬 절차 1~7, 9대로 채운다. 후보표(news_radar.py rank)는 이미 만들어 두었다. 판정은 news.py judge로 모두 기록하고, 예약은 --cluster나 --evergreen을 단다. 오늘이 월요일이면 research/news/learn.md의 고칠 점도 스킬 '배우기'대로 본다. git과 news.py ship은 쓰지 않는다(러너가 올린다). 마땅한 소재가 없으면 그 자리는 비운다. 마지막 출력은 절차 9의 정리만 한국어로 쓴다." \
   --permission-mode acceptEdits \
   --allowedTools "Bash" "Read" "Write" "Edit" "Skill" "WebFetch" 2>&1)
+rc=$?
+[ $rc -ne 0 ] && summary="(claude 종료 코드 $rc — 시간 초과면 142)\n$summary"
 print -r -- "$summary" >> $LOG
 
 python3 news.py learn >> $LOG 2>&1

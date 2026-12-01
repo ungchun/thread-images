@@ -37,10 +37,12 @@ texts/trace/npromo/       파일럿·대조 계정 홍보 본문. images/trace/n
      - 로그아웃 검색은 여러 낱말이면 0건이 잘 나온다.
      - 좋아요 숫자만 보지 말고 상위 글 본문이 정말 그 소식 얘기인지 읽는다.
    - 본 후보는 고른 것이든 버린 것이든 다 기록한다. 이 기록이 배우기와 12/17 평가의 재료다.
+     - **탈락에도 `q`를 단다**(probe는 안 해도 된다). 2시간 수집이 하루 이틀 뒤 그 낱말로 판정 **뒤에** 올라온 글을 세어, 탈락시킨 소식이 실제로 떴는지 본다. 탈락의 결과가 없으면 "통과가 더 잘 맞았나"(lift)를 잴 수 없다.
+     - 판정과 예약 사이에 후보표가 다시 만들어져도 id는 지난 3일 표에서 찾는다.
      ```
      python3 news.py judge <나라> <<'EOF'
-     {"id":"<후보 id>","verdict":"pass","fit":72,"reason":"한 줄 이유","q":"<probe 검색어 또는 생략>"}
-     {"id":"…","verdict":"fail","fit":20,"reason":"…"}
+     {"id":"<후보 id>","verdict":"pass","fit":72,"reason":"한 줄 이유","q":"<그 소식에만 있는 가장 좁은 낱말>"}
+     {"id":"…","verdict":"fail","fit":20,"reason":"…","q":"<같은 기준의 낱말>"}
      EOF
      ```
    - 고르기: 통과 중 fit이 가장 높은 것을 쓴다. 나라 안에서 같은 날 비슷한 소식 여러 개를 하나의 "날짜 정리"로 묶어도 된다. 그때 대표 id 하나로 add한다.
@@ -55,7 +57,7 @@ texts/trace/npromo/       파일럿·대조 계정 홍보 본문. images/trace/n
    ```
 6. **예약.** `python3 news.py add <계정> <현지시각> <파일> --topic <나라-소재-키> --source <원문 URL> --cluster <후보 id>`를 실행한다. 상시 소재면 `--cluster` 대신 `--evergreen`을 단다. 어디서 골랐는지 남아야 나간 글 조회수와 이어 배운다. add는 검사·기록·gate.py를 다 거치고, 막히면 예약하지 않고 되돌린다. 걸린 이유를 고쳐 다시 넣는다. 고칠 수 없으면(같은 소재가 3일 안에 나감 등) 다른 소재로 바꾸거나 자리를 비운다. 금지 소재 낱말에 걸렸지만 생활 안내라 괜찮으면 `--allow 낱말`을 붙인다. 이 판단은 profile.md "올리지 않는 글"을 따른다.
 7. **홍보 자리(promo)**일 때:
-   - 그 나라에서 이미 반응이 있었던 Trace 이미지 세트를 고른다. posted.log와 dashboard*.json 조회수에서 고르고, 원본은 `done/images/` 아래에 있다. 고른 세트를 `images/trace/npromo/<YYMMDD>_<계정>_<n>.png`로 복사한다.
+   - 세트는 `research/news/promo_sets.md`의 짝별 다음 세트를 쓴다. 표가 비었으면 그 파일의 규칙대로 posted.log·dashboard*.json 조회수를 보고 `done/images/` 아래에서 고른다. 고른 세트를 `images/trace/npromo/<YYMMDD>_<계정>_<n>.png`로 복사하고, 쓴 줄은 promo_sets.md "쓴 기록"으로 옮긴다.
    - 본문은 최근 뉴스 소재와 이어지게 새로 써서 `texts/trace/npromo/<YYMMDD>_<계정>.txt`에 둔다. `---` 답글은 쓰지 않아 계정 고정 답글(앱 링크)이 붙게 한다. 광고 표기는 하지 않는다.
    - 예약: `python3 news.py add <계정> <시각> <파일> --topic promo-<키> --promo trace/npromo/<그림>,…`.
    - **대조 계정 짝 글:** 같은 날 news.json의 `control` 계정에도 같은 그림으로 따로 쓴 문구를 1~3시간 어긋나게 넣는다. 그림은 `<YYMMDD>_<대조계정>_<n>.png`로 따로 복사한다. 대조 계정이 그날 이미 글이 있으면 다음 날로 넘긴다.

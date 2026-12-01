@@ -9,8 +9,15 @@ CACHE=$HOME/.cache/trace-news
 mkdir -p $CACHE
 LOG=$CACHE/snap.log
 stamp() { date "+%Y-%m-%d %H:%M:%S" }
-# 매일 실행(news_daily.sh)이 작업 트리를 맞추는 중이면 건너뛴다
-if [ -d $CACHE/daily.lock.d ]; then print "$(stamp) 매일 실행 중이라 건너뜀" >> $LOG; exit 0; fi
+# 매일 실행(news_daily.sh)이 살아 있으면 건너뛴다. pid가 죽은 잠금은 무시한다(다음 매일 실행이 치운다)
+dp=$(cat $CACHE/daily.lock.d/pid 2>/dev/null)
+if [ -n "$dp" ] && kill -0 $dp 2>/dev/null && [ -z "$(find $CACHE/daily.lock.d -maxdepth 0 -mmin +180)" ]; then print "$(stamp) 매일 실행 중이라 건너뜀" >> $LOG; exit 0; fi
+SLOCK=$CACHE/snap.lock.d
+sp=$(cat $SLOCK/pid 2>/dev/null)
+if [ -n "$sp" ] && kill -0 $sp 2>/dev/null; then print "$(stamp) 앞 수집이 돌고 있어 건너뜀" >> $LOG; exit 0; fi
+rm -rf $SLOCK; mkdir $SLOCK && print $$ > $SLOCK/pid
+trap 'rm -rf $SLOCK' EXIT
+trap 'rm -rf $SLOCK; exit 143' TERM INT HUP
 cd $WT || exit 1
 print "$(stamp) 수집" >> $LOG
 python3 news.py collect KR JP TW --no-threads >> $LOG 2>&1
