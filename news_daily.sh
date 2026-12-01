@@ -76,7 +76,7 @@ if [ $shipped -eq 0 ]; then state="올림"; else state="못 올림 — $LOG 확�
 {
   print "## $(date '+%Y-%m-%d %H:%M') 뉴스 계정 예약 ${n}건 ($state)"
   [ -n "$added" ] && print -r -- "$added"
-  [ -n "$added" ] && print "빼려면 세션에 \"뉴스 글 빼: <파일>\"이라고 하거나 작업 트리에서 \`python3 news.py cancel <파일> && python3 news.py ship\`. 나가기 6시간 전까지."
+  [ -n "$added" ] && print "빼려면 세션에 \"뉴스 글 빼: <파일>\"이라고 하거나 \`$WT/news_cancel.sh <파일>\`. 나가기 6시간 전까지."
   [ -n "$posted" ] && { print "지난 12시간에 나간 글:"; print -r -- "$posted"; }
   print "<details><summary>정리</summary>\n"
   print -r -- "$summary" | tail -40

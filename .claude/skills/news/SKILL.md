@@ -78,7 +78,12 @@ texts/trace/npromo/       파일럿·대조 계정 홍보 본문. images/trace/n
 
 ## 빼기(오너 거부권)
 
-예약 시각은 늘 실행 시점보다 6시간 넘게 뒤다. 오너가 "그 글 빼"라고 하면 `python3 news.py cancel <파일>`을 실행한 뒤 `python3 news.py ship -m "news: 취소 <파일>"`로 올린다. 이미 나간 글은 앱에서 직접 지워야 한다고 알린다.
+예약 시각은 늘 실행 시점보다 6시간 넘게 뒤다. 오너가 "그 글 빼"라고 하면 어느 세션에서든 `/Users/yoo/github/thread-images-news/news_cancel.sh <texts/… 파일>` 하나만 실행한다. 이 명령은 다음을 한다.
+- 매일 실행이 끝나기를 기다린다.
+- 전용 작업 트리를 origin/main에 맞춘다.
+- cancel과 ship을 한다.
+
+메인 체크아웃(~/github/thread-images)에는 news.py가 없을 수 있고 다른 작업이 섞여 있어 쓰지 않는다. 이미 나간 글은 앱에서 직접 지워야 한다고 알린다.
 
 ## 성과
 
