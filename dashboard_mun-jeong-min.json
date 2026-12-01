@@ -1,5 +1,5 @@
 {
- "generated": "2026-11-30T08:44:05.772285+00:00",
+ "generated": "2026-12-01T02:37:56.976587+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -445,85 +445,100 @@
     "hour": {
      "8": {
       "n": 12,
-      "score": 1.28,
+      "score": 1.22,
       "median": 6
      },
      "18": {
-      "n": 9,
-      "score": 0.78,
+      "n": 10,
+      "score": 0.91,
       "median": 6
      },
      "19": {
       "n": 2,
-      "score": 1.01,
+      "score": 1.17,
       "median": 11
      },
      "20": {
-      "n": 3,
-      "score": 0.56,
-      "median": 3
+      "n": 4,
+      "score": 0.4,
+      "median": 2
+     },
+     "21": {
+      "n": 1,
+      "score": 0.67,
+      "median": 9
      },
      "22": {
       "n": 1,
-      "score": 0.44,
+      "score": 0.54,
       "median": 4
      }
     },
     "wday": {
+     "월": {
+      "n": 3,
+      "score": 0.67,
+      "median": 6
+     },
      "화": {
       "n": 9,
-      "score": 0.78,
+      "score": 0.87,
       "median": 6
      },
      "수": {
       "n": 9,
-      "score": 1.31,
+      "score": 1.32,
       "median": 7
      },
      "목": {
       "n": 3,
-      "score": 1.25,
+      "score": 1.18,
       "median": 5
      },
      "토": {
       "n": 6,
-      "score": 0.5,
+      "score": 0.54,
       "median": 3
      }
     },
     "media": {
      "CAROUSEL_ALBUM": {
-      "n": 26,
-      "score": 0.87,
+      "n": 29,
+      "score": 0.94,
       "median": 6
      },
      "IMAGE": {
       "n": 1,
-      "score": 1.25,
+      "score": 1.18,
       "median": 5
      }
     },
     "accounts": {
      "appfindsna9": {
       "flag": "US",
-      "posts": 3,
-      "avg": 15,
+      "posts": 4,
+      "avg": 13,
       "max": 19,
       "hours": {
        "8": {
         "n": 1,
-        "score": 0.73,
+        "score": 0.81,
         "median": 11
        },
        "18": {
         "n": 1,
-        "score": 1.0,
+        "score": 1.11,
         "median": 15
        },
        "19": {
         "n": 1,
-        "score": 1.27,
+        "score": 1.41,
         "median": 19
+       },
+       "21": {
+        "n": 1,
+        "score": 0.67,
+        "median": 9
        }
       },
       "best_hour": 19,
@@ -532,34 +547,35 @@
       "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
       "until": null,
       "health": {
-       "n": 2,
-       "last": 19,
+       "n": 3,
+       "last": 15,
        "recent": [
         11,
-        19
+        19,
+        15
        ],
        "base": 15,
        "approx": 0,
-       "multiple": 1.27,
+       "multiple": 1.0,
        "like_rate": 0.0,
        "burst": 0.0,
-       "label": "저조"
+       "label": "막힘"
       }
      },
      "trace.planner.tw": {
       "flag": "TW",
       "posts": 2,
-      "avg": 10,
-      "max": 11,
+      "avg": 11,
+      "max": 13,
       "hours": {
        "8": {
         "n": 1,
-        "score": 1.05,
-        "median": 11
+        "score": 1.13,
+        "median": 13
        },
        "18": {
         "n": 1,
-        "score": 0.95,
+        "score": 0.87,
         "median": 10
        }
       },
@@ -581,49 +597,6 @@
        "like_rate": 0.0,
        "burst": 0.0,
        "label": "저조"
-      }
-     },
-     "appfinds_ph": {
-      "flag": "PH",
-      "posts": 4,
-      "avg": 9,
-      "max": 19,
-      "hours": {
-       "8": {
-        "n": 2,
-        "score": 1.39,
-        "median": 12
-       },
-       "18": {
-        "n": 1,
-        "score": 0.78,
-        "median": 7
-       },
-       "22": {
-        "n": 1,
-        "score": 0.44,
-        "median": 4
-       }
-      },
-      "best_hour": 8,
-      "best_n": 2,
-      "state": "active",
-      "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
-      "until": null,
-      "health": {
-       "n": 3,
-       "last": 19,
-       "recent": [
-        5,
-        6,
-        19
-       ],
-       "base": 6,
-       "approx": 0,
-       "multiple": 3.17,
-       "like_rate": 0.0,
-       "burst": 0.33,
-       "label": "막힘"
       }
      },
      "appfinds_id": {
@@ -654,16 +627,64 @@
       "note": "2026-11-18 사용자 지정 A1/A2/A3 발행 요청으로 운영 재개",
       "until": null,
       "health": {
-       "n": 4,
-       "last": 5,
+       "n": 5,
+       "last": 2,
        "recent": [
-        3,
         16,
-        5
+        5,
+        2
        ],
-       "base": 7,
+       "base": 5,
+       "approx": 2,
+       "multiple": 0.4,
+       "like_rate": 0.0,
+       "burst": 0.4,
+       "label": "막힘"
+      }
+     },
+     "appfinds_ph": {
+      "flag": "PH",
+      "posts": 5,
+      "avg": 7,
+      "max": 19,
+      "hours": {
+       "8": {
+        "n": 2,
+        "score": 1.69,
+        "median": 12
+       },
+       "18": {
+        "n": 1,
+        "score": 0.95,
+        "median": 7
+       },
+       "20": {
+        "n": 1,
+        "score": 0.14,
+        "median": 1
+       },
+       "22": {
+        "n": 1,
+        "score": 0.54,
+        "median": 4
+       }
+      },
+      "best_hour": 8,
+      "best_n": 2,
+      "state": "active",
+      "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
+      "until": null,
+      "health": {
+       "n": 4,
+       "last": 4,
+       "recent": [
+        6,
+        19,
+        4
+       ],
+       "base": 5,
        "approx": 1,
-       "multiple": 0.67,
+       "multiple": 0.73,
        "like_rate": 0.0,
        "burst": 0.25,
        "label": "막힘"
@@ -671,23 +692,23 @@
      },
      "appfinds_my": {
       "flag": "MY",
-      "posts": 3,
+      "posts": 4,
       "avg": 5,
       "max": 7,
       "hours": {
        "8": {
         "n": 1,
-        "score": 1.31,
+        "score": 1.27,
         "median": 7
        },
        "18": {
-        "n": 1,
-        "score": 1.12,
+        "n": 2,
+        "score": 1.09,
         "median": 6
        },
        "20": {
         "n": 1,
-        "score": 0.56,
+        "score": 0.55,
         "median": 3
        }
       },
@@ -697,16 +718,16 @@
       "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
       "until": null,
       "health": {
-       "n": 3,
-       "last": 0,
+       "n": 4,
+       "last": 3,
        "recent": [
-        6,
         7,
-        0
+        0,
+        3
        ],
-       "base": 6,
-       "approx": 0,
-       "multiple": 0.0,
+       "base": 4,
+       "approx": 1,
+       "multiple": 0.67,
        "like_rate": 0.0,
        "burst": 0.0,
        "label": "막힘"
@@ -720,18 +741,18 @@
       "hours": {
        "8": {
         "n": 2,
-        "score": 0.88,
+        "score": 0.82,
         "median": 3
        },
        "18": {
         "n": 1,
-        "score": 1.5,
+        "score": 1.41,
         "median": 6
        },
        "19": {
         "n": 1,
-        "score": 0.75,
-        "median": 3
+        "score": 0.94,
+        "median": 4
        }
       },
       "best_hour": 18,
@@ -821,16 +842,16 @@
       "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
       "until": null,
       "health": {
-       "n": 3,
-       "last": 4,
+       "n": 4,
+       "last": 1,
        "recent": [
-        4,
         2,
-        4
+        4,
+        1
        ],
-       "base": 4,
+       "base": 3,
        "approx": 0,
-       "multiple": 1.0,
+       "multiple": 0.33,
        "like_rate": 0.0,
        "burst": 0.0,
        "label": "막힘"
@@ -2073,76 +2094,12 @@
    "done": []
   },
   {
-   "account": "appfinds_my",
-   "project": "trace",
-   "country": "MY",
-   "flag": "🇲🇾",
-   "utc": "2026-11-30T10:30:00+00:00",
-   "local": "2026-11-30 18:30",
-   "text": "Korang yang guna iPhone\ncuba la benda ni sekali!\nlepas guna, memang tak lupa apa-apa dah ✨\n---\nmedia: -\nIni aplikasinya\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_my_appfinds_my&mt=8",
-   "media": [
-    "trace/x1128/cat_A_ms-MY.png",
-    "trace/x1128/cat_F_ms-MY.png",
-    "trace/x1128/cat_E_ms-MY.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
-   "account": "appfinds_ph",
-   "project": "trace",
-   "country": "PH",
-   "flag": "🇵🇭",
-   "utc": "2026-11-30T12:30:00+00:00",
-   "local": "2026-11-30 20:30",
-   "text": "Uy, mga naka-iPhone\nsubukan nyo 'to kahit isang beses lang!\nmula nung ginamit ko, wala na talaga akong nakakalimutan ✨\n---\nmedia: -\nIto yung app\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_ph_appfinds_ph&mt=8",
-   "media": [
-    "trace/x1128/cat_A_fil-PH.png",
-    "trace/x1128/cat_F_fil-PH.png",
-    "trace/x1128/cat_E_fil-PH.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
-   "account": "appfinds_id",
-   "project": "trace",
-   "country": "ID",
-   "flag": "🇮🇩",
-   "utc": "2026-11-30T13:00:00+00:00",
-   "local": "2026-11-30 20:00",
-   "text": "Yang pakai iPhone\ncoba deh ini sekali aja!\nhabis pakai, beneran nggak pernah lupa apa-apa lagi ✨\n---\nmedia: -\nIni aplikasinya\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_id_appfinds_id&mt=8",
-   "media": [
-    "trace/x1128/cat_A_id-ID.png",
-    "trace/x1128/cat_F_id-ID.png",
-    "trace/x1128/cat_E_id-ID.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
-   "account": "appfindsuk8",
-   "project": "trace",
-   "country": "GB",
-   "flag": "🇬🇧",
-   "utc": "2026-11-30T18:00:00+00:00",
-   "local": "2026-11-30 18:00",
-   "text": "hold on… why did nobody tell me\nyou can have your whole schedule on the lock screen??!!\n---\nmedia: -\nThis is the app\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_gb_appfindsuk8&mt=8",
-   "media": [
-    "trace/x1128/9611_A_en-AU.png",
-    "trace/x1128/9611_F_en-AU.png",
-    "trace/x1128/9611_E_en-AU.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
    "account": "appfindsna9",
    "project": "trace",
    "country": "US",
    "flag": "🇺🇸",
-   "utc": "2026-12-01T02:00:00+00:00",
-   "local": "2026-11-30 21:00",
+   "utc": "2026-12-01T02:26:38.735807+00:00",
+   "local": "2026-11-30 21:26",
    "text": "wait… why did nobody tell me\nyou can put your whole schedule on your lock screen??!!\n---\nmedia: -\nThis is the app\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_us_appfindsna9&mt=8",
    "media": [
     "trace/x1128/9606_A_en-US.png",
@@ -2150,7 +2107,10 @@
     "trace/x1128/9606_E_en-US.png"
    ],
    "ig": [],
-   "done": []
+   "done": [
+    "reply-threads:18116799374127125",
+    "threads"
+   ]
   },
   {
    "account": "trace.planner.jp",
@@ -2300,33 +2260,33 @@
    "until": null
   },
   "appfinds_id": {
-   "n": 4,
-   "last": 5,
+   "n": 5,
+   "last": 2,
    "recent": [
-    3,
     16,
-    5
+    5,
+    2
    ],
-   "base": 7,
-   "approx": 1,
-   "multiple": 0.67,
+   "base": 5,
+   "approx": 2,
+   "multiple": 0.4,
    "like_rate": 0.0,
-   "burst": 0.25,
+   "burst": 0.4,
    "label": "막힘",
    "state": "active",
    "until": null
   },
   "appfinds_my": {
-   "n": 3,
-   "last": 0,
+   "n": 4,
+   "last": 3,
    "recent": [
-    6,
     7,
-    0
+    0,
+    3
    ],
-   "base": 6,
-   "approx": 0,
-   "multiple": 0.0,
+   "base": 4,
+   "approx": 1,
+   "multiple": 0.67,
    "like_rate": 0.0,
    "burst": 0.0,
    "label": "막힘",
@@ -2334,49 +2294,50 @@
    "until": null
   },
   "appfinds_ph": {
-   "n": 3,
-   "last": 19,
+   "n": 4,
+   "last": 4,
    "recent": [
-    5,
     6,
-    19
+    19,
+    4
    ],
-   "base": 6,
-   "approx": 0,
-   "multiple": 3.17,
+   "base": 5,
+   "approx": 1,
+   "multiple": 0.73,
    "like_rate": 0.0,
-   "burst": 0.33,
+   "burst": 0.25,
    "label": "막힘",
    "state": "active",
    "until": null
   },
   "appfindsna9": {
-   "n": 2,
-   "last": 19,
+   "n": 3,
+   "last": 15,
    "recent": [
     11,
-    19
+    19,
+    15
    ],
    "base": 15,
    "approx": 0,
-   "multiple": 1.27,
+   "multiple": 1.0,
    "like_rate": 0.0,
    "burst": 0.0,
-   "label": "저조",
+   "label": "막힘",
    "state": "active",
    "until": null
   },
   "appfindsuk8": {
-   "n": 3,
-   "last": 4,
+   "n": 4,
+   "last": 1,
    "recent": [
-    4,
     2,
-    4
+    4,
+    1
    ],
-   "base": 4,
+   "base": 3,
    "approx": 0,
-   "multiple": 1.0,
+   "multiple": 0.33,
    "like_rate": 0.0,
    "burst": 0.0,
    "label": "막힘",
@@ -2422,36 +2383,43 @@
    "account": "appfinds_anz",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-14",
+   "until": "2026-12-15",
    "reason": "48시간 조회수 100 미만 3회 연속 (1, 3, 3)"
   },
   {
    "account": "appfinds_id",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-14",
-   "reason": "48시간 조회수 100 미만 3회 연속 (3, 16, 5)"
+   "until": "2026-12-15",
+   "reason": "48시간 조회수 100 미만 3회 연속 (16, 5, 2)"
   },
   {
    "account": "appfinds_my",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-14",
-   "reason": "48시간 조회수 100 미만 3회 연속 (6, 7, 0)"
+   "until": "2026-12-15",
+   "reason": "48시간 조회수 100 미만 3회 연속 (7, 0, 3)"
   },
   {
    "account": "appfinds_ph",
    "from": "active",
    "to": "rest",
+   "until": "2026-12-15",
+   "reason": "48시간 조회수 100 미만 3회 연속 (6, 19, 4)"
+  },
+  {
+   "account": "appfindsna9",
+   "from": "active",
+   "to": "rest",
    "until": "2026-12-14",
-   "reason": "48시간 조회수 100 미만 3회 연속 (5, 6, 19)"
+   "reason": "48시간 조회수 100 미만 3회 연속 (11, 19, 15)"
   },
   {
    "account": "appfindsuk8",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-14",
-   "reason": "48시간 조회수 100 미만 3회 연속 (4, 2, 4)"
+   "until": "2026-12-15",
+   "reason": "48시간 조회수 100 미만 3회 연속 (2, 4, 1)"
   }
  ],
  "violations": [
@@ -2466,6 +2434,116 @@
  ],
  "hits": [],
  "posts": [
+  {
+   "id": "18116799374127125",
+   "account": "appfindsna9",
+   "project": "trace",
+   "country": "US",
+   "flag": "🇺🇸",
+   "utc": "2026-12-01T02:02:32+00:00",
+   "date": "2026-11-30",
+   "local": "11/30 21:02",
+   "text": "wait… why did nobody tell me\nyou can put your whole schedule on your lock screen??!!",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@appfindsna9/post/DgY3FWuFpgj",
+   "views": 9,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "18125645615063955",
+   "account": "appfindsuk8",
+   "project": "trace",
+   "country": "GB",
+   "flag": "🇬🇧",
+   "utc": "2026-11-30T18:02:47+00:00",
+   "date": "2026-11-30",
+   "local": "11/30 18:02",
+   "text": "hold on… why did nobody tell me\nyou can have your whole schedule on the lock screen??!!",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@appfindsuk8/post/DgYAMDoGKA2",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "18646500115055875",
+   "account": "appfinds_id",
+   "project": "trace",
+   "country": "ID",
+   "flag": "🇮🇩",
+   "utc": "2026-11-30T13:03:24+00:00",
+   "date": "2026-11-30",
+   "local": "11/30 20:03",
+   "text": "Yang pakai iPhone\ncoba deh ini sekali aja!\nhabis pakai, beneran nggak pernah lupa apa-apa lagi ✨",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@appfinds_id/post/DgXd60oG7BR",
+   "views": 0,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "18090243026333433",
+   "account": "appfinds_ph",
+   "project": "trace",
+   "country": "PH",
+   "flag": "🇵🇭",
+   "utc": "2026-11-30T12:32:51+00:00",
+   "date": "2026-11-30",
+   "local": "11/30 20:32",
+   "text": "Uy, mga naka-iPhone\nsubukan nyo 'to kahit isang beses lang!\nmula nung ginamit ko, wala na talaga akong nakakalimutan ✨",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@appfinds_ph/post/DgXabA4FcJM",
+   "views": 1,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "18095901497228720",
+   "account": "appfinds_my",
+   "project": "trace",
+   "country": "MY",
+   "flag": "🇲🇾",
+   "utc": "2026-11-30T10:32:48+00:00",
+   "date": "2026-11-30",
+   "local": "11/30 18:32",
+   "text": "Korang yang guna iPhone\ncuba la benda ni sekali!\nlepas guna, memang tak lupa apa-apa dah ✨",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@appfinds_my/post/DgXMsUZloNE",
+   "views": 6,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
   {
    "id": "18389094451231926",
    "account": "appfinds_anz",
@@ -2610,7 +2688,7 @@
    "text": "hang on… why did no one tell me\nyou can put your entire schedule on the lock screen??!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@appfinds_anz/post/DgRx41EEZhR",
-   "views": 3,
+   "views": 4,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -2852,7 +2930,7 @@
    "text": "沒想到把行程放到鎖定畫面上，會這麼好看 🥹🥹",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace.planner.tw/post/DgJMnxwmQT1",
-   "views": 11,
+   "views": 13,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
