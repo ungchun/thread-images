@@ -367,7 +367,8 @@ def check(account, textfile, promo=False, topic=None, source=None, allow=()):
     return errs
 
 
-def add(account, local, textfile, topic, source=None, promo_images=None, allow=(), now=None, cluster=None, evergreen=False):
+def add(account, local, textfile, topic, source=None, promo_images=None, allow=(), now=None, cluster=None, evergreen=False,
+        owner=False):
     now = now or datetime.now(timezone.utc)
     promo = promo_images is not None
     errs = check(account, textfile, promo, topic, source, allow)
@@ -381,8 +382,11 @@ def add(account, local, textfile, topic, source=None, promo_images=None, allow=(
         elif not evergreen:
             errs.append("뉴스 글은 --cluster <후보ID>(후보표에서 고름)나 --evergreen(queue.md 상시 소재)을 단다")
     when = datetime.fromisoformat(local).replace(tzinfo=tz(account)).astimezone(timezone.utc)
-    if when < now + timedelta(hours=CONF["veto_hours"]):
-        errs.append(f"예약 시각이 {CONF['veto_hours']}시간 안 — 오너가 거를 시간을 둔다")
+    if owner:                        # 오너가 세션에서 직접 "지금 올려"라고 한 글: 거를 시간은 생략, 발행 회차(:00·:30)까지 여유만
+        if when < now + timedelta(minutes=10):
+            errs.append("예약 시각이 10분 안 — 발행 회차에 못 맞춘다")
+    elif when < now + timedelta(hours=CONF["veto_hours"]):
+        errs.append(f"예약 시각이 {CONF['veto_hours']}시간 안 — 오너가 거를 시간을 둔다(오너가 세션에서 직접 요청했으면 --owner)")
     for img in promo_images or []:
         if not (ROOT / "images" / img).exists():
             errs.append(f"이미지 없음: images/{img}")
@@ -402,6 +406,8 @@ def add(account, local, textfile, topic, source=None, promo_images=None, allow=(
         entry["cluster"] = {k: picked[k] for k in ("id", "title", "score", "parts", "beat", "links")}
     if evergreen:
         entry["evergreen"] = True
+    if owner:
+        entry["owner"] = True
     LOG.write_text(before_log + json.dumps(entry, ensure_ascii=False) + "\n", encoding="utf-8")
     gate = subprocess.run([sys.executable, str(ROOT / "gate.py")], capture_output=True, text=True, cwd=ROOT)
     if gate.returncode:
@@ -866,7 +872,7 @@ if __name__ == "__main__":
         imgs = opt("--promo")
         ok = add(args[1], args[2], args[3], opt("--topic"), opt("--source"),
                  imgs.split(",") if imgs else None, tuple(x for i, x in enumerate(args) if i and args[i - 1] == "--allow"),
-                 cluster=opt("--cluster"), evergreen="--evergreen" in args)
+                 cluster=opt("--cluster"), evergreen="--evergreen" in args, owner="--owner" in args)
         sys.exit(0 if ok else 1)
     elif cmd == "cancel":
         sys.exit(0 if cancel(args[1]) else 1)
