@@ -303,6 +303,12 @@ def kind_next(tl):
 
 # ── 검사 ─────────────────────────────────────────────
 
+def formats():
+    """research/news/formats.md의 형식 키(`### key ·` 줄). 파일이 없으면 빈 집합(검사하지 않는다)."""
+    f = ROOT / "research" / "news" / "formats.md"
+    return set(re.findall(r"^### `([a-z0-9-]+)`", f.read_text(encoding="utf-8"), re.M)) if f.exists() else set()
+
+
 def cancelled_files(log=None):
     """마지막 기록이 취소인 본문(취소 뒤 다시 넣었으면 살아 있다)."""
     live = {}
@@ -367,7 +373,7 @@ def check(account, textfile, promo=False, topic=None, source=None, allow=()):
 
 
 def add(account, local, textfile, topic, source=None, promo_images=None, allow=(), now=None, cluster=None, evergreen=False,
-        owner=False):
+        owner=False, fmt=None):
     now = now or datetime.now(timezone.utc)
     promo = promo_images is not None
     errs = check(account, textfile, promo, topic, source, allow)
@@ -380,6 +386,9 @@ def add(account, local, textfile, topic, source=None, promo_images=None, allow=(
                 errs.append(f"후보표(~/.cache/trace-news/rank/)에 없는 cluster {cluster} — news_radar.py rank를 먼저 돌린다")
         elif not evergreen:
             errs.append("뉴스 글은 --cluster <후보ID>(후보표에서 고름)나 --evergreen(queue.md 상시 소재)을 단다")
+        known = formats()
+        if known and fmt not in known:
+            errs.append(f"뉴스 글은 --format <형식 키>를 단다(research/news/formats.md): {', '.join(sorted(known))}")
     when = datetime.fromisoformat(local).replace(tzinfo=tz(account)).astimezone(timezone.utc)
     if owner:                        # 오너가 세션에서 직접 "지금 올려"라고 한 글: 거를 시간은 생략, 발행 회차(:00·:30)까지 여유만
         if when < now + timedelta(minutes=10):
@@ -407,6 +416,8 @@ def add(account, local, textfile, topic, source=None, promo_images=None, allow=(
         entry["evergreen"] = True
     if owner:
         entry["owner"] = True
+    if fmt:
+        entry["format"] = fmt
     LOG.write_text(before_log + json.dumps(entry, ensure_ascii=False) + "\n", encoding="utf-8")
     gate = subprocess.run([sys.executable, str(ROOT / "gate.py")], capture_output=True, text=True, cwd=ROOT)
     if gate.returncode:
@@ -730,8 +741,8 @@ def learn():
     fit_of = {j["id"]: j["fit"] for j in judgments}
     md = ["# 뉴스 계정 배우기", "", f"갱신 {datetime.now(timezone.utc):%Y-%m-%d %H:%M} UTC. news.py learn이 만든다. "
           "조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.", "", "## 나간 글", "",
-          "| 나간 시각(UTC) | 계정 | 종류 | 소재(beat) | 후보 점수 | 판정 fit | 조회 | 기준 배수 |", "|---|---|---|---|---|---|---|---|"]
-    by_beat, by_slot = defaultdict(list), defaultdict(list)
+          "| 나간 시각(UTC) | 계정 | 종류 | 소재(beat) | 형식 | 후보 점수 | 판정 fit | 조회 | 기준 배수 |", "|---|---|---|---|---|---|---|---|---|"]
+    by_beat, by_slot, by_fmt = defaultdict(list), defaultdict(list), defaultdict(list)
     for e in adds:
         pid = pid_of.get(e["textfile"])
         if not pid:
@@ -741,14 +752,15 @@ def learn():
         c = e.get("cluster") or {}
         beat = c.get("beat") or ("상시" if e.get("evergreen") else e["kind"])
         mult = f"{views / cfg['baseline']:.1f}" if views is not None and cfg else "-"
-        md.append(f"| {e['when'][:16]} | {e['account']} | {e['kind']} | {beat} | {c.get('score', '-')} | "
+        md.append(f"| {e['when'][:16]} | {e['account']} | {e['kind']} | {beat} | {e.get('format', '-')} | {c.get('score', '-')} | "
                   f"{fit_of.get(c.get('id'), '-')} | {views if views is not None else '-'} | {mult} |")
         if views is not None and cfg and e["kind"] == "news":
             by_beat[(cfg["country"], beat)].append(views / cfg["baseline"])
+            by_fmt[(cfg["country"], e.get("format") or "-")].append(views / cfg["baseline"])
             hour = datetime.fromisoformat(e["when"]).astimezone(tz(e["account"])).hour
             by_slot[(cfg["country"], "아침" if hour < 14 else "저녁")].append(views / cfg["baseline"])
-    md += ["", "## 소재별·시간대별(뉴스 글, 기준값 배수의 중앙값)", ""]
-    for name, d in (("소재", by_beat), ("시간대", by_slot)):
+    md += ["", "## 소재별·형식별·시간대별(뉴스 글, 기준값 배수의 중앙값)", ""]
+    for name, d in (("소재", by_beat), ("형식", by_fmt), ("시간대", by_slot)):
         for (cc, b), xs in sorted(d.items()):
             md.append(f"- {cc} {name} {b}: {len(xs)}개, 중앙값 {statistics.median(xs):.1f}배")
     md += ["", "## 판정 적중(Threads에서 그 소재가 터졌나)", "",
@@ -871,7 +883,7 @@ if __name__ == "__main__":
         imgs = opt("--promo")
         ok = add(args[1], args[2], args[3], opt("--topic"), opt("--source"),
                  imgs.split(",") if imgs else None, tuple(x for i, x in enumerate(args) if i and args[i - 1] == "--allow"),
-                 cluster=opt("--cluster"), evergreen="--evergreen" in args, owner="--owner" in args)
+                 cluster=opt("--cluster"), evergreen="--evergreen" in args, owner="--owner" in args, fmt=opt("--format"))
         sys.exit(0 if ok else 1)
     elif cmd == "cancel":
         sys.exit(0 if cancel(args[1]) else 1)
