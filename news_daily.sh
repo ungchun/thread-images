@@ -64,9 +64,9 @@ python3 news_radar.py rank ${=countries} --show 15 >> $LOG 2>&1
 
 start=$(date -u +%Y-%m-%dT%H:%M:%S)
 # 90분이 지나면 끊는다(perl alarm — 맥에는 timeout 명령이 없다). 걸린 판정·예약은 add 단위로 이미 기록돼 있다
-summary=$(perl -e 'alarm shift; exec @ARGV' 5400 "$HOME/.local/bin/claude" -p "/news [무인 예약 실행 — 사람 입력 아님] news.py due의 빈 자리를 스킬 절차 1~7, 9대로 채운다. 후보표(news_radar.py rank)는 이미 만들어 두었다. 판정은 news.py judge로 모두 기록하고, 예약은 --cluster나 --evergreen을 단다. 오늘이 월요일이면 research/news/learn.md의 고칠 점도 스킬 '배우기'대로 본다. git과 news.py ship은 쓰지 않는다(러너가 올린다). 마땅한 소재가 없으면 그 자리는 비운다. 마지막 출력은 절차 9의 정리만 한국어로 쓴다." \
+summary=$(perl -e 'alarm shift; exec @ARGV' 5400 "$HOME/.local/bin/claude" -p "/news [무인 예약 실행 — 사람 입력 아님] news.py due의 빈 자리를 스킬 절차 1~7, 9대로 채운다. 글은 research/news/formats.md의 형식 하나로 쓰고 --format을 단다. 후보표(news_radar.py rank)는 이미 만들어 두었다. 판정은 news.py judge로 모두 기록하고, 예약은 --cluster나 --evergreen을 단다. 오늘이 월요일이면 research/news/learn.md의 고칠 점도 스킬 '배우기'대로 본다. git과 news.py ship은 쓰지 않는다(러너가 올린다). 마땅한 소재가 없으면 그 자리는 비운다. 마지막 출력은 절차 9의 정리만 한국어로 쓴다." \
   --permission-mode acceptEdits \
-  --allowedTools "Bash" "Read" "Write" "Edit" "Skill" "WebFetch" 2>&1)
+  --allowedTools "Bash" "Read" "Write" "Edit" "Skill" "WebFetch" "WebSearch" 2>&1)
 rc=$?
 [ $rc -ne 0 ] && summary="(claude 종료 코드 $rc — 시간 초과면 142)\n$summary"
 print -r -- "$summary" >> $LOG

@@ -7,7 +7,7 @@
   python3 news.py collect [KR JP TW] [--no-threads]   후보 모으기 → ~/.cache/trace-news/<날짜>/<나라>.json + snap/
   python3 news.py due [--hours N]           앞으로 채울 자리(계정·현지 시각·뉴스/홍보). 기본 news.json lookahead_hours 안
   python3 news.py check <계정> <본문> [--promo]
-  python3 news.py add <계정> <현지 YYYY-MM-DDTHH:MM> <본문> --topic 키 [--source URL] (--cluster 후보ID | --evergreen | --promo 이미지,…) [--allow 낱말]
+  python3 news.py add <계정> <현지 YYYY-MM-DDTHH:MM> <본문> --topic 키 [--source URL …(여러 번)] --format 형식 (--cluster 후보ID | --evergreen | --promo 이미지,…) [--allow 낱말]
   python3 news.py probe <나라> "<검색어>"      그 소재가 지금 Threads에서 도는지(최근 글 좋아요). 판정 근거로 쓴다
   python3 news.py judge <나라>  < 줄마다 {"id","verdict":"pass|fail","fit":0~100,"reason","q"}   판정 기록 → news/judgments.jsonl
   python3 news.py outcome [--max N]          24~60시간 지난 판정의 소재를 다시 검색해 결과를 남긴다(~/.cache/trace-news/outcomes.jsonl)
@@ -303,10 +303,29 @@ def kind_next(tl):
 
 # ── 검사 ─────────────────────────────────────────────
 
-def formats():
-    """research/news/formats.md의 형식 키(`### key ·` 줄). 파일이 없으면 빈 집합(검사하지 않는다)."""
-    f = ROOT / "research" / "news" / "formats.md"
-    return set(re.findall(r"^### `([a-z0-9-]+)`", f.read_text(encoding="utf-8"), re.M)) if f.exists() else set()
+def formats(text=None):
+    """research/news/formats.md의 쓸 수 있는 형식 키와 글자 상한.
+
+    머리줄 `### \`key\` — 이름 (≤330자, JP ≤100자)` → {"key": {"*": 330, "JP": 100}}. 파일이 없으면 빈 dict(검사하지 않는다).
+    """
+    if text is None:
+        f = ROOT / "research" / "news" / "formats.md"
+        if not f.exists():
+            return {}
+        text = f.read_text(encoding="utf-8")
+    out = {}
+    for key, rest in re.findall(r"^### `([a-z0-9-]+)`(.*)$", text, re.M):
+        out[key] = {(cc or "*"): int(n) for cc, n in re.findall(r"(?:(KR|JP|TW) )?≤(\d+)자", rest)}
+    return out
+
+
+def fmt_max(fmt, cc, known=None):
+    lim = (known if known is not None else formats()).get(fmt) or {}
+    return lim.get(cc, lim.get("*"))
+
+
+def sources_of(e):
+    return set(e.get("sources") or ([e["source"]] if e.get("source") else []))
 
 
 def cancelled_files(log=None):
@@ -327,7 +346,7 @@ def account_cfg(account):
     return None
 
 
-def check(account, textfile, promo=False, topic=None, source=None, allow=()):
+def check(account, textfile, promo=False, topic=None, source=None, allow=(), fmt=None):
     errs = []
     cfg = account_cfg(account)
     if not cfg:
@@ -359,6 +378,9 @@ def check(account, textfile, promo=False, topic=None, source=None, allow=()):
         for w in BANNED[cfg["country"]]:
             if w in body and w not in allow:
                 errs.append(f"올리지 않는 소재 낱말 '{w}' — 정말 괜찮으면 --allow {w}")
+        lim = fmt_max(fmt, cfg["country"]) if fmt else None
+        if lim and len(body) > lim:
+            errs.append(f"형식 {fmt}은 본문 {lim}자까지({cfg['country']}) — 지금 {len(body)}자. 줄인다(research/news/formats.md)")
     gap = timedelta(days=CONF["topic_gap_days"])
     cut = (datetime.now(timezone.utc) - gap).isoformat()
     gone = cancelled_files()
@@ -367,7 +389,8 @@ def check(account, textfile, promo=False, topic=None, source=None, allow=()):
             continue
         if topic and e.get("topic") == topic:
             errs.append(f"같은 소재 '{topic}'를 {e['account']}가 {CONF['topic_gap_days']}일 안에 썼다")
-        if source and e.get("source") == source:
+        mine = set(source if isinstance(source, (list, tuple)) else [source] if source else [])
+        if mine & sources_of(e):
             errs.append(f"같은 출처를 {e['account']}가 {CONF['topic_gap_days']}일 안에 썼다")
     return errs
 
@@ -376,7 +399,9 @@ def add(account, local, textfile, topic, source=None, promo_images=None, allow=(
         owner=False, fmt=None):
     now = now or datetime.now(timezone.utc)
     promo = promo_images is not None
-    errs = check(account, textfile, promo, topic, source, allow)
+    srcs = list(source) if isinstance(source, (list, tuple)) else [source] if source else []
+    source = srcs[0] if srcs else None   # 정리형은 출처가 여럿 — 첫째는 source, 모두는 sources에 남긴다
+    errs = check(account, textfile, promo, topic, srcs, allow, fmt)
     picked = None
     if not promo:                    # 뉴스 글은 어디서 골랐는지 남겨야 배울 수 있다
         if cluster:
@@ -410,6 +435,8 @@ def add(account, local, textfile, topic, source=None, promo_images=None, allow=(
     entry = {"at": now.isoformat(), "account": account, "country": account_cfg(account)["country"],
              "when": when.isoformat(), "textfile": textfile, "topic": topic, "source": source,
              "kind": "promo" if promo else "news", "allow": list(allow)}
+    if len(srcs) > 1:
+        entry["sources"] = srcs
     if picked:
         entry["cluster"] = {k: picked[k] for k in ("id", "title", "score", "parts", "beat", "links")}
     if evergreen:
@@ -860,6 +887,10 @@ def _selfcheck():
     assert judged_eval(js[:2], [{"id": "0", "q": "q", "max_likes": 500}, {"id": "1", "q": "q", "max_likes": 0}], 150)["lift"] is None
     lg = [{"textfile": "a"}, {"textfile": "a", "status": "cancelled"}, {"textfile": "b", "status": "cancelled"}, {"textfile": "b"}]
     assert cancelled_files(lg) == {"a"}
+    fm = formats("### `a-b` — 정리 (≤330자, JP ≤100자)\n### `c` — x (≤90자)\n#### 다음: `cards`\n")
+    assert fm == {"a-b": {"*": 330, "JP": 100}, "c": {"*": 90}}, fm
+    assert fmt_max("a-b", "JP", fm) == 100 and fmt_max("a-b", "KR", fm) == 330 and fmt_max("zz", "KR", fm) is None
+    assert sources_of({"source": "u1", "sources": ["u1", "u2"]}) == {"u1", "u2"} and sources_of({"source": None}) == set()
     print("ok")
 
 
@@ -876,12 +907,12 @@ if __name__ == "__main__":
         for s in due(hours=float(opt("--hours", 0)) or None):
             print(f"{s['account']}\t{s['country']}\t{s['local']}\t{s['kind']}")
     elif cmd == "check":
-        e = check(args[1], args[2], "--promo" in args)
+        e = check(args[1], args[2], "--promo" in args, fmt=opt("--format"))
         print("\n".join("  ✗ " + x for x in e) or "  통과")
         sys.exit(1 if e else 0)
     elif cmd == "add":
         imgs = opt("--promo")
-        ok = add(args[1], args[2], args[3], opt("--topic"), opt("--source"),
+        ok = add(args[1], args[2], args[3], opt("--topic"), [x for i, x in enumerate(args) if i and args[i - 1] == "--source"],
                  imgs.split(",") if imgs else None, tuple(x for i, x in enumerate(args) if i and args[i - 1] == "--allow"),
                  cluster=opt("--cluster"), evergreen="--evergreen" in args, owner="--owner" in args, fmt=opt("--format"))
         sys.exit(0 if ok else 1)
