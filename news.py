@@ -346,11 +346,10 @@ def check(account, textfile, promo=False, topic=None, source=None, allow=()):
             errs.append(f"뉴스 본문은 {NEWS_DIR} 아래에 둔다")
         if APP.search(body) or APP.search(reply):
             errs.append("뉴스 글에 앱 이름·링크를 넣지 않는다")
-        lines = reply.splitlines()
-        if not lines or lines[0].strip() != "media: -":
-            errs.append("뉴스 글 답글 첫 줄은 'media: -' — 없으면 계정 고정 답글(앱 링크·튜토리얼)이 붙는다")
-        if not re.search(r"https?://", reply):
-            errs.append("답글에 출처 링크가 없다")
+        if reply.strip() != "noreply":   # 오너 결정 12/02: 출처 답글을 달지 않는다. 비우면 계정 고정 답글(앱 링크)이 붙는다
+            errs.append("뉴스 글은 답글 없이 낸다 — --- 아래에 noreply 한 줄만(출처는 --source로 기록에만 남긴다)")
+        if re.search(r"https?://", body):
+            errs.append("뉴스 본문에 링크를 넣지 않는다")
         for w in BANNED[cfg["country"]]:
             if w in body and w not in allow:
                 errs.append(f"올리지 않는 소재 낱말 '{w}' — 정말 괜찮으면 --allow {w}")

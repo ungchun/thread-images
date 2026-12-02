@@ -15,7 +15,7 @@ news/log.jsonl            add·cancel 기록. gate.py가 파일럿 계정 예약
 news/judgments.jsonl      후보 판정 기록(고른 것·안 고른 것 모두). news/outcomes.jsonl은 판정 24~60시간 뒤 결과
 research/news/learn.md    나간 글 성적·판정 적중률·고칠 점(news.py learn이 만든다)
 ~/.cache/trace-news/rank/<나라>.json   후보표(news_radar.py rank). 2시간 수집(news_snap.sh)이 갱신한다
-texts/trace/news/<kr|jp|tw>/   뉴스 본문(글만). --- 아래 첫 줄 media: -, 다음 줄 출처
+texts/trace/news/<kr|jp|tw>/   뉴스 본문(글만). --- 아래는 noreply 한 줄(답글 없음, 출처는 기록에만)
 texts/trace/npromo/       파일럿·대조 계정 홍보 본문. images/trace/npromo/ 그림
 ~/.cache/trace-news/<날짜>/<나라>.json   collect 결과(커밋하지 않는다)
 ```
@@ -52,8 +52,7 @@ texts/trace/npromo/       파일럿·대조 계정 홍보 본문. images/trace/n
    ```
    본문(첫 줄 훅, 날짜 목록, 질문이나 행동으로 마무리)
    ---
-   media: -
-   출처: 매체명 https://…        ← 일본 出典：, 대만 來源：
+   noreply                       ← 답글 없음. 출처 답글은 달지 않는다(오너 결정 12/02). 출처는 --source로 기록만
    ```
 6. **예약.** `python3 news.py add <계정> <현지시각> <파일> --topic <나라-소재-키> --source <원문 URL> --cluster <후보 id>`를 실행한다. 상시 소재면 `--cluster` 대신 `--evergreen`을 단다. 어디서 골랐는지 남아야 나간 글 조회수와 이어 배운다. add는 검사·기록·gate.py를 다 거치고, 막히면 예약하지 않고 되돌린다. 걸린 이유를 고쳐 다시 넣는다. 고칠 수 없으면(같은 소재가 3일 안에 나감 등) 다른 소재로 바꾸거나 자리를 비운다. 금지 소재 낱말에 걸렸지만 생활 안내라 괜찮으면 `--allow 낱말`을 붙인다. 오너가 세션에서 직접 "지금 올려"라고 했을 때만 `--owner`를 붙여 6시간 거를 시간을 생략한다(무인 실행은 쓰지 않는다). 이 판단은 profile.md "올리지 않는 글"을 따른다.
 7. **홍보 자리(promo)**일 때:
