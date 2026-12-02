@@ -14,7 +14,7 @@
 - 파일럿 계정은 ac_dd91(KR), haru._81a(JP), yuting._066(TW)이다.
 - 대조 계정은 seoyn.k_97, mio._k27, shu.lin_03이다. 홍보 짝 글만 받는다.
 - 단계: 12/03~ 하루 1개, 12/10~ 하루 2개. 판정일은 12/17이다. 홍보는 뉴스 5개가 쌓인 뒤 뉴스 6개마다 1번이다.
-- 글만 올린다. 4열에 `text`를 넣으면 run.py가 TEXT로 발행한다. 답글 첫 줄은 `media: -`, 다음 줄에 출처를 단다.
+- 글만 올리는 줄은 4열에 `text`를 넣으면 run.py가 TEXT로 발행한다. 카드 글(TW·JP 하루걸러)은 4열에 `trace/news/…png` 목록을 넣어 캐러셀로 발행한다. 답글은 달지 않는다(`noreply`, 오너 결정 12/02).
 - 무인 실행: launchd `ops/news.daily.plist`(06:10·17:40 KST) → `news_daily.sh`(collect → rank → claude 판정·예약 → learn → ship). 2시간 수집은 `ops/news.snap.plist` → `news_snap.sh`. 전용 작업 트리 `~/github/thread-images-news`를 origin/main에 맞춘 뒤 실행한다.
   1. `news.py due`로 채울 자리를 본다(6~18시간 뒤).
   2. `collect`로 소식을 모은다.
@@ -84,7 +84,7 @@
 - news.json beat 가중치를 고쳤다. 연휴는 내리고 티켓팅·혜택·신상품·値上げ는 올렸다.
 - 무인 실행에 WebSearch를 허용했다. 정리형 항목을 채우는 데 쓴다.
 - 가설 H1~H4와 판정 기준(숫자)은 formats.md에 있다. 판정일은 12/10이고 세션에서 판정한다.
-- 다음 단계는 직접 만든 카드 캐러셀(`cards`, TW 먼저)이다. 렌더러, news.py 그림 받기, 육안 검수가 갖춰지면 연다.
+- 카드 캐러셀을 열었다(12/02). `news_cards.py`가 그림을 만들고, `news.py add --cards`로 TW·JP에 하루걸러 넣는다. 그림은 1080x1350이어야 하고 `images/trace/news/` 아래만 받는다. 샘플은 세션에서 눈으로 검수했다.
 
 ## 아는 한계
 
@@ -100,6 +100,6 @@
 - [ ] 12/03 17:40 첫 무인 판정·예약을 확인한다. pending/news.md와 `~/.cache/trace-news/daily.log`을 본다.
 - [ ] 12/08(월) 첫 learn 제안을 확인한다.
 - [ ] 12/10 형식 판정: formats.md H1~H3을 learn.md "형식별" 숫자로 판정하고 결과를 표에 적는다. 기준은 고치지 않는다.
-- [ ] `cards` 렌더러: 카드 4~6장, 나라 글꼴(calendar/fonts), 육안 검수 뒤 formats.md에 `###`로 연다(TW 먼저).
+- [ ] 첫 카드 글(TW·JP)이 무인 실행으로 만들어지면 그림을 세션에서 열어 본다. 잘림·날짜·빈 판을 확인하고, 이상하면 news_cancel.sh로 뺀다.
 - [x] 홍보 세트: 첫 홍보는 12/09(뉴스 6개 뒤)다. 짝별 세트를 research/news/promo_sets.md에 골라 두었다(12/01). 대조 쪽은 재사용이다.
 - [ ] 12/17 판정: report.md(조회수 기준)와 learn.md(판정 적중)를 같이 본다.

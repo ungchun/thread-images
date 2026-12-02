@@ -7,7 +7,7 @@
   python3 news.py collect [KR JP TW] [--no-threads]   후보 모으기 → ~/.cache/trace-news/<날짜>/<나라>.json + snap/
   python3 news.py due [--hours N]           앞으로 채울 자리(계정·현지 시각·뉴스/홍보). 기본 news.json lookahead_hours 안
   python3 news.py check <계정> <본문> [--promo]
-  python3 news.py add <계정> <현지 YYYY-MM-DDTHH:MM> <본문> --topic 키 [--source URL …(여러 번)] --format 형식 (--cluster 후보ID | --evergreen | --promo 이미지,…) [--allow 낱말]
+  python3 news.py add <계정> <현지 YYYY-MM-DDTHH:MM> <본문> --topic 키 [--source URL …(여러 번)] --format 형식 [--cards trace/news/…png,…] (--cluster 후보ID | --evergreen | --promo 이미지,…) [--allow 낱말]
   python3 news.py probe <나라> "<검색어>"      그 소재가 지금 Threads에서 도는지(최근 글 좋아요). 판정 근거로 쓴다
   python3 news.py judge <나라>  < 줄마다 {"id","verdict":"pass|fail","fit":0~100,"reason","q"}   판정 기록 → news/judgments.jsonl
   python3 news.py outcome [--max N]          24~60시간 지난 판정의 소재를 다시 검색해 결과를 남긴다(~/.cache/trace-news/outcomes.jsonl)
@@ -43,6 +43,10 @@ CACHE = Path.home() / ".cache" / "trace-news"
 UA = "Mozilla/5.0 (compatible; trace-news/0.1)"
 NEWS_DIR = "texts/trace/news/"      # 뉴스 글. 이 아래가 아니면 홍보로 센다
 PROMO_DIR = "texts/trace/npromo/"   # 파일럿·대조 계정의 홍보 글
+CARDS_DIR = "trace/news/"            # 뉴스 카드 그림(images/ 아래). news_cards.py가 만든 1080x1350만 받는다
+CARDS_SIZE = (1080, 1350)
+CARDS_CAPTION = 80                   # 카드 글의 본문(캡션) 상한 — 정보는 카드에, 글은 짧게(formats.md "카드")
+CARDS_COUNTRIES = ("TW", "JP")       # KR은 캐러셀 효과 근거가 없다(12/02 조사)
 MAX_CHARS = 500                      # Threads 본문 상한
 
 # 오너 결정(2026-12-01): 홍보 글에 광고 표기를 하지 않는다. 뉴스 글에도 넣지 않는다.
@@ -324,6 +328,28 @@ def fmt_max(fmt, cc, known=None):
     return lim.get(cc, lim.get("*"))
 
 
+def cards_errs(cc, cards):
+    """뉴스 카드 그림 검사: 나라, 장 수, 경로, 크기. 기사 사진·캡처가 섞이지 않게 news_cards.py 출력만 받는다."""
+    errs = []
+    if cc not in CARDS_COUNTRIES:
+        errs.append(f"{cc}은 카드 글을 쓰지 않는다(formats.md 카드: {'·'.join(CARDS_COUNTRIES)}만)")
+    if not 3 <= len(cards) <= 7:
+        errs.append(f"카드는 3~7장 — 지금 {len(cards)}장")
+    for c in cards:
+        if not c.startswith(CARDS_DIR) or not c.endswith(".png"):
+            errs.append(f"카드는 images/{CARDS_DIR} 아래 news_cards.py가 만든 png만: {c}")
+            continue
+        f = ROOT / "images" / c
+        if not f.exists():
+            errs.append(f"카드 그림 없음: images/{c}")
+            continue
+        from PIL import Image
+        with Image.open(f) as im:
+            if im.size != CARDS_SIZE:
+                errs.append(f"카드 크기 {im.size} — news_cards.py 출력({CARDS_SIZE[0]}x{CARDS_SIZE[1]})이 아니다: {c}")
+    return errs
+
+
 def sources_of(e):
     return set(e.get("sources") or ([e["source"]] if e.get("source") else []))
 
@@ -346,7 +372,7 @@ def account_cfg(account):
     return None
 
 
-def check(account, textfile, promo=False, topic=None, source=None, allow=(), fmt=None):
+def check(account, textfile, promo=False, topic=None, source=None, allow=(), fmt=None, cards=None):
     errs = []
     cfg = account_cfg(account)
     if not cfg:
@@ -379,7 +405,11 @@ def check(account, textfile, promo=False, topic=None, source=None, allow=(), fmt
             if w in body and w not in allow:
                 errs.append(f"올리지 않는 소재 낱말 '{w}' — 정말 괜찮으면 --allow {w}")
         lim = fmt_max(fmt, cfg["country"]) if fmt else None
-        if lim and len(body) > lim:
+        if cards:
+            errs += cards_errs(cfg["country"], cards)
+            if len(body) > CARDS_CAPTION:
+                errs.append(f"카드 글의 본문은 {CARDS_CAPTION}자까지(정보는 카드에) — 지금 {len(body)}자")
+        elif lim and len(body) > lim:
             errs.append(f"형식 {fmt}은 본문 {lim}자까지({cfg['country']}) — 지금 {len(body)}자. 줄인다(research/news/formats.md)")
     gap = timedelta(days=CONF["topic_gap_days"])
     cut = (datetime.now(timezone.utc) - gap).isoformat()
@@ -396,12 +426,14 @@ def check(account, textfile, promo=False, topic=None, source=None, allow=(), fmt
 
 
 def add(account, local, textfile, topic, source=None, promo_images=None, allow=(), now=None, cluster=None, evergreen=False,
-        owner=False, fmt=None):
+        owner=False, fmt=None, cards=None):
     now = now or datetime.now(timezone.utc)
     promo = promo_images is not None
     srcs = list(source) if isinstance(source, (list, tuple)) else [source] if source else []
     source = srcs[0] if srcs else None   # 정리형은 출처가 여럿 — 첫째는 source, 모두는 sources에 남긴다
-    errs = check(account, textfile, promo, topic, srcs, allow, fmt)
+    errs = check(account, textfile, promo, topic, srcs, allow, fmt, cards)
+    if promo and cards:
+        errs.append("홍보 글은 --promo 그림을 쓴다(--cards는 뉴스 글만)")
     picked = None
     if not promo:                    # 뉴스 글은 어디서 골랐는지 남겨야 배울 수 있다
         if cluster:
@@ -427,7 +459,8 @@ def add(account, local, textfile, topic, source=None, promo_images=None, allow=(
         for e in errs:
             print("  ✗", e)
         return False
-    line = "\t".join([when.isoformat(), account, textfile, ",".join(promo_images) if promo else "text", "-"])
+    media = ",".join(promo_images) if promo else ",".join(cards) if cards else "text"
+    line = "\t".join([when.isoformat(), account, textfile, media, "-"])
     before_sched = SCHEDULE.read_text(encoding="utf-8") if SCHEDULE.exists() else ""
     before_log = LOG.read_text(encoding="utf-8") if LOG.exists() else ""
     SCHEDULE.write_text(before_sched.rstrip("\n") + "\n" + line + "\n", encoding="utf-8")
@@ -445,6 +478,9 @@ def add(account, local, textfile, topic, source=None, promo_images=None, allow=(
         entry["owner"] = True
     if fmt:
         entry["format"] = fmt
+    if cards:
+        entry["media"] = "cards"
+        entry["cards"] = list(cards)
     LOG.write_text(before_log + json.dumps(entry, ensure_ascii=False) + "\n", encoding="utf-8")
     gate = subprocess.run([sys.executable, str(ROOT / "gate.py")], capture_output=True, text=True, cwd=ROOT)
     if gate.returncode:
@@ -483,7 +519,8 @@ def cancel(textfile):
 
 UNION = ["schedule.txt", "news/log.jsonl", "news/judgments.jsonl", "news/outcomes.jsonl"]
 REGEN = ["research/news/learn.md", "research/news/report.md"]
-SHIP_PATHS = ["schedule.txt", "news", "texts/trace/news", "texts/trace/npromo", "images/trace/npromo", "research/news"]
+SHIP_PATHS = ["schedule.txt", "news", "texts/trace/news", "texts/trace/npromo", "images/trace/npromo", "images/trace/news",
+              "research/news"]
 TRAILER = "\n\nCo-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>"
 
 
@@ -779,11 +816,12 @@ def learn():
         c = e.get("cluster") or {}
         beat = c.get("beat") or ("상시" if e.get("evergreen") else e["kind"])
         mult = f"{views / cfg['baseline']:.1f}" if views is not None and cfg else "-"
-        md.append(f"| {e['when'][:16]} | {e['account']} | {e['kind']} | {beat} | {e.get('format', '-')} | {c.get('score', '-')} | "
+        fmt_key = (e.get("format") or "-") + ("+카드" if e.get("media") == "cards" else "")
+        md.append(f"| {e['when'][:16]} | {e['account']} | {e['kind']} | {beat} | {fmt_key} | {c.get('score', '-')} | "
                   f"{fit_of.get(c.get('id'), '-')} | {views if views is not None else '-'} | {mult} |")
         if views is not None and cfg and e["kind"] == "news":
             by_beat[(cfg["country"], beat)].append(views / cfg["baseline"])
-            by_fmt[(cfg["country"], e.get("format") or "-")].append(views / cfg["baseline"])
+            by_fmt[(cfg["country"], fmt_key)].append(views / cfg["baseline"])
             hour = datetime.fromisoformat(e["when"]).astimezone(tz(e["account"])).hour
             by_slot[(cfg["country"], "아침" if hour < 14 else "저녁")].append(views / cfg["baseline"])
     md += ["", "## 소재별·형식별·시간대별(뉴스 글, 기준값 배수의 중앙값)", ""]
@@ -891,6 +929,9 @@ def _selfcheck():
     assert fm == {"a-b": {"*": 330, "JP": 100}, "c": {"*": 90}}, fm
     assert fmt_max("a-b", "JP", fm) == 100 and fmt_max("a-b", "KR", fm) == 330 and fmt_max("zz", "KR", fm) is None
     assert sources_of({"source": "u1", "sources": ["u1", "u2"]}) == {"u1", "u2"} and sources_of({"source": None}) == set()
+    ce = cards_errs("KR", ["x.png"])
+    assert any("KR" in x for x in ce) and any("3~7" in x for x in ce) and any("news_cards" in x for x in ce), ce
+    assert any("없음" in x for x in cards_errs("TW", [CARDS_DIR + f"nope_{i}.png" for i in range(3)]))
     print("ok")
 
 
@@ -907,14 +948,16 @@ if __name__ == "__main__":
         for s in due(hours=float(opt("--hours", 0)) or None):
             print(f"{s['account']}\t{s['country']}\t{s['local']}\t{s['kind']}")
     elif cmd == "check":
-        e = check(args[1], args[2], "--promo" in args, fmt=opt("--format"))
+        cd = opt("--cards")
+        e = check(args[1], args[2], "--promo" in args, fmt=opt("--format"), cards=cd.split(",") if cd else None)
         print("\n".join("  ✗ " + x for x in e) or "  통과")
         sys.exit(1 if e else 0)
     elif cmd == "add":
         imgs = opt("--promo")
         ok = add(args[1], args[2], args[3], opt("--topic"), [x for i, x in enumerate(args) if i and args[i - 1] == "--source"],
                  imgs.split(",") if imgs else None, tuple(x for i, x in enumerate(args) if i and args[i - 1] == "--allow"),
-                 cluster=opt("--cluster"), evergreen="--evergreen" in args, owner="--owner" in args, fmt=opt("--format"))
+                 cluster=opt("--cluster"), evergreen="--evergreen" in args, owner="--owner" in args, fmt=opt("--format"),
+                 cards=opt("--cards").split(",") if opt("--cards") else None)
         sys.exit(0 if ok else 1)
     elif cmd == "cancel":
         sys.exit(0 if cancel(args[1]) else 1)

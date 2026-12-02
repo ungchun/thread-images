@@ -1,6 +1,6 @@
 ---
 name: news
-description: 한중일 뉴스 파일럿 계정(ac_dd91·haru._81a·yuting._066)에 그 나라에서 반응이 날 만한 생활·날짜 소식을 우리 말로 다시 써서 글로만 예약하고, 순서가 되면 Trace 홍보 글(대조 계정 짝 글 포함)을 끼운다. "뉴스 돌려", "뉴스 계정 예약", "뉴스 초안", "뉴스 성과", "뉴스 글 빼"처럼 뉴스 계정 운영을 할 때, 그리고 news_daily.sh의 무인 실행에서 쓴다. 경계: 일반 홍보 라운드는 threads 스킬이다. 파일럿 기간(12/03~12/17) 동안 이 세 계정은 이 스킬로만 예약한다.
+description: 한중일 뉴스 파일럿 계정(ac_dd91·haru._81a·yuting._066)에 그 나라에서 반응이 날 만한 생활·날짜 소식을 우리 말로 다시 써서 예약하고(TW·JP는 하루걸러 직접 만든 카드 캐러셀), 순서가 되면 Trace 홍보 글(대조 계정 짝 글 포함)을 끼운다. "뉴스 돌려", "뉴스 계정 예약", "뉴스 초안", "뉴스 성과", "뉴스 글 빼"처럼 뉴스 계정 운영을 할 때, 그리고 news_daily.sh의 무인 실행에서 쓴다. 경계: 일반 홍보 라운드는 threads 스킬이다. 파일럿 기간(12/03~12/17) 동안 이 세 계정은 이 스킬로만 예약한다.
 ---
 
 # 뉴스 계정 운영
@@ -15,7 +15,9 @@ news/log.jsonl            add·cancel 기록. gate.py가 파일럿 계정 예약
 news/judgments.jsonl      후보 판정 기록(고른 것·안 고른 것 모두). news/outcomes.jsonl은 판정 24~60시간 뒤 결과
 research/news/learn.md    나간 글 성적·판정 적중률·고칠 점(news.py learn이 만든다)
 ~/.cache/trace-news/rank/<나라>.json   후보표(news_radar.py rank). 2시간 수집(news_snap.sh)이 갱신한다
-texts/trace/news/<kr|jp|tw>/   뉴스 본문(글만). --- 아래는 noreply 한 줄(답글 없음, 출처는 기록에만)
+texts/trace/news/<kr|jp|tw>/   뉴스 본문. --- 아래는 noreply 한 줄(답글 없음, 출처는 기록에만). 카드 스펙 <stem>.cards.json도 여기
+images/trace/news/<cc>/   뉴스 카드 그림(news_cards.py가 만든 1080x1350만)
+news_cards.py             카드 렌더러: render <스펙> <폴더> · selfcheck
 texts/trace/npromo/       파일럿·대조 계정 홍보 본문. images/trace/npromo/ 그림
 ~/.cache/trace-news/<날짜>/<나라>.json   collect 결과(커밋하지 않는다)
 ```
@@ -56,7 +58,8 @@ texts/trace/npromo/       파일럿·대조 계정 홍보 본문. images/trace/n
    noreply                       ← 답글 없음. 출처 답글은 달지 않는다(오너 결정 12/02). 출처는 --source로 기록만
    ```
    쓰고 나면 `python3 news.py check <계정> <파일> --format <키>`로 글자 상한과 금지어를 먼저 본다.
-6. **예약.** `python3 news.py add <계정> <현지시각> <파일> --topic <나라-소재-키> --format <형식 키> --source <원문 URL> --cluster <후보 id>`를 실행한다. 정리형처럼 원문이 여럿이면 `--source`를 항목마다 한 번씩 단다. `--format`이 없으면 add가 막는다. 형식별 성적은 learn.md에 따로 나온다. 상시 소재면 `--cluster` 대신 `--evergreen`을 단다. 어디서 골랐는지 남아야 나간 글 조회수와 이어 배운다. add는 검사·기록·gate.py를 다 거치고, 막히면 예약하지 않고 되돌린다. 걸린 이유를 고쳐 다시 넣는다. 고칠 수 없으면(같은 소재가 3일 안에 나감 등) 다른 소재로 바꾸거나 자리를 비운다. 금지 소재 낱말에 걸렸지만 생활 안내라 괜찮으면 `--allow 낱말`을 붙인다. 오너가 세션에서 직접 "지금 올려"라고 했을 때만 `--owner`를 붙여 6시간 거를 시간을 생략한다(무인 실행은 쓰지 않는다). 이 판단은 profile.md "올리지 않는 글"을 따른다.
+   - **카드 날(TW·JP, formats.md "카드 캐러셀")**이면 정보를 카드 스펙 `texts/trace/news/<cc>/<stem>.cards.json`에 쓴다. 다음으로 `python3 news_cards.py render <스펙> images/trace/news/<cc>/`를 실행하고, 나온 PNG를 **전부 Read로 열어** 잘림·줄바꿈·날짜·요일을 본다. 이상하면 스펙을 고쳐 다시 만든다. 본문은 80자 이하 캡션이다. check에도 `--cards <그림,…>`를 붙인다. 오늘이 카드 날인지는 그 계정의 지난 뉴스 글(news/log.jsonl의 `media`)을 보고 하루걸러로 정한다.
+6. **예약.** `python3 news.py add <계정> <현지시각> <파일> --topic <나라-소재-키> --format <형식 키> --source <원문 URL> --cluster <후보 id>`를 실행한다. 정리형처럼 원문이 여럿이면 `--source`를 항목마다 한 번씩 단다. 카드 글이면 `--cards trace/news/<cc>/<stem>_1.png,…`를 단다(images/ 아래 경로, 3~7장). `--format`이 없으면 add가 막는다. 형식별 성적은 learn.md에 따로 나온다. 상시 소재면 `--cluster` 대신 `--evergreen`을 단다. 어디서 골랐는지 남아야 나간 글 조회수와 이어 배운다. add는 검사·기록·gate.py를 다 거치고, 막히면 예약하지 않고 되돌린다. 걸린 이유를 고쳐 다시 넣는다. 고칠 수 없으면(같은 소재가 3일 안에 나감 등) 다른 소재로 바꾸거나 자리를 비운다. 금지 소재 낱말에 걸렸지만 생활 안내라 괜찮으면 `--allow 낱말`을 붙인다. 오너가 세션에서 직접 "지금 올려"라고 했을 때만 `--owner`를 붙여 6시간 거를 시간을 생략한다(무인 실행은 쓰지 않는다). 이 판단은 profile.md "올리지 않는 글"을 따른다.
 7. **홍보 자리(promo)**일 때:
    - 세트는 `research/news/promo_sets.md`의 짝별 다음 세트를 쓴다. 표가 비었으면 그 파일의 규칙대로 posted.log·dashboard*.json 조회수를 보고 `done/images/` 아래에서 고른다. 고른 세트를 `images/trace/npromo/<YYMMDD>_<계정>_<n>.png`로 복사하고, 쓴 줄은 promo_sets.md "쓴 기록"으로 옮긴다.
    - 본문은 최근 뉴스 소재와 이어지게 새로 써서 `texts/trace/npromo/<YYMMDD>_<계정>.txt`에 둔다. `---` 답글은 쓰지 않아 계정 고정 답글(앱 링크)이 붙게 한다. 광고 표기는 하지 않는다.
