@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T14:02:36.238394+00:00",
+ "generated": "2026-12-04T23:26:59.665590+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -445,7 +445,7 @@
     "hour": {
      "8": {
       "n": 13,
-      "score": 1.1,
+      "score": 1.0,
       "median": 7
      },
      "17": {
@@ -492,7 +492,7 @@
      },
      "수": {
       "n": 15,
-      "score": 1.1,
+      "score": 1.02,
       "median": 8
      },
      "목": {
@@ -514,8 +514,8 @@
      },
      "IMAGE": {
       "n": 2,
-      "score": 0.58,
-      "median": 3
+      "score": 0.63,
+      "median": 4
      }
     },
     "accounts": {
@@ -615,6 +615,49 @@
        "label": "막힘"
       }
      },
+     "trace.planner.jp": {
+      "flag": "JP",
+      "posts": 4,
+      "avg": 8,
+      "max": 17,
+      "hours": {
+       "8": {
+        "n": 2,
+        "score": 0.69,
+        "median": 5
+       },
+       "18": {
+        "n": 1,
+        "score": 0.5,
+        "median": 4
+       },
+       "19": {
+        "n": 1,
+        "score": 2.12,
+        "median": 17
+       }
+      },
+      "best_hour": 19,
+      "best_n": 1,
+      "state": "official",
+      "note": "트레이스 공식 계정 일본 (정민 님 토큰, 10/23 등록)",
+      "until": null,
+      "health": {
+       "n": 4,
+       "last": 15,
+       "recent": [
+        5,
+        0,
+        15
+       ],
+       "base": 3,
+       "approx": 1,
+       "multiple": 5.0,
+       "like_rate": 0.0,
+       "burst": 0.25,
+       "label": "막힘"
+      }
+     },
      "appfinds_id": {
       "flag": "ID",
       "posts": 6,
@@ -660,49 +703,6 @@
        "multiple": 1.6,
        "like_rate": 0.0,
        "burst": 0.29,
-       "label": "막힘"
-      }
-     },
-     "trace.planner.jp": {
-      "flag": "JP",
-      "posts": 4,
-      "avg": 7,
-      "max": 15,
-      "hours": {
-       "8": {
-        "n": 2,
-        "score": 0.69,
-        "median": 5
-       },
-       "18": {
-        "n": 1,
-        "score": 0.55,
-        "median": 4
-       },
-       "19": {
-        "n": 1,
-        "score": 2.07,
-        "median": 15
-       }
-      },
-      "best_hour": 19,
-      "best_n": 1,
-      "state": "official",
-      "note": "트레이스 공식 계정 일본 (정민 님 토큰, 10/23 등록)",
-      "until": null,
-      "health": {
-       "n": 4,
-       "last": 15,
-       "recent": [
-        5,
-        0,
-        15
-       ],
-       "base": 3,
-       "approx": 1,
-       "multiple": 5.0,
-       "like_rate": 0.0,
-       "burst": 0.25,
        "label": "막힘"
       }
      },
@@ -873,18 +873,18 @@
       "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
       "until": null,
       "health": {
-       "n": 5,
+       "n": 6,
        "last": 0,
        "recent": [
-        4,
         1,
+        0,
         0
        ],
-       "base": 2,
+       "base": 1,
        "approx": 0,
        "multiple": 0.0,
        "like_rate": 0.0,
-       "burst": 0.4,
+       "burst": 0.33,
        "label": "막힘"
       }
      },
@@ -2212,18 +2212,18 @@
    "until": null
   },
   "appfindsuk8": {
-   "n": 5,
+   "n": 6,
    "last": 0,
    "recent": [
-    4,
     1,
+    0,
     0
    ],
-   "base": 2,
+   "base": 1,
    "approx": 0,
    "multiple": 0.0,
    "like_rate": 0.0,
-   "burst": 0.4,
+   "burst": 0.33,
    "label": "막힘",
    "state": "active",
    "until": null
@@ -2275,21 +2275,21 @@
    "account": "appfinds_id",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-18",
+   "until": "2026-12-19",
    "reason": "48시간 조회수 100 미만 3회 연속 (2, 0, 8)"
   },
   {
    "account": "appfinds_my",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-18",
+   "until": "2026-12-19",
    "reason": "48시간 조회수 100 미만 3회 연속 (3, 6, 4)"
   },
   {
    "account": "appfinds_ph",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-18",
+   "until": "2026-12-19",
    "reason": "48시간 조회수 100 미만 3회 연속 (4, 1, 5)"
   },
   {
@@ -2304,7 +2304,7 @@
    "from": "active",
    "to": "rest",
    "until": "2026-12-18",
-   "reason": "48시간 조회수 100 미만 3회 연속 (4, 1, 0)"
+   "reason": "48시간 조회수 100 미만 3회 연속 (1, 0, 0)"
   }
  ],
  "violations": [
@@ -2485,7 +2485,7 @@
    "text": "iPhone使ってる人、12月のロック画面これにしてみて\nスマホを見るたびに今月の予定がぜんぶ目に入るから\n忘年会もクリスマスも、もううっかり忘れない☁️",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace.planner.jp/post/DgZuAn6oBo-",
-   "views": 15,
+   "views": 17,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -2859,7 +2859,7 @@
    "text": "Macで12月をまるごと見たら、年末がちょっと怖くなくなった",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@trace.planner.jp/post/DgLqjuUEXln",
-   "views": 2,
+   "views": 3,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
