@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-03T01:03:47.833433+00:00",
+ "generated": "2026-12-04T01:18:58.103256+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -446,12 +446,12 @@
      "7": {
       "n": 3,
       "score": 0.5,
-      "median": 143
+      "median": 146
      },
      "8": {
-      "n": 6,
-      "score": 1.17,
-      "median": 129
+      "n": 7,
+      "score": 1.2,
+      "median": 139
      },
      "9": {
       "n": 4,
@@ -460,38 +460,38 @@
      },
      "10": {
       "n": 3,
-      "score": 1.93,
+      "score": 1.23,
       "median": 52
      },
      "11": {
       "n": 1,
       "score": 1.13,
-      "median": 1250
+      "median": 1254
      },
      "12": {
       "n": 1,
       "score": 0.23,
-      "median": 77
+      "median": 78
      },
      "13": {
       "n": 2,
-      "score": 0.42,
-      "median": 143
+      "score": 0.43,
+      "median": 144
      },
      "15": {
       "n": 1,
       "score": 0.18,
-      "median": 201
+      "median": 204
      },
      "16": {
       "n": 2,
       "score": 0.65,
-      "median": 526
+      "median": 530
      },
      "17": {
       "n": 5,
       "score": 0.12,
-      "median": 109
+      "median": 113
      },
      "18": {
       "n": 7,
@@ -500,23 +500,23 @@
      },
      "19": {
       "n": 15,
-      "score": 1.05,
+      "score": 1.11,
       "median": 18
      },
      "20": {
-      "n": 9,
-      "score": 0.67,
-      "median": 22
+      "n": 10,
+      "score": 0.56,
+      "median": 21
      },
      "21": {
       "n": 4,
-      "score": 0.4,
+      "score": 0.49,
       "median": 63
      },
      "22": {
-      "n": 1,
-      "score": 1.02,
-      "median": 11
+      "n": 2,
+      "score": 1.0,
+      "median": 10
      },
      "23": {
       "n": 2,
@@ -527,108 +527,108 @@
     "wday": {
      "월": {
       "n": 12,
-      "score": 0.48,
+      "score": 0.49,
       "median": 5
      },
      "화": {
       "n": 2,
-      "score": 0.97,
-      "median": 636
+      "score": 0.84,
+      "median": 638
      },
      "수": {
-      "n": 17,
-      "score": 0.75,
-      "median": 19
+      "n": 18,
+      "score": 0.78,
+      "median": 14
      },
      "목": {
-      "n": 11,
-      "score": 0.84,
-      "median": 90
+      "n": 12,
+      "score": 0.67,
+      "median": 84
      },
      "금": {
-      "n": 3,
-      "score": 0.16,
-      "median": 131
+      "n": 4,
+      "score": 0.22,
+      "median": 137
      },
      "토": {
       "n": 15,
-      "score": 0.92,
+      "score": 0.85,
       "median": 23
      },
      "일": {
       "n": 6,
-      "score": 0.53,
-      "median": 196
+      "score": 0.54,
+      "median": 197
      }
     },
     "media": {
      "CAROUSEL_ALBUM": {
-      "n": 55,
-      "score": 0.69,
+      "n": 57,
+      "score": 0.63,
       "median": 23
      },
      "IMAGE": {
       "n": 8,
-      "score": 0.29,
-      "median": 120
+      "score": 0.37,
+      "median": 124
      },
      "TEXT_POST": {
-      "n": 3,
-      "score": 0.8,
-      "median": 77
+      "n": 4,
+      "score": 0.51,
+      "median": 50
      }
     },
     "accounts": {
      "daily.life_gram": {
       "flag": "TW",
       "posts": 13,
-      "avg": 1107,
-      "max": 8527,
+      "avg": 1112,
+      "max": 8530,
       "hours": {
        "7": {
         "n": 2,
-        "score": 0.36,
-        "median": 400
+        "score": 0.37,
+        "median": 406
        },
        "8": {
         "n": 2,
-        "score": 3.95,
-        "median": 4378
+        "score": 3.94,
+        "median": 4381
        },
        "9": {
         "n": 1,
-        "score": 1.01,
-        "median": 1121
+        "score": 1.02,
+        "median": 1130
        },
        "11": {
         "n": 1,
         "score": 1.13,
-        "median": 1250
+        "median": 1254
        },
        "15": {
         "n": 1,
         "score": 0.18,
-        "median": 201
+        "median": 204
        },
        "16": {
         "n": 1,
         "score": 0.8,
-        "median": 884
+        "median": 888
        },
        "17": {
         "n": 3,
         "score": 0.12,
-        "median": 131
+        "median": 135
        },
        "19": {
         "n": 1,
         "score": 0.41,
-        "median": 449
+        "median": 452
        },
        "20": {
         "n": 1,
         "score": 0.16,
-        "median": 179
+        "median": 182
        }
       },
       "best_hour": 8,
@@ -655,58 +655,58 @@
      "aoi_1124_gram": {
       "flag": "JP",
       "posts": 13,
-      "avg": 336,
-      "max": 1632,
+      "avg": 338,
+      "max": 1633,
       "hours": {
        "8": {
         "n": 1,
         "score": 0.69,
-        "median": 232
+        "median": 233
        },
        "9": {
         "n": 1,
-        "score": 0.31,
-        "median": 106
+        "score": 0.32,
+        "median": 107
        },
        "10": {
         "n": 1,
         "score": 0.39,
-        "median": 132
+        "median": 133
        },
        "12": {
         "n": 1,
         "score": 0.23,
-        "median": 77
+        "median": 78
        },
        "13": {
         "n": 2,
-        "score": 0.42,
-        "median": 143
+        "score": 0.43,
+        "median": 144
        },
        "16": {
         "n": 1,
-        "score": 0.5,
-        "median": 169
+        "score": 0.51,
+        "median": 173
        },
        "18": {
         "n": 2,
         "score": 0.21,
-        "median": 71
+        "median": 72
        },
        "19": {
         "n": 1,
-        "score": 4.13,
-        "median": 1392
+        "score": 4.14,
+        "median": 1401
        },
        "20": {
         "n": 1,
-        "score": 4.85,
-        "median": 1632
+        "score": 4.82,
+        "median": 1633
        },
        "21": {
         "n": 2,
         "score": 0.31,
-        "median": 105
+        "median": 106
        }
       },
       "best_hour": 20,
@@ -735,20 +735,73 @@
        "label": "휴식"
       }
      },
+     "yuting._066": {
+      "flag": "TW",
+      "posts": 7,
+      "avg": 42,
+      "max": 139,
+      "hours": {
+       "8": {
+        "n": 1,
+        "score": 3.3,
+        "median": 139
+       },
+       "10": {
+        "n": 1,
+        "score": 1.23,
+        "median": 52
+       },
+       "19": {
+        "n": 1,
+        "score": 0.45,
+        "median": 19
+       },
+       "20": {
+        "n": 3,
+        "score": 0.47,
+        "median": 20
+       },
+       "21": {
+        "n": 1,
+        "score": 0.85,
+        "median": 36
+       }
+      },
+      "best_hour": 8,
+      "best_n": 1,
+      "state": "active",
+      "note": "뉴스 파일럿(2026-12-03~12-17, news.json): 이 기간 글은 news.py add로만. 하루 상한은 news.json ramp가 날짜별로 정하고 daily_cap 2는 run.py용",
+      "until": null,
+      "health": {
+       "n": 4,
+       "last": 23,
+       "recent": [
+        36,
+        6,
+        23
+       ],
+       "base": 29,
+       "approx": 2,
+       "multiple": 0.78,
+       "like_rate": 0.0,
+       "burst": 0.0,
+       "label": "막힘"
+      }
+     },
      "mio._k27": {
       "flag": "JP",
       "posts": 4,
-      "avg": 37,
+      "avg": 38,
       "max": 46,
       "hours": {
        "19": {
         "n": 2,
-        "score": 1.14,
-        "median": 42
+        "score": 1.16,
+        "median": 44
        },
        "20": {
         "n": 2,
-        "score": 0.86,
+        "score": 0.84,
         "median": 32
        }
       },
@@ -768,54 +821,6 @@
        "base": 34,
        "approx": 1,
        "multiple": 1.12,
-       "like_rate": 0.0,
-       "burst": 0.0,
-       "label": "막힘"
-      }
-     },
-     "yuting._066": {
-      "flag": "TW",
-      "posts": 5,
-      "avg": 27,
-      "max": 52,
-      "hours": {
-       "10": {
-        "n": 1,
-        "score": 1.93,
-        "median": 52
-       },
-       "19": {
-        "n": 1,
-        "score": 0.7,
-        "median": 19
-       },
-       "20": {
-        "n": 2,
-        "score": 0.52,
-        "median": 14
-       },
-       "21": {
-        "n": 1,
-        "score": 1.33,
-        "median": 36
-       }
-      },
-      "best_hour": 10,
-      "best_n": 1,
-      "state": "active",
-      "note": "뉴스 파일럿(2026-12-03~12-17, news.json): 이 기간 글은 news.py add로만. 하루 상한은 news.json ramp가 날짜별로 정하고 daily_cap 2는 run.py용",
-      "until": null,
-      "health": {
-       "n": 3,
-       "last": 6,
-       "recent": [
-        52,
-        36,
-        6
-       ],
-       "base": 36,
-       "approx": 1,
-       "multiple": 0.17,
        "like_rate": 0.0,
        "burst": 0.0,
        "label": "막힘"
@@ -862,28 +867,28 @@
      "bea.cruz_03": {
       "flag": "PH",
       "posts": 4,
-      "avg": 13,
+      "avg": 14,
       "max": 37,
       "hours": {
        "10": {
         "n": 1,
-        "score": 2.74,
+        "score": 2.6,
         "median": 37
        },
        "18": {
         "n": 1,
-        "score": 0.15,
+        "score": 0.14,
         "median": 2
        },
        "20": {
         "n": 1,
-        "score": 0.67,
+        "score": 0.63,
         "median": 9
        },
        "21": {
         "n": 1,
-        "score": 0.44,
-        "median": 6
+        "score": 0.63,
+        "median": 9
        }
       },
       "best_hour": 10,
@@ -998,6 +1003,54 @@
        "label": "막힘"
       }
      },
+     "claire.mw_02": {
+      "flag": "US",
+      "posts": 4,
+      "avg": 10,
+      "max": 18,
+      "hours": {
+       "17": {
+        "n": 1,
+        "score": 0.49,
+        "median": 5
+       },
+       "18": {
+        "n": 1,
+        "score": 0.78,
+        "median": 8
+       },
+       "19": {
+        "n": 1,
+        "score": 1.76,
+        "median": 18
+       },
+       "22": {
+        "n": 1,
+        "score": 0.98,
+        "median": 10
+       }
+      },
+      "best_hour": 19,
+      "best_n": 1,
+      "state": "active",
+      "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
+      "until": null,
+      "health": {
+       "n": 3,
+       "last": 8,
+       "recent": [
+        2,
+        18,
+        8
+       ],
+       "base": 8,
+       "approx": 0,
+       "multiple": 1.0,
+       "like_rate": 0.0,
+       "burst": 0.33,
+       "label": "막힘"
+      }
+     },
      "linh.ngx_02": {
       "flag": "VN",
       "posts": 5,
@@ -1046,64 +1099,21 @@
        "label": "막힘"
       }
      },
-     "claire.mw_02": {
-      "flag": "US",
-      "posts": 3,
-      "avg": 9,
-      "max": 18,
-      "hours": {
-       "17": {
-        "n": 1,
-        "score": 0.31,
-        "median": 3
-       },
-       "18": {
-        "n": 1,
-        "score": 0.83,
-        "median": 8
-       },
-       "19": {
-        "n": 1,
-        "score": 1.86,
-        "median": 18
-       }
-      },
-      "best_hour": 19,
-      "best_n": 1,
-      "state": "active",
-      "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
-      "until": null,
-      "health": {
-       "n": 3,
-       "last": 8,
-       "recent": [
-        2,
-        18,
-        8
-       ],
-       "base": 8,
-       "approx": 0,
-       "multiple": 1.0,
-       "like_rate": 0.0,
-       "burst": 0.33,
-       "label": "막힘"
-      }
-     },
      "fah.pk_03": {
       "flag": "TH",
       "posts": 3,
-      "avg": 4,
+      "avg": 5,
       "max": 6,
       "hours": {
        "8": {
         "n": 1,
-        "score": 1.5,
+        "score": 1.2,
         "median": 6
        },
        "19": {
         "n": 2,
-        "score": 0.75,
-        "median": 3
+        "score": 0.9,
+        "median": 4
        }
       },
       "best_hour": 8,
@@ -2398,36 +2408,6 @@
    "done": [
     "hold-cap"
    ]
-  },
-  {
-   "account": "claire.mw_02",
-   "project": "trace",
-   "country": "US",
-   "flag": "🇺🇸",
-   "utc": "2026-12-03T03:00:00+00:00",
-   "local": "2026-12-02 22:00",
-   "text": "been using an iPhone for 10 years\nand only just found out it can do this…\nthis is unreal😳\n---\nmedia: -\nThis is the app\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th_us_claire.mw_02&mt=8",
-   "media": [
-    "trace/x1128/9611_A_en-US.png",
-    "trace/x1128/9611_F_en-US.png",
-    "trace/x1128/9611_E_en-US.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
-   "account": "yuting._066",
-   "project": "trace",
-   "country": "TW",
-   "flag": "🇹🇼",
-   "utc": "2026-12-03T12:29:00+00:00",
-   "local": "2026-12-03 20:29",
-   "text": "接下來 7 天開搶／截止整理（12/3）\n\n▸ 12/6 起｜統一發票 9-10 月開始領獎，到明年 3/5\n▸ 12/8 前｜萊爾富特大杯特濃美式、拿鐵買一送一（指定門市）\n▸ 12/8 18:00｜春節澎湖機票開放訂位，金門 12/9、馬祖 12/10 同時間\n▸ 12/10 前｜拿坡里小披薩＋4 隻雞翅 199 元（外帶）\n▸ 12/10 10:00｜必勝客個人比薩 12 元開搶（PK雙饗卡 APP）\n\n先存起來，發票記得先對\n---\nnoreply",
-   "media": [],
-   "ig": [],
-   "done": [
-    "text"
-   ]
   }
  ],
  "accounts_health": {
@@ -2624,16 +2604,16 @@
    "until": null
   },
   "yuting._066": {
-   "n": 3,
-   "last": 6,
+   "n": 4,
+   "last": 23,
    "recent": [
-    52,
     36,
-    6
+    6,
+    23
    ],
-   "base": 36,
-   "approx": 1,
-   "multiple": 0.17,
+   "base": 29,
+   "approx": 2,
+   "multiple": 0.78,
    "like_rate": 0.0,
    "burst": 0.0,
    "label": "막힘",
@@ -2663,7 +2643,7 @@
    "account": "aisyah.zr_05",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-17",
+   "until": "2026-12-18",
    "reason": "48시간 조회수 100 미만 3회 연속 (25, 14, 1)"
   },
   {
@@ -2676,70 +2656,70 @@
    "account": "bea.cruz_03",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-17",
+   "until": "2026-12-18",
    "reason": "48시간 조회수 100 미만 3회 연속 (34, 9, 2)"
   },
   {
    "account": "claire.mw_02",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-16",
+   "until": "2026-12-17",
    "reason": "48시간 조회수 100 미만 3회 연속 (2, 18, 8)"
   },
   {
    "account": "fah.pk_03",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-17",
+   "until": "2026-12-18",
    "reason": "48시간 조회수 100 미만 3회 연속 (5, 0, 3)"
   },
   {
    "account": "giulia.r_055",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-17",
+   "until": "2026-12-18",
    "reason": "48시간 조회수 100 미만 3회 연속 (0, 4, 0)"
   },
   {
    "account": "linh.ngx_02",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-17",
+   "until": "2026-12-18",
    "reason": "48시간 조회수 100 미만 3회 연속 (1, 6, 5)"
   },
   {
    "account": "mio._k27",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-17",
+   "until": "2026-12-18",
    "reason": "48시간 조회수 100 미만 3회 연속 (28, 34, 38)"
   },
   {
    "account": "nadia.ps_04",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-17",
+   "until": "2026-12-18",
    "reason": "48시간 조회수 100 미만 3회 연속 (2, 8, 2)"
   },
   {
    "account": "seoyn.k_97",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-17",
+   "until": "2026-12-18",
    "reason": "48시간 조회수 100 미만 3회 연속 (9, 11, 4)"
   },
   {
    "account": "yuting._066",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-17",
-   "reason": "48시간 조회수 100 미만 3회 연속 (52, 36, 6)"
+   "until": "2026-12-18",
+   "reason": "48시간 조회수 100 미만 3회 연속 (36, 6, 23)"
   },
   {
    "account": "zeynep.ak_06",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-17",
+   "until": "2026-12-18",
    "reason": "48시간 조회수 100 미만 3회 연속 (0, 23, 7)"
   }
  ],
@@ -3103,14 +3083,80 @@
    "country": "TW",
    "project": "trace",
    "utc": "2026-11-16T09:29:22+00:00",
-   "views": 515,
-   "likes": 157,
+   "views": 529,
+   "likes": 161,
    "reposts": 0,
    "text": "拯救 P 人的 4 款 App 🫠\n不用計畫、不用自律，丟給它們就好\n介紹跟連結放留言 👇 你們 P 人都靠什麼活下來的？",
    "link": "https://www.threads.com/@trace_tw_gram/post/DfzCT5Rk7qA"
   }
  ],
  "posts": [
+  {
+   "id": "18121631545800217",
+   "account": "yuting._066",
+   "project": "trace",
+   "country": "TW",
+   "flag": "🇹🇼",
+   "utc": "2026-12-04T00:32:55+00:00",
+   "date": "2026-12-04",
+   "local": "12/04 08:32",
+   "text": "12 月搶票時間整理，第一場明天（12/5）13:30 就開賣\n張震嶽、大港、蔡依林、彩虹樂團都排好了\n先存起來",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@yuting._066/post/DggbNbtmMzD",
+   "views": 139,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 1,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "18131118170491843",
+   "account": "yuting._066",
+   "project": "trace",
+   "country": "TW",
+   "flag": "🇹🇼",
+   "utc": "2026-12-03T12:32:23+00:00",
+   "date": "2026-12-03",
+   "local": "12/03 20:32",
+   "text": "接下來 7 天開搶／截止整理（12/3）\n\n▸ 12/6 起｜統一發票 9-10 月開始領獎，到明年 3/5\n▸ 12/8 前｜萊爾富特大杯特濃美式、拿鐵買一送一（指定門市）\n▸ 12/8 18:00｜春節澎湖機票開放訂位，金門 12/9、馬祖 12/10 同時間\n▸ 12/10 前｜拿坡里小披薩＋4 隻雞翅 199 元（外帶）\n▸ 12/10 10:00｜必勝客個人比薩 12 元開搶（PK雙饗卡 APP）\n\n先存起來，發票記得先對",
+   "kind": "TEXT_POST",
+   "link": "https://www.threads.com/@yuting._066/post/DgfIw4jmwBW",
+   "views": 20,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "17893008378477357",
+   "account": "claire.mw_02",
+   "project": "trace",
+   "country": "US",
+   "flag": "🇺🇸",
+   "utc": "2026-12-03T03:02:46+00:00",
+   "date": "2026-12-02",
+   "local": "12/02 22:02",
+   "text": "been using an iPhone for 10 years\nand only just found out it can do this…\nthis is unreal😳",
+   "kind": "CAROUSEL_ALBUM",
+   "link": "https://www.threads.com/@claire.mw_02/post/DgeHkIbkX-2",
+   "views": 10,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
   {
    "id": "18189206011423269",
    "account": "giulia.r_055",
@@ -3211,7 +3257,7 @@
    "text": "Uy, mga naka-iPhone\nsubukan nyo 'to kahit isang beses lang!\nmula nung ginamit ko, wala na talaga akong nakakalimutan ✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@bea.cruz_03/post/Dgcq8OdEfyw",
-   "views": 6,
+   "views": 9,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3255,7 +3301,7 @@
    "text": "นี่ คนที่ใช้ iPhone\nลองอันนี้ดูสักครั้งนะ!\nพอใช้แล้ว ไม่ลืมอะไรอีกเลยจริง ๆ💕",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@fah.pk_03/post/Dgcj_jElArC",
-   "views": 3,
+   "views": 6,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3343,7 +3389,7 @@
    "text": "2027 行事曆整理好了，全年 0 補班！\n\n3天以上連假\n1/1（五）～1/3（日）元旦\n2/4（四）～2/10（三）春節 7天\n2/27（六）～3/1（一）228\n4/3（六）～4/6（二）兒童節＋清明 4天\n4/30（五）～5/2（日）勞動節\n10/9（六）～10/11（一）國慶\n10/23（六）～10/25（一）光復節\n12/24（五）～12/26（日）行憲紀念日\n12/31（五）～2028/1/2（日）元旦\n\n春節再請 2/11、2/12 兩天 → 2/4 一路休到 2/14，11天\n最近的是跨年：12/28～12/31 請4天 → 12/25 休到 1/3，10天\n\n你們第一個想請哪一個？",
    "kind": "TEXT_POST",
    "link": "https://www.threads.com/@yuting._066/post/DgZ_Jl-G5gm",
-   "views": 22,
+   "views": 23,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3519,7 +3565,7 @@
    "text": "ロック画面に出すようにしてから\nやること忘れたこと一度もない",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@mio._k27/post/DgXJSThG7zv",
-   "views": 39,
+   "views": 42,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3937,7 +3983,7 @@
    "text": "Seeing all of December on my Mac makes the holidays way less scary",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@claire.mw_02/post/DgLnHMPjwFW",
-   "views": 3,
+   "views": 5,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -4091,13 +4137,13 @@
    "text": "ロック画面にキティちゃんのメモ帳を置いて使ってる♡\n可愛すぎて、何でもかんでも書き込みたくなる…▓",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@aoi_1124_gram/post/DgFHmoPn6_z",
-   "views": 1392,
+   "views": 1401,
    "likes": 13,
    "replies": 3,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 35,
+   "clicks": 39,
    "round": null,
    "variant": null
   },
@@ -4113,13 +4159,13 @@
    "text": "▓▓▓",
    "kind": "TEXT_POST",
    "link": "https://www.threads.com/@trace_tw_gram/post/DgCarF1kzT_",
-   "views": 884,
+   "views": 888,
    "likes": 55,
    "replies": 0,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 11,
+   "clicks": 13,
    "round": null,
    "variant": null
   },
@@ -4135,13 +4181,13 @@
    "text": "用 iPhone 的大家！\n你們都用哪個行事曆 App 啊？👀\n換了好多個行事曆 App，終於找到我的本命了!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace_tw_gram/post/DgBa7tRk670",
-   "views": 658,
+   "views": 667,
    "likes": 1,
    "replies": 1,
    "reposts": 1,
    "quotes": 0,
    "shares": 0,
-   "clicks": 9,
+   "clicks": 11,
    "round": null,
    "variant": null
   },
@@ -4157,13 +4203,13 @@
    "text": "2027年こそ計画倒れを卒業したい人、\nこれ見て！\n予定を忘れずに行動できるようになる方法。",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/DgBaLTrk6H4",
-   "views": 232,
+   "views": 233,
    "likes": 3,
    "replies": 0,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 7,
+   "clicks": 8,
    "round": null,
    "variant": null
   },
@@ -4179,7 +4225,7 @@
    "text": "年底真的好多事情要忙…\n工作、聚會、約會全部擠在一起🥲\n怕自己忘東忘西，乾脆把 iPhone 變成這樣了",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@trace_tw_gram/post/Df_7wIzk6qh",
-   "views": 109,
+   "views": 113,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -4201,7 +4247,7 @@
    "text": "韓国で見つけたクリスマスツリー🎄\n可愛すぎて思わず写真撮っちゃった…♡",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Df_7Sl-n8FL",
-   "views": 52,
+   "views": 53,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -4223,7 +4269,7 @@
    "text": "ねえ、iPhoneユーザー\nロック画面これにしたら\nやることマジで忘れなくなった🥹❤️\nしかも可愛くて何回も見ちゃう",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Df9plOnHzoP",
-   "views": 90,
+   "views": 91,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -4245,7 +4291,7 @@
    "text": "用 iPhone 的人看過來！\n我之前用過、大家都很喜歡的桌布\n年底就來免費分享給大家！\n這次全部大放送✨\n(照片裡的只是其中一部分，還有更多喔！▓)",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@trace_tw_gram/post/Df9UpAbk6O_",
-   "views": 131,
+   "views": 135,
    "likes": 1,
    "replies": 0,
    "reposts": 0,
@@ -4267,7 +4313,7 @@
    "text": "為什麼我的鎖定畫面要弄成這樣？\n因為我連看待辦事項都會忘記🥲\n但手機總不可能忘記看吧🤣",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@trace_tw_gram/post/Df6lkE8Ewah",
-   "views": 201,
+   "views": 204,
    "likes": 1,
    "replies": 1,
    "reposts": 0,
@@ -4289,13 +4335,13 @@
    "text": "📝 予定もやることも多すぎる人におすすめの管理術！🌟\n\n① 予定は色分けして一目でわかるようにする\n② ToDoはカテゴリー別に分けて整理する\n③ 大事な予定や締切はカウントダウンで管理\n④ 毎日確認するものはロック画面にまとめる\n\n私はこんな感じで管理してる！☺️\nスマホを見るだけで確認できるのが本当に便利。",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Df6jkran0la",
-   "views": 169,
+   "views": 173,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 8,
+   "clicks": 9,
    "round": null,
    "variant": null
   },
@@ -4311,13 +4357,13 @@
    "text": "お気に入りの壁紙たち！▓\n欲しい人いたら送るよ〜！",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Df53nF0H5h6",
-   "views": 132,
+   "views": 133,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 6,
+   "clicks": 7,
    "round": null,
    "variant": null
   },
@@ -4333,13 +4379,13 @@
    "text": "2026 年我用過的桌布們🤍\n有喜歡的嗎？\n想要的人我可以分享給你們～～！",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace_tw_gram/post/Df52jcXk9Lx",
-   "views": 1121,
+   "views": 1130,
    "likes": 4,
    "replies": 3,
    "reposts": 0,
    "quotes": 0,
    "shares": 1,
-   "clicks": 20,
+   "clicks": 23,
    "round": null,
    "variant": null
   },
@@ -4355,13 +4401,13 @@
    "text": "欸，用 iPhone 的人\n真的要用這個耶！\n用過之後\n真的完全不會再忘記事情了✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace_tw_gram/post/Df5wYGPk-hf",
-   "views": 8527,
+   "views": 8530,
    "likes": 12,
    "replies": 4,
    "reposts": 0,
    "quotes": 0,
    "shares": 4,
-   "clicks": 153,
+   "clicks": 171,
    "round": null,
    "variant": null
   },
@@ -4377,13 +4423,13 @@
    "text": "超級J人就是這樣用行事曆的",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace_tw_gram/post/Df4YpCik05o",
-   "views": 449,
+   "views": 452,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 8,
+   "clicks": 9,
    "round": null,
    "variant": null
   },
@@ -4399,13 +4445,13 @@
    "text": "AppleユーザーのJ型が、iPhoneとiPadを使うとこうなる。😉",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Df4YZeRn5l4",
-   "views": 1632,
+   "views": 1633,
    "likes": 5,
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 76,
+   "clicks": 80,
    "round": null,
    "variant": null
   },
@@ -4443,13 +4489,13 @@
    "text": "欸，用 iPhone 的人\n真的要用這個耶！\n用過之後\n真的完全不會再忘記事情了✨￼",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace_tw_gram/post/Df086QgE-wu",
-   "views": 1250,
+   "views": 1254,
    "likes": 6,
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
    "shares": 1,
-   "clicks": 49,
+   "clicks": 51,
    "round": null,
    "variant": null
   },
@@ -4465,13 +4511,13 @@
    "text": "拯救 P 人的 4 款 App 🫠\n不用計畫、不用自律，丟給它們就好\n介紹跟連結放留言 👇 你們 P 人都靠什麼活下來的？",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@trace_tw_gram/post/DfzCT5Rk7qA",
-   "views": 515,
-   "likes": 157,
+   "views": 529,
+   "likes": 161,
    "replies": 5,
    "reposts": 0,
    "quotes": 0,
    "shares": 3,
-   "clicks": 20,
+   "clicks": 22,
    "round": null,
    "variant": null
   },
@@ -4487,7 +4533,7 @@
    "text": "iPhoneユーザーなら、これマジで試してみて！\n「忘年会のお店と行き方を調べて」って言うだけで、\n場所も行き方も全部調べてくれて、\nその情報をそのままカレンダーに残してくれる。\nもういちいちコピペしなくていい😎￼",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Dfv9Xytn7iZ",
-   "views": 160,
+   "views": 161,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -4509,7 +4555,7 @@
    "text": "iPhone 用戶，這個真的要試試看！\n跟它說一句「明天跟女友吃飯，幫我找餐廳」，三家直接挑好給你\n選一家，它就寫進明天的行程裡\n約會前一天才想到也來得及 😎￼",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace_tw_gram/post/DfvVkmeE1lE",
-   "views": 143,
+   "views": 146,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -4531,7 +4577,7 @@
    "text": "iPhoneユーザーなら、これマジで試してみて！\n「忘年会のお店と行き方を調べて」って言うだけで、\n場所も行き方も全部調べてくれて、\nその情報をそのままカレンダーに残してくれる。\nもういちいちコピペしなくていい😎",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Dfs6RslHymj",
-   "views": 106,
+   "views": 107,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -4553,7 +4599,7 @@
    "text": "iPhone 用戶，這個真的要試試看！\n跟它說一句「明天跟女友吃飯，幫我找餐廳」，三家直接挑好給你\n選一家，它就寫進明天的行程裡\n約會前一天才想到也來得及 😎￼",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace_tw_gram/post/Dfs5waQE16l",
-   "views": 229,
+   "views": 232,
    "likes": 2,
    "replies": 1,
    "reposts": 0,
@@ -4575,7 +4621,7 @@
    "text": "iPhone 用戶，這個真的要試試看！\n跟它說一句「明天跟女友吃飯，幫我找餐廳」，三家直接挑好給你\n選一家，它就寫進明天的行程裡\n約會前一天才想到也來得及 😎",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace_tw_gram/post/DfrlcICES4F",
-   "views": 179,
+   "views": 182,
    "likes": 2,
    "replies": 3,
    "reposts": 0,
@@ -4663,13 +4709,13 @@
    "text": "調べたお店の情報、そのまま予定に残してくれるの便利すぎる。\nもうコピペしなくていいんだ…",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/DfowUKYH5T1",
-   "views": 90,
+   "views": 91,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 14,
+   "clicks": 15,
    "round": null,
    "variant": null
   },
@@ -4707,13 +4753,13 @@
    "text": "最近AIエージェント増えすぎじゃない…？\n\n便利なのはいいけど、そのためにまた別のアプリを入れて、予定も個人情報も登録するのはちょっと面倒。\n私、予定もやることも全部カレンダーに入れてるから、もはや一番愛着のあるアプリなんだよね。\n今さら別のアプリに乗り換えるなんて、育ててきた我が子を手放す気分😂\n\nお願いだから、いつものカレンダーの中で全部できるようになってほしい…",
    "kind": "TEXT_POST",
    "link": "https://www.threads.com/@aoi_1124_gram/post/DfoFYUbn3Pg",
-   "views": 77,
+   "views": 78,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 18,
+   "clicks": 19,
    "round": null,
    "variant": null
   },
@@ -4729,13 +4775,13 @@
    "text": "iPhoneユーザーなら\nこれ使ってみて！\nカレンダーに予定を入れただけなのに\n必要な情報を勝手に調べてくれる…！",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/Dfew08cn-fR",
-   "views": 120,
+   "views": 121,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 51,
+   "clicks": 52,
    "round": null,
    "variant": null
   },
@@ -4751,7 +4797,7 @@
    "text": "iPhone使ってる人、これ試してみて。\nカレンダーに予定を入れるだけで、必要な準備まで教えてくれるのすごくない…？\nしかも、そのままお願いできるの便利すぎる▓",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@aoi_1124_gram/post/DfbVajGn9rG",
-   "views": 126,
+   "views": 127,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
