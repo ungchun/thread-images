@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T23:24:36.912148+00:00",
+ "generated": "2026-12-05T08:03:12.169266+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -338,7 +338,7 @@
      "views": 48,
      "likes": 2,
      "median": 48,
-     "score": 2.53,
+     "score": 2.4,
      "sample": 1,
      "er_score": null,
      "er_sample": 0,
@@ -346,7 +346,7 @@
       "새API": {
        "posts": 1,
        "median": 48,
-       "score": 2.53,
+       "score": 2.4,
        "sample": 1,
        "er_score": null,
        "er_sample": 0
@@ -454,17 +454,17 @@
     "hour": {
      "7": {
       "n": 4,
-      "score": 0.68,
+      "score": 0.71,
       "median": 21
      },
      "8": {
-      "n": 8,
-      "score": 1.19,
-      "median": 54
+      "n": 9,
+      "score": 1.0,
+      "median": 32
      },
      "9": {
       "n": 1,
-      "score": 0.34,
+      "score": 0.37,
       "median": 19
      },
      "10": {
@@ -474,17 +474,17 @@
      },
      "11": {
       "n": 2,
-      "score": 2.38,
+      "score": 2.36,
       "median": 66
      },
      "12": {
       "n": 3,
-      "score": 0.54,
+      "score": 0.58,
       "median": 12
      },
      "13": {
       "n": 5,
-      "score": 0.8,
+      "score": 0.84,
       "median": 34
      },
      "14": {
@@ -498,7 +498,7 @@
       "median": 7
      },
      "18": {
-      "n": 21,
+      "n": 22,
       "score": 0.57,
       "median": 8
      },
@@ -508,9 +508,9 @@
       "median": 8
      },
      "20": {
-      "n": 22,
-      "score": 0.86,
-      "median": 6
+      "n": 23,
+      "score": 0.83,
+      "median": 7
      },
      "21": {
       "n": 10,
@@ -524,8 +524,8 @@
      },
      "23": {
       "n": 1,
-      "score": 0.28,
-      "median": 17
+      "score": 0.29,
+      "median": 18
      }
     },
     "wday": {
@@ -536,12 +536,12 @@
      },
      "화": {
       "n": 24,
-      "score": 0.82,
+      "score": 0.88,
       "median": 13
      },
      "수": {
       "n": 46,
-      "score": 0.57,
+      "score": 0.6,
       "median": 6
      },
      "목": {
@@ -550,25 +550,25 @@
       "median": 7
      },
      "금": {
-      "n": 8,
-      "score": 1.02,
+      "n": 9,
+      "score": 0.93,
       "median": 28
      },
      "토": {
-      "n": 21,
-      "score": 1.13,
+      "n": 23,
+      "score": 1.08,
       "median": 12
      },
      "일": {
       "n": 3,
-      "score": 1.78,
+      "score": 1.95,
       "median": 99
      }
     },
     "media": {
      "CAROUSEL_ALBUM": {
       "n": 110,
-      "score": 0.81,
+      "score": 0.82,
       "median": 8
      },
      "TEXT_POST": {
@@ -577,47 +577,47 @@
       "median": 47
      },
      "IMAGE": {
-      "n": 11,
-      "score": 0.57,
-      "median": 10
+      "n": 14,
+      "score": 0.61,
+      "median": 15
      }
     },
     "accounts": {
      "pim.pm_02": {
       "flag": "TH",
       "posts": 8,
-      "avg": 60,
+      "avg": 61,
       "max": 306,
       "hours": {
        "8": {
         "n": 1,
-        "score": 5.07,
+        "score": 5.01,
         "median": 306
        },
        "13": {
         "n": 1,
-        "score": 0.8,
+        "score": 0.79,
         "median": 48
        },
        "18": {
         "n": 1,
-        "score": 0.15,
-        "median": 9
+        "score": 0.16,
+        "median": 10
        },
        "19": {
         "n": 2,
-        "score": 0.55,
-        "median": 33
+        "score": 0.56,
+        "median": 34
        },
        "20": {
         "n": 2,
-        "score": 0.31,
-        "median": 18
+        "score": 0.32,
+        "median": 19
        },
        "23": {
         "n": 1,
-        "score": 0.28,
-        "median": 17
+        "score": 0.29,
+        "median": 18
        }
       },
       "best_hour": 8,
@@ -643,33 +643,33 @@
      },
      "ashgrey._02": {
       "flag": "VN",
-      "posts": 8,
-      "avg": 55,
+      "posts": 9,
+      "avg": 50,
       "max": 150,
       "hours": {
        "8": {
-        "n": 3,
-        "score": 1.38,
-        "median": 77
+        "n": 4,
+        "score": 1.07,
+        "median": 54
        },
        "9": {
         "n": 1,
-        "score": 0.34,
+        "score": 0.37,
         "median": 19
        },
        "13": {
         "n": 1,
-        "score": 0.84,
+        "score": 0.92,
         "median": 47
        },
        "18": {
         "n": 2,
-        "score": 0.2,
-        "median": 11
+        "score": 0.28,
+        "median": 14
        },
        "20": {
         "n": 1,
-        "score": 2.69,
+        "score": 2.95,
         "median": 150
        }
       },
@@ -696,33 +696,33 @@
      },
      "elle__jm": {
       "flag": "AU",
-      "posts": 6,
-      "avg": 42,
+      "posts": 7,
+      "avg": 40,
       "max": 56,
       "hours": {
        "13": {
         "n": 1,
-        "score": 0.8,
+        "score": 0.84,
         "median": 34
        },
        "18": {
-        "n": 2,
-        "score": 1.29,
-        "median": 54
+        "n": 3,
+        "score": 1.36,
+        "median": 55
        },
        "19": {
         "n": 1,
-        "score": 1.02,
+        "score": 1.06,
         "median": 43
        },
        "20": {
         "n": 1,
-        "score": 1.32,
+        "score": 1.39,
         "median": 56
        },
        "21": {
         "n": 1,
-        "score": 0.28,
+        "score": 0.3,
         "median": 12
        }
       },
@@ -751,16 +751,16 @@
       "flag": "JP",
       "posts": 9,
       "avg": 36,
-      "max": 102,
+      "max": 104,
       "hours": {
        "7": {
         "n": 1,
-        "score": 0.86,
-        "median": 31
+        "score": 0.93,
+        "median": 34
        },
        "11": {
         "n": 1,
-        "score": 2.71,
+        "score": 2.67,
         "median": 98
        },
        "18": {
@@ -770,7 +770,7 @@
        },
        "19": {
         "n": 3,
-        "score": 1.38,
+        "score": 1.36,
         "median": 50
        },
        "20": {
@@ -780,7 +780,7 @@
        },
        "21": {
         "n": 2,
-        "score": 0.24,
+        "score": 0.23,
         "median": 8
        }
       },
@@ -871,12 +871,12 @@
       "hours": {
        "7": {
         "n": 1,
-        "score": 1.18,
-        "median": 31
+        "score": 1.21,
+        "median": 32
        },
        "18": {
         "n": 2,
-        "score": 0.99,
+        "score": 0.98,
         "median": 26
        },
        "19": {
@@ -886,7 +886,7 @@
        },
        "20": {
         "n": 1,
-        "score": 1.52,
+        "score": 1.51,
         "median": 40
        }
       },
@@ -896,16 +896,16 @@
       "note": "2026-11-18 사용자 지정 A1/A2/A3 발행 요청으로 운영 재개",
       "until": null,
       "health": {
-       "n": 5,
-       "last": 24,
+       "n": 6,
+       "last": 25,
        "recent": [
-        8,
         40,
-        24
+        24,
+        25
        ],
-       "base": 26,
+       "base": 25,
        "approx": 2,
-       "multiple": 0.92,
+       "multiple": 0.98,
        "like_rate": 0.0,
        "burst": 0.0,
        "label": "막힘"
@@ -913,28 +913,28 @@
      },
      "mae.dw_04": {
       "flag": "US",
-      "posts": 5,
-      "avg": 26,
+      "posts": 6,
+      "avg": 24,
       "max": 70,
       "hours": {
        "12": {
         "n": 1,
-        "score": 0.54,
+        "score": 0.58,
         "median": 14
        },
        "19": {
         "n": 2,
-        "score": 0.67,
+        "score": 0.72,
         "median": 17
        },
        "20": {
-        "n": 1,
-        "score": 0.42,
-        "median": 11
+        "n": 2,
+        "score": 0.55,
+        "median": 13
        },
        "21": {
         "n": 1,
-        "score": 2.69,
+        "score": 2.88,
         "median": 70
        }
       },
@@ -944,35 +944,35 @@
       "note": "2026-11-24 오너 지정 트레이스 홍보(x1124) 발행 요청으로 운영 재개",
       "until": null,
       "health": {
-       "n": 4,
-       "last": 11,
+       "n": 5,
+       "last": 19,
        "recent": [
-        14,
         70,
-        11
+        11,
+        19
        ],
-       "base": 14,
+       "base": 15,
        "approx": 0,
-       "multiple": 0.76,
-       "like_rate": 0.91,
-       "burst": 0.25,
+       "multiple": 1.27,
+       "like_rate": 0.78,
+       "burst": 0.2,
        "label": "막힘"
       }
      },
      "mint.le_06": {
       "flag": "VN",
       "posts": 6,
-      "avg": 21,
+      "avg": 22,
       "max": 49,
       "hours": {
        "7": {
         "n": 1,
-        "score": 0.51,
+        "score": 0.5,
         "median": 11
        },
        "8": {
         "n": 1,
-        "score": 0.28,
+        "score": 0.27,
         "median": 6
        },
        "10": {
@@ -982,17 +982,17 @@
        },
        "14": {
         "n": 1,
-        "score": 1.2,
+        "score": 1.18,
         "median": 26
        },
        "19": {
         "n": 1,
-        "score": 1.2,
-        "median": 26
+        "score": 1.27,
+        "median": 28
        },
        "21": {
         "n": 1,
-        "score": 2.26,
+        "score": 2.23,
         "median": 49
        }
       },
@@ -1112,16 +1112,16 @@
       "flag": "ID",
       "posts": 8,
       "avg": 11,
-      "max": 69,
+      "max": 70,
       "hours": {
        "8": {
         "n": 1,
-        "score": 0.09,
+        "score": 0.08,
         "median": 1
        },
        "14": {
         "n": 1,
-        "score": 0.77,
+        "score": 0.76,
         "median": 9
        },
        "17": {
@@ -1131,7 +1131,7 @@
        },
        "19": {
         "n": 3,
-        "score": 0.09,
+        "score": 0.08,
         "median": 1
        },
        "21": {
@@ -1141,7 +1141,7 @@
        },
        "22": {
         "n": 1,
-        "score": 0.43,
+        "score": 0.42,
         "median": 5
        }
       },
@@ -1591,18 +1591,18 @@
       "note": "2026-11-24 오너 지정 트레이스 홍보(x1124) 발행 요청으로 운영 재개",
       "until": null,
       "health": {
-       "n": 4,
-       "last": 2,
+       "n": 5,
+       "last": 1,
        "recent": [
-        7,
         1,
-        2
+        2,
+        1
        ],
        "base": 1,
        "approx": 0,
-       "multiple": 1.33,
+       "multiple": 1.0,
        "like_rate": 0.0,
-       "burst": 0.25,
+       "burst": 0.4,
        "label": "막힘"
       }
      },
@@ -2639,7 +2639,7 @@
      "방침": "새API 가 1.0 이상이고 기존API 가 0.1 이하 → 앱 단위 스로틀 확정, 전 계정 새 앱으로 이관. 둘 다 1.0 이상 → 일시 제한이 풀린 것(새 앱 무관). 둘 다 0.1 이하 → 계정 단위 리뷰, 상위 6계정 2~4주 휴식. 앱 직접 발행 4계정 결과는 사용자가 따로 확인한다.",
      "반증": "새API 7계정 중 daily03dew·inkling01 은 09/19 이전부터 죽어 있어 안 살아나도 결론에 못 쓴다. 판정력 있는 건 pim·kai·ac_dd91·lune·03ines 다섯. 기존API 13계정도 대부분 도달이 작아 '안 죽었다'가 '살아 있다'를 뜻하지 않는다. 갈래당 표본 8건 미만이면 판정 보류.",
      "현재값": {
-      "새API": 2.53
+      "새API": 2.4
      },
      "표본": {
       "새API": 1
@@ -2647,11 +2647,11 @@
      "계정별": {
       "새API": {
        "pim.pm_02": [
-        2.53
+        2.4
        ]
       }
      },
-     "현재해석": "새API 2.53 (n=1)"
+     "현재해석": "새API 2.4 (n=1)"
     },
     "문구 5종": {
      "상태": "같은 실험 안에서 날짜별로 문구가 다르다(호명형·팁형·설정형·10년형·캘린더형). 경로는 같은 날 갈래끼리, 문구는 날짜끼리 비교한다.",
@@ -2668,48 +2668,6 @@
  },
  "window_days": 30,
  "scheduled": [
-  {
-   "account": "mae.dw_04",
-   "project": "trace",
-   "country": "US",
-   "flag": "🇺🇸",
-   "utc": "2026-12-05T01:00:00+00:00",
-   "local": "2026-12-04 20:00",
-   "text": "i was too lazy to add my christmas eve dinner to my calendar so i just typed one line\n\"christmas eve dinner on the 24th at 7\" and it showed up on my lock screen calendar\nhow do you all add your plans?\n---\nnoreply",
-   "media": [
-    "trace/xmas1204/shared.en_03.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
-   "account": "ashgrey._02",
-   "project": "trace",
-   "country": "VN",
-   "flag": "🇻🇳",
-   "utc": "2026-12-05T01:30:00+00:00",
-   "local": "2026-12-05 08:30",
-   "text": "Ai dùng iPhone thử để màn hình khóa như này đi\nCòn bao nhiêu ngày nữa tới Giáng sinh, từ giờ tới đó có hẹn gì, không cần mở máy cũng thấy\nĐêm Giáng sinh mọi người làm gì?\n---\nnoreply",
-   "media": [
-    "trace/xmas1204/shared.vi_03.png"
-   ],
-   "ig": [],
-   "done": []
-  },
-  {
-   "account": "elle__jm",
-   "project": "trace",
-   "country": "AU",
-   "flag": "🇦🇺",
-   "utc": "2026-12-05T07:00:00+00:00",
-   "local": "2026-12-05 18:00",
-   "text": "if you have an iphone, try setting up your lock screen like this\ni can see how many days till christmas and what plans i have before then without even unlocking my phone\nwhat are you all doing on christmas eve?\n---\nnoreply",
-   "media": [
-    "trace/xmas1204/shared.en_03.png"
-   ],
-   "ig": [],
-   "done": []
-  },
   {
    "account": "ac_dd91",
    "project": "trace",
@@ -3079,16 +3037,16 @@
    "until": null
   },
   "ivy_.k09": {
-   "n": 5,
-   "last": 24,
+   "n": 6,
+   "last": 25,
    "recent": [
-    8,
     40,
-    24
+    24,
+    25
    ],
-   "base": 26,
+   "base": 25,
    "approx": 2,
-   "multiple": 0.92,
+   "multiple": 0.98,
    "like_rate": 0.0,
    "burst": 0.0,
    "label": "막힘",
@@ -3113,18 +3071,18 @@
    "until": null
   },
   "lari.s_07": {
-   "n": 4,
-   "last": 2,
+   "n": 5,
+   "last": 1,
    "recent": [
-    7,
     1,
-    2
+    2,
+    1
    ],
    "base": 1,
    "approx": 0,
-   "multiple": 1.33,
+   "multiple": 1.0,
    "like_rate": 0.0,
-   "burst": 0.25,
+   "burst": 0.4,
    "label": "막힘",
    "state": "active",
    "until": null
@@ -3147,18 +3105,18 @@
    "until": null
   },
   "mae.dw_04": {
-   "n": 4,
-   "last": 11,
+   "n": 5,
+   "last": 19,
    "recent": [
-    14,
     70,
-    11
+    11,
+    19
    ],
-   "base": 14,
+   "base": 15,
    "approx": 0,
-   "multiple": 0.76,
-   "like_rate": 0.91,
-   "burst": 0.25,
+   "multiple": 1.27,
+   "like_rate": 0.78,
+   "burst": 0.2,
    "label": "막힘",
    "state": "active",
    "until": null
@@ -3305,7 +3263,7 @@
    "account": "03ines.mar_",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-18",
+   "until": "2026-12-19",
    "reason": "48시간 조회수 100 미만 3회 연속 (9, 6, 4)"
   },
   {
@@ -3333,7 +3291,7 @@
    "account": "bia__rp03",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-18",
+   "until": "2026-12-19",
    "reason": "48시간 조회수 100 미만 3회 연속 (1, 0, 4)"
   },
   {
@@ -3375,8 +3333,8 @@
    "account": "ivy_.k09",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-18",
-   "reason": "48시간 조회수 100 미만 3회 연속 (8, 40, 24)"
+   "until": "2026-12-19",
+   "reason": "48시간 조회수 100 미만 3회 연속 (40, 24, 25)"
   },
   {
    "account": "kai_.03b",
@@ -3389,8 +3347,8 @@
    "account": "lari.s_07",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-18",
-   "reason": "48시간 조회수 100 미만 3회 연속 (7, 1, 2)"
+   "until": "2026-12-19",
+   "reason": "48시간 조회수 100 미만 3회 연속 (1, 2, 1)"
   },
   {
    "account": "lune__v34",
@@ -3403,8 +3361,8 @@
    "account": "mae.dw_04",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-18",
-   "reason": "48시간 조회수 100 미만 3회 연속 (14, 70, 11)"
+   "until": "2026-12-19",
+   "reason": "48시간 조회수 100 미만 3회 연속 (70, 11, 19)"
   },
   {
    "account": "mint.le_06",
@@ -3492,6 +3450,72 @@
  "hits": [],
  "posts": [
   {
+   "id": "18159617065583521",
+   "account": "elle__jm",
+   "project": "trace",
+   "country": "AU",
+   "flag": "🇦🇺",
+   "utc": "2026-12-05T07:02:42+00:00",
+   "date": "2026-12-05",
+   "local": "12/05 18:02",
+   "text": "if you have an iphone, try setting up your lock screen like this\ni can see how many days till christmas and what plans i have before then without even unlocking my phone\nwhat are you all doing on christmas eve?",
+   "kind": "IMAGE",
+   "link": "https://www.threads.com/@elle__jm/post/DgjsnLqFgNs",
+   "views": 28,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "18138615680494987",
+   "account": "ashgrey._02",
+   "project": "trace",
+   "country": "VN",
+   "flag": "🇻🇳",
+   "utc": "2026-12-05T01:32:14+00:00",
+   "date": "2026-12-05",
+   "local": "12/05 08:32",
+   "text": "Ai dùng iPhone thử để màn hình khóa như này đi\nCòn bao nhiêu ngày nữa tới Giáng sinh, từ giờ tới đó có hẹn gì, không cần mở máy cũng thấy\nĐêm Giáng sinh mọi người làm gì?",
+   "kind": "IMAGE",
+   "link": "https://www.threads.com/@ashgrey._02/post/DgjGzX5lSDK",
+   "views": 6,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
+   "id": "17996726490118326",
+   "account": "mae.dw_04",
+   "project": "trace",
+   "country": "US",
+   "flag": "🇺🇸",
+   "utc": "2026-12-05T01:03:31+00:00",
+   "date": "2026-12-04",
+   "local": "12/04 20:03",
+   "text": "i was too lazy to add my christmas eve dinner to my calendar so i just typed one line\n\"christmas eve dinner on the 24th at 7\" and it showed up on my lock screen calendar\nhow do you all add your plans?",
+   "kind": "IMAGE",
+   "link": "https://www.threads.com/@mae.dw_04/post/DgjDgGnCdUJ",
+   "views": 16,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
    "id": "18148093597610684",
    "account": "ivy_.k09",
    "project": "trace",
@@ -3503,7 +3527,7 @@
    "text": "if you have an iphone, try setting up your lock screen like this\ni can see how many days till christmas and what plans i have before then without even unlocking my phone\nwhat are you all doing on christmas eve?",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@ivy_.k09/post/DgiCMbfIOYH",
-   "views": 31,
+   "views": 32,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -3525,7 +3549,7 @@
    "text": "Ai dùng iPhone thử để màn hình khóa như này đi\nCòn bao nhiêu ngày nữa tới Giáng sinh, từ giờ tới đó có hẹn gì, không cần mở máy cũng thấy\nĐêm Giáng sinh mọi người làm gì?",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@mint.le_06/post/DghtkBQm_OB",
-   "views": 26,
+   "views": 28,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -3569,7 +3593,7 @@
    "text": "ใครใช้ไอโฟนลองตั้งหน้าจอล็อกแบบนี้ดู\nเหลืออีกกี่วันถึงคริสต์มาส ระหว่างนี้มีนัดอะไรบ้าง ไม่ต้องปลดล็อกก็เห็น\nคืนคริสต์มาสอีฟทุกคนทำอะไรกัน",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@pim.pm_02/post/DghqIIOkd_K",
-   "views": 10,
+   "views": 12,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -3591,7 +3615,7 @@
    "text": "Giáng sinh rồi nên mình đổi màn hình khóa\nHình nền Giáng sinh, thêm đếm ngược với lịch tháng 12 lên trên, nhìn lần nào cũng thấy vui\nAi cần hình nền thì nói mình nha",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@ashgrey._02/post/DghjP2wlAeH",
-   "views": 8,
+   "views": 14,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -3613,7 +3637,7 @@
    "text": "changed my lock screen for christmas\nchristmas wallpaper with a countdown and my december calendar on top, makes me happy every time i look at it\nlmk if you want the wallpaper",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@elle__jm/post/DghLMdDFTyo",
-   "views": 54,
+   "views": 55,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -3657,7 +3681,7 @@
    "text": "福袋2027、12/8〜12/11の締切と予約まとめ。\nカルディとマックの抽選、もうすぐ締切なんです…\n日付は画像にまとめてます📅",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@haru._81a/post/DggNccJlhNb",
-   "views": 31,
+   "views": 34,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -4075,7 +4099,7 @@
    "text": "ตั้งแต่เอาตารางไว้บนหน้าจอล็อก\nไม่เคยลืมงานที่ต้องทำอีกเลย",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@pim.pm_02/post/DgcZwjSleek",
-   "views": 9,
+   "views": 10,
    "likes": 1,
    "replies": 1,
    "reposts": 0,
@@ -4559,7 +4583,7 @@
    "text": "เดี๋ยวนะ… ทำไมไม่มีใครบอกว่าเอาตารางทั้งหมดขึ้นหน้าจอล็อกได้??!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@pim.pm_02/post/DgXhSYVlTC4",
-   "views": 16,
+   "views": 17,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -5021,7 +5045,7 @@
    "text": "นี่ คนที่ใช้ iPhone\nลองอันนี้ดูสักครั้งนะ!\nพอใช้แล้ว ไม่ลืมอะไรอีกเลยจริง ๆ💕",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@pim.pm_02/post/DgSUQlwG5-R",
-   "views": 21,
+   "views": 22,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -5505,13 +5529,13 @@
    "text": "ดูทั้งเดือนธันวาคมบน Mac แล้ว ปลายปีไม่น่ากลัวเท่าไหร่แล้ว",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@pim.pm_02/post/DgK93ljFcF-",
-   "views": 17,
+   "views": 18,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 0,
+   "clicks": 1,
    "round": null,
    "variant": null
   },
@@ -6281,7 +6305,7 @@
    "reposts": 0,
    "quotes": 0,
    "shares": 0,
-   "clicks": 10,
+   "clicks": 12,
    "round": null,
    "variant": null
   },
@@ -6341,7 +6365,7 @@
    "text": "Wallpaper Natal bikinan AI ini gemes banget 🐶🐱\n\nBuat pribadi bebas save aja ya 🥰\n\nAku coba bikin anjing & kucing\npakai syal merah di malam bersalju 🎄\n\nAda yang mau bikin versi anabul sendiri?\nKalau banyak yang mau,\nnanti aku share prompt-nya 🫶",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@rara.2k_/post/Df4gy69FmTY",
-   "views": 69,
+   "views": 70,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -6429,7 +6453,7 @@
    "text": "AIでつくったクリスマス待ち受けがかわいすぎる🐶🐱\n\n個人で使う分にはご自由に保存してね〜🥰\n\n雪の夜に赤いマフラーを巻いた\nわんちゃんとねこちゃんで作ってみたよ🎄\n\nうちの子バージョンも作りたい‼️って人いる〜？\n需要が多ければプロンプト、\n公開しま〜す🫶",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@haru._81a/post/Df4PpnPloVk",
-   "views": 102,
+   "views": 104,
    "likes": 1,
    "replies": 0,
    "reposts": 0,
@@ -6486,7 +6510,7 @@
   "beatriz03._a 인스타: HTTP Error 400: Bad Request",
   "daily03dew 인스타: HTTP Error 400: Bad Request",
   "dot2day_ 인스타: HTTP Error 400: Bad Request",
-  "elif.dm_05 게시물: 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 09-Nov-26 23:07:08 PST. The current time is Friday, 04-Dec-26 15:22:07 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AEl9XOftW4NiPqa1CxC5UI9\"}}",
+  "elif.dm_05 게시물: 400 {\"error\":{\"message\":\"Error validating access token: Session has expired on Monday, 09-Nov-26 23:07:08 PST. The current time is Saturday, 05-Dec-26 00:01:25 PST.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Ao3oJo8nYs0W7e-QG6_Lu_h\"}}",
   "elle__jm 인스타: HTTP Error 400: Bad Request",
   "kai_.03b 인스타: HTTP Error 400: Bad Request",
   "lune__v34 인스타: HTTP Error 400: Bad Request",

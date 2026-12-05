@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-04T23:26:59.665590+00:00",
+ "generated": "2026-12-05T08:05:11.362063+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -445,13 +445,13 @@
     "hour": {
      "8": {
       "n": 13,
-      "score": 1.0,
+      "score": 1.06,
       "median": 7
      },
      "17": {
       "n": 1,
-      "score": 1.02,
-      "median": 8
+      "score": 1.12,
+      "median": 9
      },
      "18": {
       "n": 11,
@@ -492,12 +492,12 @@
      },
      "수": {
       "n": 15,
-      "score": 1.02,
-      "median": 8
+      "score": 1.12,
+      "median": 9
      },
      "목": {
       "n": 4,
-      "score": 0.77,
+      "score": 0.76,
       "median": 5
      },
      "토": {
@@ -514,7 +514,7 @@
      },
      "IMAGE": {
       "n": 2,
-      "score": 0.63,
+      "score": 0.62,
       "median": 4
      }
     },
@@ -557,16 +557,16 @@
       "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
       "until": null,
       "health": {
-       "n": 4,
-       "last": 10,
+       "n": 5,
+       "last": 18,
        "recent": [
-        19,
         15,
-        10
+        10,
+        18
        ],
-       "base": 13,
+       "base": 15,
        "approx": 1,
-       "multiple": 0.77,
+       "multiple": 1.2,
        "like_rate": 0.0,
        "burst": 0.0,
        "label": "막힘"
@@ -623,17 +623,17 @@
       "hours": {
        "8": {
         "n": 2,
-        "score": 0.69,
-        "median": 5
+        "score": 0.71,
+        "median": 6
        },
        "18": {
         "n": 1,
-        "score": 0.5,
-        "median": 4
+        "score": 0.59,
+        "median": 5
        },
        "19": {
         "n": 1,
-        "score": 2.12,
+        "score": 2.0,
         "median": 17
        }
       },
@@ -661,22 +661,22 @@
      "appfinds_id": {
       "flag": "ID",
       "posts": 6,
-      "avg": 7,
+      "avg": 8,
       "max": 17,
       "hours": {
        "8": {
         "n": 3,
-        "score": 1.28,
+        "score": 1.25,
         "median": 10
        },
        "17": {
         "n": 1,
-        "score": 1.02,
-        "median": 8
+        "score": 1.12,
+        "median": 9
        },
        "18": {
         "n": 1,
-        "score": 0.51,
+        "score": 0.5,
         "median": 4
        },
        "20": {
@@ -2195,16 +2195,16 @@
    "until": null
   },
   "appfindsna9": {
-   "n": 4,
-   "last": 10,
+   "n": 5,
+   "last": 18,
    "recent": [
-    19,
     15,
-    10
+    10,
+    18
    ],
-   "base": 13,
+   "base": 15,
    "approx": 1,
-   "multiple": 0.77,
+   "multiple": 1.2,
    "like_rate": 0.0,
    "burst": 0.0,
    "label": "막힘",
@@ -2296,14 +2296,14 @@
    "account": "appfindsna9",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-18",
-   "reason": "48시간 조회수 100 미만 3회 연속 (19, 15, 10)"
+   "until": "2026-12-19",
+   "reason": "48시간 조회수 100 미만 3회 연속 (15, 10, 18)"
   },
   {
    "account": "appfindsuk8",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-18",
+   "until": "2026-12-19",
    "reason": "48시간 조회수 100 미만 3회 연속 (1, 0, 0)"
   }
  ],
@@ -2419,7 +2419,7 @@
    "text": "loh… kok nggak ada yang bilang kalau jadwal bisa ditaruh semua di lock screen??!!",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@appfinds_id/post/DgcWU9XFjH8",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3013,7 +3013,7 @@
    "text": "ロック画面に予定を入れたら、こんなにかわいくなると思わなかった 🥹🥹",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace.planner.jp/post/DgJFqE5mdOc",
-   "views": 8,
+   "views": 9,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -3189,7 +3189,7 @@
    "text": "予定を組み込んだロック画面の壁紙 🗓️✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace.planner.jp/post/DgHpD5-ICFo",
-   "views": 4,
+   "views": 5,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
