@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-07T08:37:36.032101+00:00",
+ "generated": "2026-12-08T02:26:52.398054+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -445,7 +445,7 @@
     "hour": {
      "8": {
       "n": 13,
-      "score": 0.95,
+      "score": 0.92,
       "median": 7
      },
      "17": {
@@ -460,8 +460,8 @@
      },
      "19": {
       "n": 6,
-      "score": 1.13,
-      "median": 13
+      "score": 1.15,
+      "median": 15
      },
      "20": {
       "n": 5,
@@ -514,11 +514,54 @@
      },
      "IMAGE": {
       "n": 2,
-      "score": 0.66,
+      "score": 0.65,
       "median": 4
      }
     },
     "accounts": {
+     "trace.planner.tw": {
+      "flag": "TW",
+      "posts": 3,
+      "avg": 16,
+      "max": 18,
+      "hours": {
+       "8": {
+        "n": 1,
+        "score": 1.12,
+        "median": 18
+       },
+       "18": {
+        "n": 1,
+        "score": 0.88,
+        "median": 14
+       },
+       "19": {
+        "n": 1,
+        "score": 1.0,
+        "median": 16
+       }
+      },
+      "best_hour": 8,
+      "best_n": 1,
+      "state": "official",
+      "note": "트레이스 공식 계정 대만 (정민 님 토큰, 10/23 등록)",
+      "until": null,
+      "health": {
+       "n": 3,
+       "last": 10,
+       "recent": [
+        6,
+        7,
+        10
+       ],
+       "base": 7,
+       "approx": 0,
+       "multiple": 1.43,
+       "like_rate": 0.0,
+       "burst": 0.0,
+       "label": "막힘"
+      }
+     },
      "appfindsna9": {
       "flag": "US",
       "posts": 5,
@@ -572,69 +615,26 @@
        "label": "막힘"
       }
      },
-     "trace.planner.tw": {
-      "flag": "TW",
-      "posts": 3,
-      "avg": 13,
-      "max": 16,
-      "hours": {
-       "8": {
-        "n": 1,
-        "score": 1.17,
-        "median": 16
-       },
-       "18": {
-        "n": 1,
-        "score": 0.88,
-        "median": 12
-       },
-       "19": {
-        "n": 1,
-        "score": 0.95,
-        "median": 13
-       }
-      },
-      "best_hour": 8,
-      "best_n": 1,
-      "state": "official",
-      "note": "트레이스 공식 계정 대만 (정민 님 토큰, 10/23 등록)",
-      "until": null,
-      "health": {
-       "n": 3,
-       "last": 10,
-       "recent": [
-        6,
-        7,
-        10
-       ],
-       "base": 7,
-       "approx": 0,
-       "multiple": 1.43,
-       "like_rate": 0.0,
-       "burst": 0.0,
-       "label": "막힘"
-      }
-     },
      "trace.planner.jp": {
       "flag": "JP",
       "posts": 4,
       "avg": 9,
-      "max": 20,
+      "max": 21,
       "hours": {
        "8": {
         "n": 2,
-        "score": 0.68,
+        "score": 0.67,
         "median": 6
        },
        "18": {
         "n": 1,
-        "score": 0.53,
+        "score": 0.51,
         "median": 5
        },
        "19": {
         "n": 1,
-        "score": 2.11,
-        "median": 20
+        "score": 2.15,
+        "median": 21
        }
       },
       "best_hour": 19,
@@ -2268,28 +2268,28 @@
    "account": "appfinds_anz",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-21",
+   "until": "2026-12-22",
    "reason": "48시간 조회수 100 미만 3회 연속 (3, 0, 1)"
   },
   {
    "account": "appfinds_id",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-21",
+   "until": "2026-12-22",
    "reason": "48시간 조회수 100 미만 3회 연속 (2, 0, 8)"
   },
   {
    "account": "appfinds_my",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-21",
+   "until": "2026-12-22",
    "reason": "48시간 조회수 100 미만 3회 연속 (3, 6, 4)"
   },
   {
    "account": "appfinds_ph",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-21",
+   "until": "2026-12-22",
    "reason": "48시간 조회수 100 미만 3회 연속 (4, 1, 5)"
   },
   {
@@ -2303,7 +2303,7 @@
    "account": "appfindsuk8",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-21",
+   "until": "2026-12-22",
    "reason": "48시간 조회수 100 미만 3회 연속 (1, 0, 0)"
   }
  ],
@@ -2397,7 +2397,7 @@
    "text": "用 iPhone 的人，12 月的鎖定畫面可以試試這樣\n每次拿起手機，整個月的行程就在眼前\n交換禮物、冬至湯圓、跨年，一個都不會漏掉",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace.planner.tw/post/DgcZqagFVx5",
-   "views": 13,
+   "views": 16,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -2485,7 +2485,7 @@
    "text": "iPhone使ってる人、12月のロック画面これにしてみて\nスマホを見るたびに今月の予定がぜんぶ目に入るから\n忘年会もクリスマスも、もううっかり忘れない☁️",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace.planner.jp/post/DgZuAn6oBo-",
-   "views": 20,
+   "views": 21,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -2991,7 +2991,7 @@
    "text": "沒想到把行程放到鎖定畫面上，會這麼好看 🥹🥹",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace.planner.tw/post/DgJMnxwmQT1",
-   "views": 16,
+   "views": 18,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
@@ -3167,7 +3167,7 @@
    "text": "內建行程的鎖定畫面桌布 🗓️✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace.planner.tw/post/DgHv0fXoPPM",
-   "views": 12,
+   "views": 14,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
