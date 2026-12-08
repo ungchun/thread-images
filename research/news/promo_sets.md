@@ -15,8 +15,6 @@
 | 짝 | 세트(A·F·E 3장) | 원본 | 파일럿 사용 | 대조 사용 | 그 나라 최근 성적 |
 |---|---|---|---|---|---|
 | ac_dd91 / seoyn.k_97 | cat ko-KR | done/images/trace/x1128/cat_{A,F,E}_ko-KR.png | 없음 | 11/28 (11회) | KR 최고 29회(9606, ac_dd91 11/28) |
-| haru._81a / mio._k27 | cat ja-JP | done/images/trace/x1128/cat_{A,F,E}_ja-JP.png | 없음 | 11/30 | JP 최고 50회(9606, haru 11/28) |
-| yuting._066 / shu.lin_03 | 9606 zh-TW | images/trace/x1128/9606_{A,F,E}_zh-TW.png | 없음 | 11/30 | TW 최고 52회(yuting 11/26) |
 
 - 세트를 쓰면 이 표의 그 줄을 지우고 "쓴 기록"에 옮긴다.
 - 다음 세트가 없으면 같은 규칙으로 done/images/trace 아래에서 찾는다. 그래도 없으면 홍보 자리를 비우고 정리에 "새 세트 필요"라고 적는다.
@@ -24,4 +22,6 @@
 
 ## 쓴 기록
 
-- (없음)
+- 12/09 무인 실행: haru._81a / mio._k27 — cat ja-JP(A·F·E, 원본은 done/images/trace/x1128/). 파일럿 12/09 21:05 JST(news.py due 20:50이 11:30 UTC 회차 3개 몰림으로 gate에 막혀 옮김), 대조 12/11 19:40 JST. 대조 계정은 12/09·12/10에 xmas1208 글이 이미 있어 12/11로 넘겼다(같은 날 비교 아님, 판정 때 감안).
+- 12/09 무인 실행: yuting._066 / shu.lin_03 — 9606 zh-TW(A·F·E, 원본은 done/images/trace/x1128/ — 위 표의 images/ 경로는 틀렸었다). 파일럿 12/09 21:01 TW, 대조 12/11 19:45 TW. 대조를 넘긴 이유는 위와 같다.
+- 다음 JP·TW 홍보 세트는 아직 없다. 같은 규칙으로 done/images/trace 아래에서 찾아야 한다.
