@@ -1,6 +1,6 @@
 # 뉴스 계정 배우기
 
-갱신 2026-12-09 08:51 UTC. news.py learn이 만든다. 조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.
+갱신 2026-12-09 21:22 UTC. news.py learn이 만든다. 조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.
 
 ## 나간 글
 
@@ -10,11 +10,11 @@
 | 2026-12-01T12:13 | haru._81a | news | 상시 | - | - | - | 11 | 0.2 |
 | 2026-12-01T12:29 | yuting._066 | news | 상시 | - | - | - | 28 | 0.6 |
 | 2026-12-03T10:13 | ac_dd91 | news | sale | deadline-roundup | 27.8 | 68 | 48 | 4.0 |
-| 2026-12-03T12:13 | haru._81a | news | sale | discovery-q | 28.0 | 76 | 8 | 0.1 |
+| 2026-12-03T12:13 | haru._81a | news | sale | discovery-q | 28.0 | 76 | 9 | 0.1 |
 | 2026-12-03T12:29 | yuting._066 | news | holiday | deadline-roundup | 40.0 | 68 | 28 | 0.6 |
 | 2026-12-03T22:59 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 119 | 9.9 |
 | 2026-12-03T22:02 | haru._81a | news | sale | deadline-roundup+카드 | 48.3 | 70 | 40 | 0.6 |
-| 2026-12-04T00:19 | yuting._066 | news | ticket | deadline-roundup+카드 | 62.5 | 68 | 162 | 3.7 |
+| 2026-12-04T00:19 | yuting._066 | news | ticket | deadline-roundup+카드 | 62.5 | 68 | 163 | 3.7 |
 | 2026-12-05T12:34 | yuting._066 | news | ticket | d1-alert | 41.7 | 66 | 204 | 4.6 |
 | 2026-12-05T12:13 | haru._81a | news | sale | discovery-q | 41.2 | 63 | 28 | 0.4 |
 | 2026-12-05T10:10 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 63 | 5.2 |
@@ -25,14 +25,17 @@
 | 2026-12-07T12:32 | haru._81a | news | sale | d1-alert | 46.7 | 68 | 101 | 1.5 |
 | 2026-12-07T12:36 | yuting._066 | news | sale | d1-alert | 37.3 | 82 | 746 | 17.0 |
 | 2026-12-07T21:59 | haru._81a | news | 상시 | deadline-roundup+카드 | - | - | 28 | 0.4 |
-| 2026-12-08T00:23 | yuting._066 | news | season | deadline-roundup+카드 | 30.0 | 66 | 291 | 6.6 |
+| 2026-12-08T00:23 | yuting._066 | news | season | deadline-roundup+카드 | 30.0 | 66 | 292 | 6.6 |
+| 2026-12-09T09:55 | ac_dd91 | news | sale | deadline-roundup | 28.0 | 66 | 57 | 4.8 |
+| 2026-12-09T12:05 | haru._81a | promo | promo | - | - | - | 4 | 0.1 |
+| 2026-12-09T13:01 | yuting._066 | promo | promo | - | - | - | 22 | 0.5 |
 
 ## 소재별·형식별·시간대별(뉴스 글, 기준값 배수의 중앙값)
 
 - JP 소재 sale: 5개, 중앙값 0.4배
 - JP 소재 상시: 2개, 중앙값 0.3배
 - KR 소재 news: 1개, 중앙값 9.7배
-- KR 소재 sale: 1개, 중앙값 4.0배
+- KR 소재 sale: 2개, 중앙값 4.4배
 - KR 소재 상시: 4개, 중앙값 7.6배
 - TW 소재 holiday: 1개, 중앙값 0.6배
 - TW 소재 sale: 1개, 중앙값 17.0배
@@ -45,16 +48,16 @@
 - JP 형식 discovery-q: 2개, 중앙값 0.3배
 - KR 형식 -: 1개, 중앙값 3.9배
 - KR 형식 d1-alert: 1개, 중앙값 11.2배
-- KR 형식 deadline-roundup: 4개, 중앙값 7.5배
+- KR 형식 deadline-roundup: 5개, 중앙값 5.2배
 - TW 형식 -: 1개, 중앙값 0.6배
 - TW 형식 d1-alert: 2개, 중앙값 10.8배
 - TW 형식 d1-alert+카드: 1개, 중앙값 3.9배
 - TW 형식 deadline-roundup: 1개, 중앙값 0.6배
-- TW 형식 deadline-roundup+카드: 2개, 중앙값 5.1배
+- TW 형식 deadline-roundup+카드: 2개, 중앙값 5.2배
 - JP 시간대 아침: 3개, 중앙값 0.4배
 - JP 시간대 저녁: 4개, 중앙값 0.3배
 - KR 시간대 아침: 2개, 중앙값 9.8배
-- KR 시간대 저녁: 4개, 중앙값 4.6배
+- KR 시간대 저녁: 5개, 중앙값 4.8배
 - TW 시간대 아침: 3개, 중앙값 3.9배
 - TW 시간대 저녁: 4개, 중앙값 2.6배
 
