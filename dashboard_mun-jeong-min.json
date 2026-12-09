@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-08T15:47:52.254450+00:00",
+ "generated": "2026-12-09T02:07:43.276078+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -445,7 +445,7 @@
     "hour": {
      "8": {
       "n": 15,
-      "score": 0.86,
+      "score": 0.83,
       "median": 7
      },
      "17": {
@@ -460,7 +460,7 @@
      },
      "19": {
       "n": 6,
-      "score": 1.21,
+      "score": 1.2,
       "median": 15
      },
      "20": {
@@ -470,7 +470,7 @@
      },
      "21": {
       "n": 1,
-      "score": 0.75,
+      "score": 0.73,
       "median": 10
      },
      "22": {
@@ -482,13 +482,13 @@
     "wday": {
      "월": {
       "n": 3,
-      "score": 0.75,
+      "score": 0.73,
       "median": 6
      },
      "화": {
       "n": 11,
       "score": 0.88,
-      "median": 7
+      "median": 8
      },
      "수": {
       "n": 15,
@@ -514,7 +514,7 @@
      },
      "IMAGE": {
       "n": 3,
-      "score": 0.53,
+      "score": 0.66,
       "median": 5
      }
     },
@@ -570,27 +570,27 @@
       "hours": {
        "8": {
         "n": 2,
-        "score": 0.68,
-        "median": 9
+        "score": 0.73,
+        "median": 10
        },
        "18": {
         "n": 1,
-        "score": 1.12,
+        "score": 1.1,
         "median": 15
        },
        "19": {
         "n": 1,
-        "score": 1.43,
+        "score": 1.39,
         "median": 19
        },
        "20": {
         "n": 1,
-        "score": 1.35,
+        "score": 1.32,
         "median": 18
        },
        "21": {
         "n": 1,
-        "score": 0.75,
+        "score": 0.73,
         "median": 10
        }
       },
@@ -757,27 +757,27 @@
      "appfinds_anz": {
       "flag": "AU",
       "posts": 5,
-      "avg": 5,
+      "avg": 6,
       "max": 14,
       "hours": {
        "8": {
         "n": 2,
-        "score": 0.6,
+        "score": 0.58,
         "median": 3
        },
        "18": {
         "n": 1,
-        "score": 1.21,
-        "median": 7
+        "score": 1.33,
+        "median": 8
        },
        "19": {
         "n": 2,
-        "score": 1.29,
+        "score": 1.25,
         "median": 7
        }
       },
-      "best_hour": 19,
-      "best_n": 2,
+      "best_hour": 18,
+      "best_n": 1,
       "state": "active",
       "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
       "until": null,
@@ -2303,21 +2303,21 @@
    "account": "appfinds_id",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-22",
+   "until": "2026-12-23",
    "reason": "48시간 조회수 100 미만 3회 연속 (2, 0, 8)"
   },
   {
    "account": "appfinds_my",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-22",
+   "until": "2026-12-23",
    "reason": "48시간 조회수 100 미만 3회 연속 (3, 6, 4)"
   },
   {
    "account": "appfinds_ph",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-22",
+   "until": "2026-12-23",
    "reason": "48시간 조회수 100 미만 3회 연속 (4, 1, 5)"
   },
   {
@@ -2331,7 +2331,7 @@
    "account": "appfindsuk8",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-22",
+   "until": "2026-12-23",
    "reason": "48시간 조회수 100 미만 3회 연속 (1, 0, 0)"
   }
  ],
@@ -2359,7 +2359,7 @@
    "text": "got christmas eve dinner plans but didn't feel like opening my calendar so i just typed it out\n\"christmas eve dinner on the 24th at 7\" and it showed up on my lock screen calendar\nhow do you all add your plans?",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@appfindsna9/post/DgsHjctG9h-",
-   "views": 7,
+   "views": 9,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -3283,7 +3283,7 @@
    "text": "lockscreen wallpapers with your plans built in 🗓️✨",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@appfinds_anz/post/DgHbR_zFbKl",
-   "views": 7,
+   "views": 8,
    "likes": 0,
    "replies": 0,
    "reposts": 0,
