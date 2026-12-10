@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-09T18:05:30.829460+00:00",
+ "generated": "2026-12-10T08:58:51.372758+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -445,8 +445,8 @@
     "hour": {
      "8": {
       "n": 16,
-      "score": 0.85,
-      "median": 6
+      "score": 0.84,
+      "median": 7
      },
      "17": {
       "n": 1,
@@ -460,7 +460,7 @@
      },
      "19": {
       "n": 6,
-      "score": 1.26,
+      "score": 1.24,
       "median": 15
      },
      "20": {
@@ -470,7 +470,7 @@
      },
      "21": {
       "n": 1,
-      "score": 0.8,
+      "score": 0.78,
       "median": 10
      },
      "22": {
@@ -482,7 +482,7 @@
     "wday": {
      "월": {
       "n": 3,
-      "score": 0.8,
+      "score": 0.78,
       "median": 6
      },
      "화": {
@@ -514,8 +514,8 @@
      },
      "IMAGE": {
       "n": 4,
-      "score": 0.6,
-      "median": 5
+      "score": 0.66,
+      "median": 6
      }
     },
     "accounts": {
@@ -570,27 +570,27 @@
       "hours": {
        "8": {
         "n": 3,
-        "score": 0.72,
+        "score": 0.7,
         "median": 9
        },
        "18": {
         "n": 1,
-        "score": 1.19,
+        "score": 1.17,
         "median": 15
        },
        "19": {
         "n": 1,
-        "score": 1.51,
+        "score": 1.48,
         "median": 19
        },
        "20": {
         "n": 1,
-        "score": 1.43,
+        "score": 1.4,
         "median": 18
        },
        "21": {
         "n": 1,
-        "score": 0.8,
+        "score": 0.78,
         "median": 10
        }
       },
@@ -2310,14 +2310,14 @@
    "account": "appfindsna9",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-23",
+   "until": "2026-12-24",
    "reason": "48시간 조회수 100 미만 3회 연속 (15, 10, 18)"
   },
   {
    "account": "appfindsuk8",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-23",
+   "until": "2026-12-24",
    "reason": "48시간 조회수 100 미만 3회 연속 (1, 0, 0)"
   }
  ],
@@ -2345,7 +2345,7 @@
    "text": "changed my lock screen for christmas\nchristmas wallpaper with my schedule and calendar on top, makes me happy every time i look at it\nlmk if you want the wallpaper",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@appfindsna9/post/Dguo9JYEaiE",
-   "views": 6,
+   "views": 8,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
