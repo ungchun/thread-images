@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-10T08:58:51.372758+00:00",
+ "generated": "2026-12-11T06:03:03.713052+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -444,9 +444,9 @@
    "insights": {
     "hour": {
      "8": {
-      "n": 16,
-      "score": 0.84,
-      "median": 7
+      "n": 17,
+      "score": 0.87,
+      "median": 8
      },
      "17": {
       "n": 1,
@@ -455,12 +455,12 @@
      },
      "18": {
       "n": 11,
-      "score": 0.88,
+      "score": 0.86,
       "median": 6
      },
      "19": {
       "n": 6,
-      "score": 1.24,
+      "score": 1.27,
       "median": 15
      },
      "20": {
@@ -470,7 +470,7 @@
      },
      "21": {
       "n": 1,
-      "score": 0.78,
+      "score": 0.79,
       "median": 10
      },
      "22": {
@@ -482,22 +482,22 @@
     "wday": {
      "월": {
       "n": 3,
-      "score": 0.78,
+      "score": 0.79,
       "median": 6
      },
      "화": {
       "n": 11,
-      "score": 0.88,
+      "score": 0.87,
       "median": 8
      },
      "수": {
       "n": 16,
-      "score": 1.06,
-      "median": 8
+      "score": 1.07,
+      "median": 9
      },
      "목": {
-      "n": 5,
-      "score": 0.62,
+      "n": 6,
+      "score": 0.63,
       "median": 5
      },
      "토": {
@@ -513,9 +513,9 @@
       "median": 7
      },
      "IMAGE": {
-      "n": 4,
-      "score": 0.66,
-      "median": 6
+      "n": 5,
+      "score": 0.71,
+      "median": 8
      }
     },
     "accounts": {
@@ -527,18 +527,18 @@
       "hours": {
        "8": {
         "n": 1,
-        "score": 1.12,
+        "score": 1.1,
         "median": 18
        },
        "18": {
         "n": 1,
-        "score": 0.88,
+        "score": 0.86,
         "median": 14
        },
        "19": {
         "n": 1,
-        "score": 1.0,
-        "median": 16
+        "score": 1.04,
+        "median": 17
        }
       },
       "best_hour": 8,
@@ -564,33 +564,33 @@
      },
      "appfindsna9": {
       "flag": "US",
-      "posts": 7,
+      "posts": 8,
       "avg": 12,
       "max": 19,
       "hours": {
        "8": {
-        "n": 3,
-        "score": 0.7,
-        "median": 9
+        "n": 4,
+        "score": 0.79,
+        "median": 10
        },
        "18": {
         "n": 1,
-        "score": 1.17,
+        "score": 1.19,
         "median": 15
        },
        "19": {
         "n": 1,
-        "score": 1.48,
+        "score": 1.5,
         "median": 19
        },
        "20": {
         "n": 1,
-        "score": 1.4,
+        "score": 1.43,
         "median": 18
        },
        "21": {
         "n": 1,
-        "score": 0.78,
+        "score": 0.79,
         "median": 10
        }
       },
@@ -600,16 +600,16 @@
       "note": "2026-11-25 오너 지정 연말 홍보(x1125)로 운영 재개",
       "until": null,
       "health": {
-       "n": 5,
-       "last": 18,
+       "n": 6,
+       "last": 9,
        "recent": [
-        15,
         10,
-        18
+        18,
+        9
        ],
-       "base": 15,
-       "approx": 1,
-       "multiple": 1.2,
+       "base": 13,
+       "approx": 2,
+       "multiple": 0.69,
        "like_rate": 0.0,
        "burst": 0.0,
        "label": "막힘"
@@ -2123,20 +2123,6 @@
    ],
    "ig": [],
    "done": []
-  },
-  {
-   "account": "appfindsna9",
-   "project": "trace",
-   "country": "US",
-   "flag": "🇺🇸",
-   "utc": "2026-12-10T13:30:00+00:00",
-   "local": "2026-12-10 08:30",
-   "text": "if you have an iphone, try setting up your lock screen like this\ni can see this week's plans and to-dos without even unlocking my phone\nwhat are you all doing on christmas eve?\n---\ndelay: 30\nmedia: -\nthis is the app\nhttps://apps.apple.com/app/apple-store/id6503812022?pt=126570331&ct=th2_b&mt=8",
-   "media": [
-    "trace/xmas1208/shared.en_04.png"
-   ],
-   "ig": [],
-   "done": []
   }
  ],
  "accounts_health": {
@@ -2209,16 +2195,16 @@
    "until": null
   },
   "appfindsna9": {
-   "n": 5,
-   "last": 18,
+   "n": 6,
+   "last": 9,
    "recent": [
-    15,
     10,
-    18
+    18,
+    9
    ],
-   "base": 15,
-   "approx": 1,
-   "multiple": 1.2,
+   "base": 13,
+   "approx": 2,
+   "multiple": 0.69,
    "like_rate": 0.0,
    "burst": 0.0,
    "label": "막힘",
@@ -2282,42 +2268,42 @@
    "account": "appfinds_anz",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-24",
+   "until": "2026-12-25",
    "reason": "48시간 조회수 100 미만 3회 연속 (3, 0, 1)"
   },
   {
    "account": "appfinds_id",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-24",
+   "until": "2026-12-25",
    "reason": "48시간 조회수 100 미만 3회 연속 (2, 0, 8)"
   },
   {
    "account": "appfinds_my",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-24",
+   "until": "2026-12-25",
    "reason": "48시간 조회수 100 미만 3회 연속 (3, 6, 4)"
   },
   {
    "account": "appfinds_ph",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-24",
+   "until": "2026-12-25",
    "reason": "48시간 조회수 100 미만 3회 연속 (4, 1, 5)"
   },
   {
    "account": "appfindsna9",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-24",
-   "reason": "48시간 조회수 100 미만 3회 연속 (15, 10, 18)"
+   "until": "2026-12-25",
+   "reason": "48시간 조회수 100 미만 3회 연속 (10, 18, 9)"
   },
   {
    "account": "appfindsuk8",
    "from": "active",
    "to": "rest",
-   "until": "2026-12-24",
+   "until": "2026-12-25",
    "reason": "48시간 조회수 100 미만 3회 연속 (1, 0, 0)"
   }
  ],
@@ -2334,6 +2320,28 @@
  "hits": [],
  "posts": [
   {
+   "id": "18442819084146636",
+   "account": "appfindsna9",
+   "project": "trace",
+   "country": "US",
+   "flag": "🇺🇸",
+   "utc": "2026-12-10T13:32:12+00:00",
+   "date": "2026-12-10",
+   "local": "12/10 08:32",
+   "text": "if you have an iphone, try setting up your lock screen like this\ni can see this week's plans and to-dos without even unlocking my phone\nwhat are you all doing on christmas eve?",
+   "kind": "IMAGE",
+   "link": "https://www.threads.com/@appfindsna9/post/DgxRKZokQSE",
+   "views": 8,
+   "likes": 0,
+   "replies": 1,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0,
+   "clicks": 0,
+   "round": null,
+   "variant": null
+  },
+  {
    "id": "17958649725298382",
    "account": "appfindsna9",
    "project": "trace",
@@ -2345,7 +2353,7 @@
    "text": "changed my lock screen for christmas\nchristmas wallpaper with my schedule and calendar on top, makes me happy every time i look at it\nlmk if you want the wallpaper",
    "kind": "IMAGE",
    "link": "https://www.threads.com/@appfindsna9/post/Dguo9JYEaiE",
-   "views": 8,
+   "views": 11,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -2455,7 +2463,7 @@
    "text": "用 iPhone 的人，12 月的鎖定畫面可以試試這樣\n每次拿起手機，整個月的行程就在眼前\n交換禮物、冬至湯圓、跨年，一個都不會漏掉",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@trace.planner.tw/post/DgcZqagFVx5",
-   "views": 16,
+   "views": 17,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
