@@ -1,6 +1,6 @@
 # 뉴스 계정 배우기
 
-갱신 2026-12-14 08:54 UTC. news.py learn이 만든다. 조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.
+갱신 2026-12-14 21:21 UTC. news.py learn이 만든다. 조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.
 
 ## 나간 글
 
