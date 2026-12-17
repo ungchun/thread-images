@@ -1,6 +1,6 @@
 # 뉴스 계정 배우기
 
-갱신 2026-12-16 21:20 UTC. news.py learn이 만든다. 조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.
+갱신 2026-12-17 08:53 UTC. news.py learn이 만든다. 조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.
 
 ## 나간 글
 
@@ -40,37 +40,39 @@
 | 2026-12-10T22:26 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 153 | 12.8 |
 | 2026-12-10T22:14 | haru._81a | news | 상시 | honne | - | - | - | - |
 | 2026-12-10T23:41 | yuting._066 | news | sale | d1-alert | 39.5 | 68 | 163 | 3.7 |
-| 2026-12-11T12:28 | yuting._066 | news | 상시 | d1-alert+카드 | - | - | 3638 | 82.7 |
+| 2026-12-11T12:28 | yuting._066 | news | 상시 | d1-alert+카드 | - | - | 3641 | 82.8 |
 | 2026-12-11T22:17 | ac_dd91 | news | ticket | deadline-roundup | 50.0 | 62 | 30 | 2.5 |
 | 2026-12-12T00:02 | yuting._066 | news | ticket | deadline-roundup | 55.0 | 78 | 484 | 11.0 |
 | 2026-12-14T22:22 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 11 | 0.9 |
-| 2026-12-15T10:21 | ac_dd91 | news | sale | deadline-roundup | 40.3 | 66 | 1 | 0.1 |
-| 2026-12-15T12:49 | yuting._066 | news | sale | deadline-roundup+카드 | 42.0 | 76 | 256 | 5.8 |
-| 2026-12-15T23:57 | yuting._066 | promo | promo | - | - | - | 21 | 0.5 |
+| 2026-12-15T10:21 | ac_dd91 | news | sale | deadline-roundup | 40.3 | 66 | 3 | 0.2 |
+| 2026-12-15T12:49 | yuting._066 | news | sale | deadline-roundup+카드 | 42.0 | 76 | 259 | 5.9 |
+| 2026-12-15T23:57 | yuting._066 | promo | promo | - | - | - | 23 | 0.5 |
+| 2026-12-16T23:45 | yuting._066 | news | 상시 | d1-alert | - | - | 144 | 3.3 |
+| 2026-12-16T22:22 | ac_dd91 | news | sale | deadline-roundup | 28.0 | 64 | 37 | 3.1 |
 
 ## 소재별·형식별·시간대별(뉴스 글, 기준값 배수의 중앙값)
 
 - KR 소재 news: 1개, 중앙값 9.8배
-- KR 소재 sale: 4개, 중앙값 2.1배
+- KR 소재 sale: 5개, 중앙값 3.1배
 - KR 소재 ticket: 1개, 중앙값 2.5배
 - KR 소재 상시: 6개, 중앙값 7.6배
 - TW 소재 holiday: 1개, 중앙값 0.7배
 - TW 소재 rule: 1개, 중앙값 1.1배
-- TW 소재 sale: 3개, 중앙값 5.8배
+- TW 소재 sale: 3개, 중앙값 5.9배
 - TW 소재 season: 1개, 중앙값 6.6배
 - TW 소재 ticket: 3개, 중앙값 4.6배
-- TW 소재 상시: 4개, 중앙값 3.5배
+- TW 소재 상시: 5개, 중앙값 3.3배
 - KR 형식 -: 1개, 중앙값 3.9배
 - KR 형식 d1-alert: 1개, 중앙값 11.3배
-- KR 형식 deadline-roundup: 10개, 중앙값 4.5배
+- KR 형식 deadline-roundup: 11개, 중앙값 4.0배
 - TW 형식 -: 1개, 중앙값 0.6배
-- TW 형식 d1-alert: 4개, 중앙값 4.2배
+- TW 형식 d1-alert: 5개, 중앙값 3.7배
 - TW 형식 d1-alert+카드: 2개, 중앙값 43.3배
 - TW 형식 deadline-roundup: 2개, 중앙값 5.8배
 - TW 형식 deadline-roundup+카드: 4개, 중앙값 4.8배
-- KR 시간대 아침: 5개, 중앙값 9.8배
+- KR 시간대 아침: 6개, 중앙값 6.4배
 - KR 시간대 저녁: 7개, 중앙값 4.0배
-- TW 시간대 아침: 6개, 중앙값 3.8배
+- TW 시간대 아침: 7개, 중앙값 3.7배
 - TW 시간대 저녁: 7개, 중앙값 4.6배
 
 ## 판정 적중(Threads에서 그 소재가 터졌나)
@@ -92,7 +94,7 @@
 ## 고칠 점 제안(자동)
 
 - KR 소재 상시: 6개 중앙값 7.6배 — 늘린다(news.json beats 가중치↑)
-- TW 소재 sale: 3개 중앙값 5.8배 — 늘린다(news.json beats 가중치↑)
+- TW 소재 sale: 3개 중앙값 5.9배 — 늘린다(news.json beats 가중치↑)
 - KR 판정: 통과 적중률이 전체와 다르지 않다(lift 0.00) — profile 고르는 법을 다시 본다
 - KR 후보 점수가 결과와 상관이 없다(ρ -0.00) — news_radar 가중치를 다시 본다
 - JP 판정: 통과 적중률이 전체와 다르지 않다(lift 0.30) — profile 고르는 법을 다시 본다
