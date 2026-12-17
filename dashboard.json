@@ -1,5 +1,5 @@
 {
- "generated": "2026-12-17T15:11:53.512270+00:00",
+ "generated": "2026-12-17T20:40:48.634922+00:00",
  "projects": {
   "moonlight": "문라이트",
   "cortex": "코르텍스",
@@ -445,119 +445,119 @@
     "hour": {
      "7": {
       "n": 5,
-      "score": 0.65,
+      "score": 0.68,
       "median": 30
      },
      "8": {
       "n": 3,
-      "score": 2.52,
+      "score": 2.64,
       "median": 117
      },
      "12": {
       "n": 1,
-      "score": 0.26,
+      "score": 0.27,
       "median": 12
      },
      "18": {
       "n": 2,
-      "score": 0.34,
+      "score": 0.36,
       "median": 16
      },
      "19": {
-      "n": 7,
-      "score": 1.03,
-      "median": 48
+      "n": 8,
+      "score": 1.07,
+      "median": 47
      },
      "21": {
       "n": 1,
-      "score": 0.06,
+      "score": 0.07,
       "median": 3
      }
     },
     "wday": {
      "월": {
       "n": 2,
-      "score": 1.5,
+      "score": 1.57,
       "median": 69
      },
      "화": {
       "n": 4,
-      "score": 0.25,
+      "score": 0.26,
       "median": 11
      },
      "수": {
       "n": 2,
-      "score": 0.65,
+      "score": 0.68,
       "median": 30
      },
      "목": {
-      "n": 5,
-      "score": 0.15,
-      "median": 7
+      "n": 6,
+      "score": 0.11,
+      "median": 5
      },
      "금": {
       "n": 2,
-      "score": 2.93,
+      "score": 3.07,
       "median": 136
      },
      "토": {
       "n": 3,
-      "score": 0.67,
+      "score": 0.7,
       "median": 31
      },
      "일": {
       "n": 1,
-      "score": 2.52,
+      "score": 2.64,
       "median": 117
      }
     },
     "media": {
+     "CAROUSEL_ALBUM": {
+      "n": 7,
+      "score": 0.07,
+      "median": 3
+     },
      "TEXT_POST": {
       "n": 13,
-      "score": 1.03,
+      "score": 1.08,
       "median": 48
-     },
-     "CAROUSEL_ALBUM": {
-      "n": 6,
-      "score": 0.11,
-      "median": 5
      }
     },
     "accounts": {
      "ac_dd91": {
       "flag": "KR",
-      "posts": 19,
-      "avg": 46,
+      "posts": 20,
+      "avg": 44,
       "max": 153,
       "hours": {
        "7": {
         "n": 5,
-        "score": 0.65,
+        "score": 0.68,
         "median": 30
        },
        "8": {
         "n": 3,
-        "score": 2.52,
+        "score": 2.64,
         "median": 117
        },
        "12": {
         "n": 1,
-        "score": 0.26,
+        "score": 0.27,
         "median": 12
        },
        "18": {
         "n": 2,
-        "score": 0.34,
+        "score": 0.36,
         "median": 16
        },
        "19": {
-        "n": 7,
-        "score": 1.03,
-        "median": 48
+        "n": 8,
+        "score": 1.07,
+        "median": 47
        },
        "21": {
         "n": 1,
-        "score": 0.06,
+        "score": 0.07,
         "median": 3
        }
       },
@@ -2065,7 +2065,7 @@
    "text": "티켓 오픈일이랑 세일 마감일, 메모장에 적어 두면 꼭 까먹더라\n그래서 한 달 치 일정을 통째로 잠금화면에 깔아 둠\n폰 켜자마자 한 달이 다 보이니까 따로 찾아볼 일이 없어졌어",
    "kind": "CAROUSEL_ALBUM",
    "link": "https://www.threads.com/@ac_dd91/post/DhC6sXzlpn6",
-   "views": 0,
+   "views": 2,
    "likes": 0,
    "replies": 1,
    "reposts": 0,
@@ -2499,38 +2499,38 @@
  "skipped": [],
  "errors": [
   "03ines.mar_ 인스타: HTTP Error 400: Bad Request",
-  "03ines.mar_ 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AJ0nN7ZGWa1fIGT3B5N1aqu\"}}",
+  "03ines.mar_ 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ARxUPVw0se6avGsuUb8tnsG\"}}",
   "ashgrey._02 인스타: HTTP Error 400: Bad Request",
-  "ashgrey._02 게시물: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AKfuqiYtwcgiJkg7t3aQZQt\"}}",
+  "ashgrey._02 게시물: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AJULAmPv-BkiVyX27eWrsMf\"}}",
   "beatriz03._a 인스타: HTTP Error 400: Bad Request",
-  "beatriz03._a 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Acm2xIwbnQgfkReqgwgxQmA\"}}",
-  "bia__rp03 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A5H7DxTaHjBBa5rf6F-WPIj\"}}",
+  "beatriz03._a 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ARFXmBjhRX-R-QxPbpv0nP_\"}}",
+  "bia__rp03 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ASLHsrawBDFNNCGWxj6ZSws\"}}",
   "daily03dew 인스타: HTTP Error 400: Bad Request",
-  "daily03dew 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AWZPHIfl0ij3RM1BiWvADc0\"}}",
+  "daily03dew 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AZlXuF86u5WNKWgarf3T2Zx\"}}",
   "dot2day_ 인스타: HTTP Error 400: Bad Request",
-  "dot2day_ 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AIw7-JNgq-zud7H6GgOIbia\"}}",
-  "elif.dm_05 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A9prmvqMoau4gShWJf_t__e\"}}",
+  "dot2day_ 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AIa78Jf-78HEeFNLZOYx5ij\"}}",
+  "elif.dm_05 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A5Z_b63gZ4NiM9FmFG_eC6d\"}}",
   "elle__jm 인스타: HTTP Error 400: Bad Request",
-  "elle__jm 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ArvRM-MVhtwXzad2L9G4dU5\"}}",
-  "haru._81a 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"At-SKDeKUXldrHgUey17jlx\"}}",
-  "inkling01 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ATiK-rcR3oez3qp5sdc_4nD\"}}",
-  "ivy_.k09 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AbgPAGj-KNuqBIcwOPNKjxv\"}}",
+  "elle__jm 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AMiX6ZvOgJq3qP_ovQ_17uh\"}}",
+  "haru._81a 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AqvAJXUQDHghReaJ8IhYriU\"}}",
+  "inkling01 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AUV3EExh_WubvdMntvL8aPX\"}}",
+  "ivy_.k09 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AkXdCKbp5dD16oqmUhhaMg6\"}}",
   "kai_.03b 인스타: HTTP Error 400: Bad Request",
-  "kai_.03b 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AdBnMqIpNfJvXetu6UhAOml\"}}",
-  "lari.s_07 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AsUkAjEPArnwSIWfOdT_HwE\"}}",
+  "kai_.03b 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AcCg91Rh-9GIbu4zqyrW5iu\"}}",
+  "lari.s_07 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Aoztlg3I5wd1me30lOlHRoT\"}}",
   "lune__v34 인스타: HTTP Error 400: Bad Request",
-  "lune__v34 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AkY19WhjdPF1D2lTW34cgER\"}}",
-  "mae.dw_04 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Ax6fYP_q8FVscCsJojwuOiN\"}}",
-  "mint.le_06 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AZDcV9n3Ad1ivndDkQfrNbK\"}}",
+  "lune__v34 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AWqz4q_rg7n0mdPZHtKMsHw\"}}",
+  "mae.dw_04 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AT71DE310UesQVDXUrTidtw\"}}",
+  "mint.le_06 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A-3nP57E0uEZb3ZkoBKjbYh\"}}",
   "nia._055 인스타: HTTP Error 400: Bad Request",
-  "nia._055 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AFROtot6IxgvmgTgCYr376C\"}}",
-  "nur.aina_04 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"Agm-nGrj75t0oin8gyI07O4\"}}",
+  "nia._055 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AJr84uuXwcoWQkMxl6QkxVu\"}}",
+  "nur.aina_04 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AR4Mm6fngNH2U6DVELP_AKO\"}}",
   "o2ndot 인스타: HTTP Error 400: Bad Request",
-  "o2ndot 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AcfWRLgKsD2rD6OpCo7HeIZ\"}}",
-  "pim.pm_02 게시물: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A-fja3zBz0owyksamU0Y6ak\"}}",
+  "o2ndot 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ABFtx23bZ7wgGsePwpVkiQJ\"}}",
+  "pim.pm_02 게시물: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AnpPSNv_JgO9aObqsjKN_r9\"}}",
   "rara.2k_ 인스타: HTTP Error 400: Bad Request",
-  "rara.2k_ 게시물: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"APCw5_B3bI2MLowFIFZJJHo\"}}",
-  "riya._m08 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"A_XoZJOjUJb3OCKTZJFp-EW\"}}",
-  "shu.lin_03 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AF-vrA4XmyocLjSlhDHUz1p\"}}"
+  "rara.2k_ 게시물: 400 {\"error\":{\"message\":\"Error validating access token: The session has been invalidated because the user changed their password or Facebook has changed the session for security reasons.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"ALhmVdBI9S5XEmDamxi7FAO\"}}",
+  "riya._m08 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AWnHana0LZqfp4z8tAJyp1g\"}}",
+  "shu.lin_03 게시물: 400 {\"error\":{\"message\":\"Error validating access token: You cannot access the app till you log in to www.threads.com and follow the instructions given.\",\"code\":190,\"type\":\"OAuthException\",\"error_subcode\":0,\"fbtrace_id\":\"AwYLe4thNNnYAzSCQB-Wupi\"}}"
  ]
 }
