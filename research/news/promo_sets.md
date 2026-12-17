@@ -35,3 +35,4 @@
   - **이제 KR 짝도 done/images/trace 아래 ac_dd91 미사용 ko 세트가 없다.** 다음 KR 홍보 전 새 세트가 필요하다.
 - 12/17 06:10 무인 실행: haru._81a 홍보 자리(12/17 20:55 JST)도 비웠다. 12/16 21:01 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03도 같음). JP 다음 세트도 아직 없다.
 - 12/17 17:40 무인 실행: haru._81a 홍보 자리(12/18 07:14 JST)도 비웠다. 12/17 08:31 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03도 같음). JP 다음 세트도 아직 없다. schedule.txt에 밀린 글이 haru 3개(12/11·12/12·12/15)·shu.lin 1개(12/11) 있다.
+- 12/18 06:10 무인 실행: haru._81a 홍보 자리(12/18 20:52 JST)도 비웠다. 12/17 21:01 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03도 같음). JP 다음 세트도 아직 없다.
