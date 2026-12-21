@@ -1,6 +1,6 @@
 # 뉴스 계정 배우기
 
-갱신 2026-12-21 08:49 UTC. news.py learn이 만든다. 조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.
+갱신 2026-12-21 21:21 UTC. news.py learn이 만든다. 조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.
 
 ## 나간 글
 
@@ -58,6 +58,7 @@
 | 2026-12-18T12:35 | yuting._066 | news | 상시 | d1-alert+카드 | - | - | 23 | 0.5 |
 | 2026-12-18T23:49 | yuting._066 | news | ticket | deadline-roundup | 55.0 | 80 | 139 | 3.2 |
 | 2026-12-18T22:48 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 3 | 0.2 |
+| 2026-12-21T12:33 | yuting._066 | news | 상시 | d1-alert+카드 | - | - | - | - |
 
 ## 소재별·형식별·시간대별(뉴스 글, 기준값 배수의 중앙값)
 
