@@ -37,3 +37,4 @@
 - 12/17 17:40 무인 실행: haru._81a 홍보 자리(12/18 07:14 JST)도 비웠다. 12/17 08:31 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03도 같음). JP 다음 세트도 아직 없다. schedule.txt에 밀린 글이 haru 3개(12/11·12/12·12/15)·shu.lin 1개(12/11) 있다.
 - 12/18 06:10 무인 실행: haru._81a 홍보 자리(12/18 20:52 JST)도 비웠다. 12/17 21:01 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03도 같음). JP 다음 세트도 아직 없다.
 - 12/18 17:40 무인 실행: haru._81a 홍보 자리(12/19 07:29 JST)도 비웠다. 12/18 08:31 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03도 같음). JP 다음 세트도 아직 없다. schedule.txt에 밀린 글은 haru 3개(12/11·12/12·12/15)·shu.lin 1개(12/11) 그대로다.
+- 12/21 실행(12/20 17:54 시작, 맥이 잠들어 12/21 10시에 이어 돎): haru._81a 홍보 자리(12/21 21:02 JST)도 비웠다. 12/21 01:01 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03도 같음). JP 다음 세트도 아직 없다. schedule.txt에 밀린 글은 haru 3개(12/11·12/12·12/15)·shu.lin 1개(12/11) 그대로다.
