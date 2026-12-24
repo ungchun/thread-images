@@ -47,3 +47,4 @@
 - 12/23 06:10 무인 실행: haru._81a 홍보 자리(12/23 21:00 JST)도 비웠다. 12/22 21:00 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03·ac_dd91도 같음). yuting._066도 12/22 12:30 UTC 회차부터 같은 400이라, 지금 발행되는 파일럿 계정은 없다. JP 다음 세트도 아직 없다.
 - 12/23 17:40 무인 실행: haru._81a 홍보 자리(12/24 07:00 JST)도 비웠다. 12/23 08:30 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03·ac_dd91·yuting._066도 같음). JP 다음 세트도 아직 없다.
 - 12/24 06:10 무인 실행: haru._81a 홍보 자리(12/24 21:01 JST)도 비웠다. 12/23 21:00 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03·ac_dd91·yuting._066도 같음). JP 다음 세트도 아직 없다.
+- 12/25 06:10 무인 실행: haru._81a 홍보 자리(12/25 20:52 JST)도 비웠다. 12/24 21:01 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03·ac_dd91·yuting._066도 같음). JP 다음 세트도 아직 없다.
