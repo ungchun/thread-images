@@ -48,3 +48,4 @@
 - 12/23 17:40 무인 실행: haru._81a 홍보 자리(12/24 07:00 JST)도 비웠다. 12/23 08:30 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03·ac_dd91·yuting._066도 같음). JP 다음 세트도 아직 없다.
 - 12/24 06:10 무인 실행: haru._81a 홍보 자리(12/24 21:01 JST)도 비웠다. 12/23 21:00 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03·ac_dd91·yuting._066도 같음). JP 다음 세트도 아직 없다.
 - 12/25 06:10 무인 실행: haru._81a 홍보 자리(12/25 20:52 JST)도 비웠다. 12/24 21:01 UTC Actions 로그에 「SKIP haru._81a: 하루 건수 조회 실패 HTTP Error 400」이 그대로다(shu.lin_03·ac_dd91·yuting._066도 같음). JP 다음 세트도 아직 없다.
+- 12/25 17:40 무인 실행: haru._81a(12/26 07:30 JST)와 ac_dd91(12/26 07:26 KST) 홍보 자리를 모두 비웠다. 12/25 08:30 UTC Actions 로그에 「SKIP … 하루 건수 조회 실패 HTTP Error 400」이 그대로다(yuting._066·shu.lin_03도 같음). JP·KR 모두 다음 세트가 없다(새 세트 필요). 12/17 뒤로 레포에 새 홍보 그림이 들어온 것도 없다.
