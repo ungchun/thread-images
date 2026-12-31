@@ -50,8 +50,13 @@ jobs:
         with:
           enable-cache: false
       # 카드 글꼴은 레포의 calendar/fonts를 쓴다 — 시스템 글꼴은 필요 없다
+      # bubblewrap·socat: claude가 셸 명령을 격리해서 돌리는 데 쓴다. 없으면 명령을 하나도 못 돌려 글을 못 쓴다(2026-12-31 첫 실행에서 실측).
+      # sysctl: 우분투 24.04는 권한 없는 사용자 네임스페이스를 AppArmor로 막아 bubblewrap이 안 뜬다. 한 번 쓰고 버리는 러너라 푼다.
       - name: Install
         run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bubblewrap socat
+          sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0 || true
           uv pip install --system pillow fonttools
           npm install -g @anthropic-ai/claude-code
       - uses: actions/cache/restore@v4
