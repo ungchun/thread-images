@@ -1,65 +1,65 @@
 # 뉴스 계정 배우기
 
-갱신 2026-12-30 21:14 UTC. news.py learn이 만든다. 조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.
+갱신 2026-12-31 03:25 UTC. news.py learn이 만든다. 조회수는 dashboard*.json 수집분이라 막 나간 글은 낮다.
 
 ## 나간 글
 
-| 나간 시각(UTC) | 계정 | 종류 | 소재(beat) | 형식 | 후보 점수 | 판정 fit | 조회 | 기준 배수 |
-|---|---|---|---|---|---|---|---|---|
-| 2026-12-01T10:13 | ac_dd91 | news | 상시 | - | - | - | 47 | 3.9 |
-| 2026-12-01T12:13 | haru._81a | news | 상시 | - | - | - | - | - |
-| 2026-12-01T12:29 | yuting._066 | news | 상시 | - | - | - | 30 | 0.7 |
-| 2026-12-03T10:13 | ac_dd91 | news | sale | deadline-roundup | 27.8 | 68 | 48 | 4.0 |
-| 2026-12-03T12:13 | haru._81a | news | sale | discovery-q | 28.0 | 76 | - | - |
-| 2026-12-03T12:29 | yuting._066 | news | holiday | deadline-roundup | 40.0 | 68 | 29 | 0.7 |
-| 2026-12-03T22:59 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 119 | 9.9 |
-| 2026-12-03T22:02 | haru._81a | news | sale | deadline-roundup+카드 | 48.3 | 70 | - | - |
-| 2026-12-04T00:19 | yuting._066 | news | ticket | deadline-roundup+카드 | 62.5 | 68 | 163 | 3.7 |
-| 2026-12-05T12:34 | yuting._066 | news | ticket | d1-alert | 41.7 | 66 | 204 | 4.6 |
-| 2026-12-05T12:13 | haru._81a | news | sale | discovery-q | 41.2 | 63 | - | - |
-| 2026-12-05T10:10 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 65 | 5.4 |
-| 2026-12-05T22:12 | haru._81a | news | sale | deadline-roundup+카드 | 50.9 | 66 | - | - |
-| 2026-12-06T00:18 | yuting._066 | news | 상시 | d1-alert+카드 | - | - | 170 | 3.9 |
-| 2026-12-05T22:32 | ac_dd91 | news | news | deadline-roundup | 25.3 | 62 | 118 | 9.8 |
-| 2026-12-07T10:24 | ac_dd91 | news | 상시 | d1-alert | - | - | 137 | 11.4 |
-| 2026-12-07T12:32 | haru._81a | news | sale | d1-alert | 46.7 | 68 | - | - |
-| 2026-12-07T12:36 | yuting._066 | news | sale | d1-alert | 37.3 | 82 | 746 | 17.0 |
-| 2026-12-07T21:59 | haru._81a | news | 상시 | deadline-roundup+카드 | - | - | - | - |
-| 2026-12-08T00:23 | yuting._066 | news | season | deadline-roundup+카드 | 30.0 | 66 | 292 | 6.6 |
-| 2026-12-09T09:55 | ac_dd91 | news | sale | deadline-roundup | 28.0 | 66 | 60 | 5.0 |
-| 2026-12-09T12:05 | haru._81a | promo | promo | - | - | - | - | - |
-| 2026-12-09T13:01 | yuting._066 | promo | promo | - | - | - | 22 | 0.5 |
-| 2026-12-11T10:40 | mio._k27 | promo | promo | - | - | - | 4 | - |
-| 2026-12-09T23:53 | yuting._066 | news | 상시 | d1-alert | - | - | 140 | 3.2 |
-| 2026-12-09T22:14 | haru._81a | news | 상시 | discovery-q | - | - | - | - |
-| 2026-12-09T22:41 | ac_dd91 | promo | promo | - | - | - | 3 | 0.2 |
-| 2026-12-11T00:20 | seoyn.k_97 | promo | promo | - | - | - | 5 | - |
-| 2026-12-10T09:59 | ac_dd91 | news | sale | deadline-roundup | 53.2 | 74 | 2 | 0.2 |
-| 2026-12-10T11:52 | haru._81a | news | sale | deadline-roundup+카드 | 47.5 | 63 | - | - |
-| 2026-12-10T12:40 | yuting._066 | news | rule | deadline-roundup+카드 | 26.2 | 66 | 50 | 1.1 |
-| 2026-12-10T22:26 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 153 | 12.8 |
-| 2026-12-10T22:14 | haru._81a | news | 상시 | honne | - | - | - | - |
-| 2026-12-10T23:41 | yuting._066 | news | sale | d1-alert | 39.5 | 68 | 164 | 3.7 |
-| 2026-12-11T12:28 | yuting._066 | news | 상시 | d1-alert+카드 | - | - | 3643 | 82.8 |
-| 2026-12-11T22:17 | ac_dd91 | news | ticket | deadline-roundup | 50.0 | 62 | 30 | 2.5 |
-| 2026-12-12T00:02 | yuting._066 | news | ticket | deadline-roundup | 55.0 | 78 | 485 | 11.0 |
-| 2026-12-14T22:22 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 11 | 0.9 |
-| 2026-12-15T10:21 | ac_dd91 | news | sale | deadline-roundup | 40.3 | 66 | 3 | 0.2 |
-| 2026-12-15T12:49 | yuting._066 | news | sale | deadline-roundup+카드 | 42.0 | 76 | 260 | 5.9 |
-| 2026-12-15T23:57 | yuting._066 | promo | promo | - | - | - | 24 | 0.5 |
-| 2026-12-16T23:45 | yuting._066 | news | 상시 | d1-alert | - | - | 149 | 3.4 |
-| 2026-12-16T22:22 | ac_dd91 | news | sale | deadline-roundup | 28.0 | 64 | 38 | 3.2 |
-| 2026-12-17T13:03 | yuting._066 | news | 상시 | d1-alert+카드 | - | - | 2487 | 56.5 |
-| 2026-12-17T10:01 | ac_dd91 | promo | promo | - | - | - | 3 | 0.2 |
-| 2026-12-17T11:47 | seoyn.k_97 | promo | promo | - | - | - | 8 | - |
-| 2026-12-17T23:51 | yuting._066 | news | 상시 | d1-alert | - | - | 254 | 5.8 |
-| 2026-12-17T22:20 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 19 | 1.6 |
-| 2026-12-18T10:22 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 38 | 3.2 |
-| 2026-12-18T12:35 | yuting._066 | news | 상시 | d1-alert+카드 | - | - | 23 | 0.5 |
-| 2026-12-18T23:49 | yuting._066 | news | ticket | deadline-roundup | 55.0 | 80 | 139 | 3.2 |
-| 2026-12-18T22:48 | ac_dd91 | news | 상시 | deadline-roundup | - | - | 3 | 0.2 |
-| 2026-12-21T12:33 | yuting._066 | news | 상시 | d1-alert+카드 | - | - | - | - |
-| 2026-12-22T00:16 | yuting._066 | promo | promo | - | - | - | - | - |
+| 나간 시각(UTC) | 계정 | 나라 | 종류 | 소재(beat) | 형식 | 후보 점수 | 판정 fit | 조회 | 기준 배수 |
+|---|---|---|---|---|---|---|---|---|---|
+| 2026-12-01T10:13 | ac_dd91 | KR | news | 상시 | - | - | - | 47 | 3.9 |
+| 2026-12-01T12:13 | haru._81a | JP | news | 상시 | - | - | - | - | - |
+| 2026-12-01T12:29 | yuting._066 | TW | news | 상시 | - | - | - | 30 | 0.7 |
+| 2026-12-03T10:13 | ac_dd91 | KR | news | sale | deadline-roundup | 27.8 | 68 | 48 | 4.0 |
+| 2026-12-03T12:13 | haru._81a | JP | news | sale | discovery-q | 28.0 | 76 | - | - |
+| 2026-12-03T12:29 | yuting._066 | TW | news | holiday | deadline-roundup | 40.0 | 68 | 29 | 0.7 |
+| 2026-12-03T22:59 | ac_dd91 | KR | news | 상시 | deadline-roundup | - | - | 119 | 9.9 |
+| 2026-12-03T22:02 | haru._81a | JP | news | sale | deadline-roundup+카드 | 48.3 | 70 | - | - |
+| 2026-12-04T00:19 | yuting._066 | TW | news | ticket | deadline-roundup+카드 | 62.5 | 68 | 163 | 3.7 |
+| 2026-12-05T12:34 | yuting._066 | TW | news | ticket | d1-alert | 41.7 | 66 | 204 | 4.6 |
+| 2026-12-05T12:13 | haru._81a | JP | news | sale | discovery-q | 41.2 | 63 | - | - |
+| 2026-12-05T10:10 | ac_dd91 | KR | news | 상시 | deadline-roundup | - | - | 65 | 5.4 |
+| 2026-12-05T22:12 | haru._81a | JP | news | sale | deadline-roundup+카드 | 50.9 | 66 | - | - |
+| 2026-12-06T00:18 | yuting._066 | TW | news | 상시 | d1-alert+카드 | - | - | 170 | 3.9 |
+| 2026-12-05T22:32 | ac_dd91 | KR | news | news | deadline-roundup | 25.3 | 62 | 118 | 9.8 |
+| 2026-12-07T10:24 | ac_dd91 | KR | news | 상시 | d1-alert | - | - | 137 | 11.4 |
+| 2026-12-07T12:32 | haru._81a | JP | news | sale | d1-alert | 46.7 | 68 | - | - |
+| 2026-12-07T12:36 | yuting._066 | TW | news | sale | d1-alert | 37.3 | 82 | 746 | 17.0 |
+| 2026-12-07T21:59 | haru._81a | JP | news | 상시 | deadline-roundup+카드 | - | - | - | - |
+| 2026-12-08T00:23 | yuting._066 | TW | news | season | deadline-roundup+카드 | 30.0 | 66 | 292 | 6.6 |
+| 2026-12-09T09:55 | ac_dd91 | KR | news | sale | deadline-roundup | 28.0 | 66 | 60 | 5.0 |
+| 2026-12-09T12:05 | haru._81a | JP | promo | promo | - | - | - | - | - |
+| 2026-12-09T13:01 | yuting._066 | TW | promo | promo | - | - | - | 22 | 0.5 |
+| 2026-12-11T10:40 | mio._k27 | JP | promo | promo | - | - | - | 4 | - |
+| 2026-12-09T23:53 | yuting._066 | TW | news | 상시 | d1-alert | - | - | 140 | 3.2 |
+| 2026-12-09T22:14 | haru._81a | JP | news | 상시 | discovery-q | - | - | - | - |
+| 2026-12-09T22:41 | ac_dd91 | KR | promo | promo | - | - | - | 3 | 0.2 |
+| 2026-12-11T00:20 | seoyn.k_97 | KR | promo | promo | - | - | - | 5 | - |
+| 2026-12-10T09:59 | ac_dd91 | KR | news | sale | deadline-roundup | 53.2 | 74 | 2 | 0.2 |
+| 2026-12-10T11:52 | haru._81a | JP | news | sale | deadline-roundup+카드 | 47.5 | 63 | - | - |
+| 2026-12-10T12:40 | yuting._066 | TW | news | rule | deadline-roundup+카드 | 26.2 | 66 | 50 | 1.1 |
+| 2026-12-10T22:26 | ac_dd91 | KR | news | 상시 | deadline-roundup | - | - | 153 | 12.8 |
+| 2026-12-10T22:14 | haru._81a | JP | news | 상시 | honne | - | - | - | - |
+| 2026-12-10T23:41 | yuting._066 | TW | news | sale | d1-alert | 39.5 | 68 | 164 | 3.7 |
+| 2026-12-11T12:28 | yuting._066 | TW | news | 상시 | d1-alert+카드 | - | - | 3643 | 82.8 |
+| 2026-12-11T22:17 | ac_dd91 | KR | news | ticket | deadline-roundup | 50.0 | 62 | 30 | 2.5 |
+| 2026-12-12T00:02 | yuting._066 | TW | news | ticket | deadline-roundup | 55.0 | 78 | 485 | 11.0 |
+| 2026-12-14T22:22 | ac_dd91 | KR | news | 상시 | deadline-roundup | - | - | 11 | 0.9 |
+| 2026-12-15T10:21 | ac_dd91 | KR | news | sale | deadline-roundup | 40.3 | 66 | 3 | 0.2 |
+| 2026-12-15T12:49 | yuting._066 | TW | news | sale | deadline-roundup+카드 | 42.0 | 76 | 260 | 5.9 |
+| 2026-12-15T23:57 | yuting._066 | TW | promo | promo | - | - | - | 24 | 0.5 |
+| 2026-12-16T23:45 | yuting._066 | TW | news | 상시 | d1-alert | - | - | 149 | 3.4 |
+| 2026-12-16T22:22 | ac_dd91 | KR | news | sale | deadline-roundup | 28.0 | 64 | 38 | 3.2 |
+| 2026-12-17T13:03 | yuting._066 | TW | news | 상시 | d1-alert+카드 | - | - | 2487 | 56.5 |
+| 2026-12-17T10:01 | ac_dd91 | KR | promo | promo | - | - | - | 3 | 0.2 |
+| 2026-12-17T11:47 | seoyn.k_97 | KR | promo | promo | - | - | - | 8 | - |
+| 2026-12-17T23:51 | yuting._066 | TW | news | 상시 | d1-alert | - | - | 254 | 5.8 |
+| 2026-12-17T22:20 | ac_dd91 | KR | news | 상시 | deadline-roundup | - | - | 19 | 1.6 |
+| 2026-12-18T10:22 | ac_dd91 | KR | news | 상시 | deadline-roundup | - | - | 38 | 3.2 |
+| 2026-12-18T12:35 | yuting._066 | TW | news | 상시 | d1-alert+카드 | - | - | 23 | 0.5 |
+| 2026-12-18T23:49 | yuting._066 | TW | news | ticket | deadline-roundup | 55.0 | 80 | 139 | 3.2 |
+| 2026-12-18T22:48 | ac_dd91 | KR | news | 상시 | deadline-roundup | - | - | 3 | 0.2 |
+| 2026-12-21T12:33 | yuting._066 | TW | news | 상시 | d1-alert+카드 | - | - | - | - |
+| 2026-12-22T00:16 | yuting._066 | TW | promo | promo | - | - | - | - | - |
 
 ## 소재별·형식별·시간대별(뉴스 글, 기준값 배수의 중앙값)
 
