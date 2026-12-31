@@ -20,9 +20,14 @@ permissions:
 # 영상 회차는 컨테이너 대기가 계정마다 붙어 10분을 넘기므로 실제로 겹칠 수 있다.
 # cancel-in-progress: false — 도는 회차를 죽이면 발행 직후 schedule.txt 갱신이
 # 날아가 오히려 중복이 난다. 새 호출을 대기시킨다.
+#
+# 뉴스 작성기의 올리는 잡(news-writer.yml의 ship)도 이 묶음에 들어온다. 발행하는 몇 분 사이에 ship이 새 예약 줄을
+# 푸시하면, 방금 나간 줄과 새 줄이 맞닿아 아래 commit 단계의 rebase가 충돌하고 발행 기록이 사라진다.
+# queue: max — 기다리는 실행을 하나만 두면(기본값) 새 호출이 기다리던 ship을 취소한다. 여럿이 차례로 기다리게 한다.
 concurrency:
   group: threads-post
   cancel-in-progress: false
+  queue: max
 
 jobs:
   post:
@@ -35,6 +40,7 @@ jobs:
         if: ${{ !inputs.campaign_preflight }}
         env:
           THREADS_ACCOUNTS: ${{ secrets.THREADS_ACCOUNTS }}
+          OFFICIAL_TOKEN_KEY: ${{ secrets.OFFICIAL_TOKEN_KEY }}
           THREADS_SEONGJI_CODE: ${{ secrets.THREADS_SEONGJI_CODE }}
           THREADS_MUN_JEONG_MIN: ${{ secrets.THREADS_MUN_JEONG_MIN }}
           THREADS_JEONGMIN_TRACE: ${{ secrets.THREADS_JEONGMIN_TRACE }}

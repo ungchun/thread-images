@@ -98,6 +98,31 @@ class Accounts(unittest.TestCase):
         self.assertTrue(any(f.severity == "block" for f in notes))   # 알리기만
         self.assertTrue(L.lint_for_account(t, "x_jp", self.root)[0])  # X 계정은 공식
 
+    def test_news_language_comes_from_post_not_account(self):
+        """공식 계정 하나(meta는 KR)가 요일마다 다른 언어로 올린다. 뉴스 글은 폴더의 나라로 검사한다."""
+        a = self.root / "accounts"
+        (a / "off_multi").mkdir()
+        (a / "off_multi" / "meta.txt").write_text("KR Asia/Seoul")
+        (a / "status.json").write_text(json.dumps({"accounts": {"off_multi": {"state": "official"}, "team_jp": {"state": "active"}}}))
+
+        def go(text, path, account="off_multi"):
+            return L.lint_for_account(text, account, self.root, country=L.news_country(path))
+
+        self.assertEqual([L.news_country(p) for p in ("texts/trace/news/jp/a.txt", "done/trace/news/tw/a.txt", "texts/trace/news/kr/a.txt",
+                                                      "texts/trace/npromo/a.txt", "texts/a.txt")], ["JP", "TW", "KR", None, None])
+        self.assertEqual([f.match for f in go("すごい!!", "texts/trace/news/jp/a.txt")[0]], ["!!"])
+        self.assertEqual([f.match for f in go("這個視頻很好看", "texts/trace/news/tw/a.txt")[0]], ["視頻"])
+        self.assertEqual(go("這個視頻很好看", "texts/trace/news/jp/a.txt")[0], [])      # 대만 규칙은 일본 글에 안 건다
+        # 한국어는 규칙 표가 없다: 통과시키되 한 줄 알린다
+        blocks, notes = go("대박!!", "texts/trace/news/kr/a.txt")
+        self.assertEqual((blocks, [(n.severity, n.rule, n.match) for n in notes]), ([], [("warn", "표 없음", "KR")]))
+        # 뉴스가 아닌 글은 전처럼 계정의 나라로 본다(KR 계정은 조용히 통과)
+        self.assertEqual(go("すごい!!", "texts/trace/x/a.txt"), ([], []))
+        self.assertTrue(go("すごい!!", "texts/trace/x/a.txt", "team_jp")[1])
+        # --scan도 뉴스 글은 폴더의 나라로 고른다
+        p = self.root / "texts/trace/news/tw/n0104am_tw_off_multi.txt"
+        self.assertEqual(L.file_country(p, self.root, {}, ["off_multi"])[0], "TW")
+
     def write(self, rel, text):
         p = self.root / rel
         p.parent.mkdir(parents=True, exist_ok=True)

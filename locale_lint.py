@@ -8,6 +8,9 @@
 
 검사에서 뺀다: URL·{link}·`delay:`/`media:` 줄. 본문(`---` 위)과 답글(아래)은 따로 검사한다.
 
+뉴스 글(texts/trace/news/<나라>/…)은 계정이 아니라 글의 나라로 언어를 정한다 — 공식 계정 하나가 요일마다 다른 언어로 올린다.
+규칙 표가 없는 나라(KR)는 통과시키되 "표 없음" 한 줄을 알린다.
+
 block은 공식 계정(status.json state=official인 Threads 계정, accounts/x.json의 X 계정)에만 적용한다.
 팀원이 운영하는 계정은 같은 결과를 warn으로만 보여 주고 막지 않는다(팀원 운영 방식을 바꾸지 않기 위해서다).
 
@@ -26,6 +29,7 @@ from typing import NamedTuple
 ROOT = Path(__file__).resolve().parent
 LINT_DIR = ROOT / "research" / "lint"
 COUNTRY_LANG = {"JP": "ja", "TW": "zh-TW"}
+NEWS_PATH = re.compile(r"(?:^|/)(?:texts|done)/trace/news/([a-z]{2})/")
 URL = re.compile(r"https?://\S+|\{link\}")
 CTRL = re.compile(r"^\s*(delay|media):.*$", re.I | re.M)
 WEEKDAY_AFTER = re.compile(r"\s*[（(][月火水木金土日]")
@@ -145,10 +149,19 @@ def account_country(account, root=None):
     return None
 
 
-def lint_for_account(text, account, root=None, rules_dir=None):
-    """(막는 것, 알리기만 하는 것). 공식 계정의 block만 막고, 그 밖은 전부 알리기만 한다."""
-    lang = COUNTRY_LANG.get(account_country(account, root) or "")
+def news_country(textfile):
+    """뉴스 글이면 폴더 이름의 나라(texts/trace/news/jp/… → JP), 아니면 None."""
+    m = NEWS_PATH.search(str(textfile))
+    return m.group(1).upper() if m else None
+
+
+def lint_for_account(text, account, root=None, rules_dir=None, country=None):
+    """(막는 것, 알리기만 하는 것). 공식 계정의 block만 막고, 그 밖은 전부 알리기만 한다.
+    country는 글의 나라(뉴스 글). 주면 계정 meta 대신 쓴다."""
+    lang = COUNTRY_LANG.get(country or account_country(account, root) or "")
     if not lang:
+        if country:
+            return [], [Finding("warn", "표 없음", country, "린터 규칙 표가 없는 나라 — 검사하지 않고 통과")]
         return [], []
     found = lint(text, lang, rules_dir)
     if account in official_accounts(root):
@@ -185,6 +198,8 @@ def _file_accounts(root):
 def file_country(path, root, mapping, accounts):
     rel = str(path.relative_to(root)) if path.is_relative_to(root) else str(path)
     acc = mapping.get(rel)
+    if news_country(rel):
+        return news_country(rel), acc
     if not acc:
         hits = [a for a in accounts if a in path.stem]
         acc = max(hits, key=len) if hits else None
@@ -199,7 +214,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("files", nargs="*")
     ap.add_argument("--lang", choices=["ja", "zh-TW"])
-    ap.add_argument("--scan", help="폴더. 계정 meta로 나라를 찾아 --country 글만 검사한다")
+    ap.add_argument("--scan", help="폴더. 계정 meta(뉴스 글은 폴더 나라)로 나라를 찾아 --country 글만 검사한다")
     ap.add_argument("--country", choices=["JP", "TW"])
     a = ap.parse_args(argv)
     if a.scan:

@@ -1,0 +1,68 @@
+name: token-refresh
+
+# 회사 공식 계정들(accounts/<계정>/에 토큰 파일이 있는 계정 전부)의 60일 토큰을 매주 연장해 암호화한 파일로 커밋한다(ops/official_token.py).
+# 열쇠(OFFICIAL_TOKEN_KEY)는 바뀌지 않아 시크릿을 고쳐 쓸 일이 없다. 다른 계정의 토큰은 refresh.yml이 맡는다.
+on:
+  # 60일 안에 여덟 번 시도한다. GitHub 스케줄이 늦거나 몇 번 빠져도 된다.
+  schedule:
+    - cron: '37 3 * * 1'   # 월요일 KST 12:37
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# 발행(post.yml)과 같은 묶음에서 차례를 기다린다. 발행 도중에 여기서 푸시하면 발행 기록 푸시가 밀린다.
+# queue: max — 기본값은 기다리는 실행이 하나뿐이라, 뒤에 온 발행이 기다리던 갱신을 취소시킨다.
+concurrency:
+  group: threads-post
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10      # 여기서 멈춰 있으면 발행이 밀린다
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}          # 줄 서서 기다렸다면 그 사이 바뀐 토큰 파일까지 본다
+      - name: Refresh
+        # 6일: 지난 회차가 몇 시간 늦게 돌았어도 이번 주를 건너뛰지 않는다(7일이면 2주에 한 번이 된다)
+        # 한 계정이 실패해도 나머지는 연장하고, 하나라도 실패하면 이 단계가 실패한다
+        run: python3 ops/official_token.py refresh --min-age-days 6
+        env:
+          OFFICIAL_TOKEN_KEY: ${{ secrets.OFFICIAL_TOKEN_KEY }}
+      # 갱신이 실패해도 돈다. 실패했다는 기록(token_status.json의 ok: false)이 남아야 한다.
+      - name: commit
+        if: ${{ !cancelled() }}
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          for f in accounts/*/token.enc accounts/*/token_status.json; do
+            if [ -f "$f" ]; then git add -- "$f"; fi          # 맞는 파일이 없으면 별표가 든 글자 그대로 온다
+          done
+          git diff --staged --quiet && exit 0
+          git commit -m "token: 공식 계정 토큰 갱신"
+          for i in 1 2 3 4 5; do
+            git push && exit 0
+            echo "push 거부됨, rebase 후 재시도 ($i/5)"
+            git pull --rebase --autostash || exit 1
+            sleep $((i * 3))
+          done
+          echo "::error::5회 시도 후에도 푸시 실패. 다음 주 회차가 옛 토큰으로 다시 갱신한다."
+          exit 1
+      - name: Slack
+        if: failure()
+        env:
+          SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
+        run: |
+          if [ -z "$SLACK_WEBHOOK_URL" ]; then echo "SLACK_WEBHOOK_URL 미설정 — 알리지 못했다"; exit 0; fi
+          # 레포에 실제로 올라간 상태로 센다. 갱신은 됐는데 푸시만 거부되면 러너의 파일은 새 만료일이라 "60일 남음"으로 잘못 알린다
+          # restore인 이유: 레포에 없고 러너에만 있는 파일은 지워야 하는데 git checkout은 남긴다. 두 파일을 따로 하는 이유: 하나가 레포에 없으면 둘 다 안 되돌린다
+          for f in token.enc token_status.json; do
+            git restore -q --source "origin/$GITHUB_REF_NAME" --staged --worktree -- ":(glob)accounts/*/$f" || true
+          done
+          left="$(python3 ops/official_token.py status || echo '만료 시각 모름')"
+          left="${left//$'\n'/\\n}"          # 계정마다 한 줄이다. JSON 글자 안에는 줄바꿈을 그대로 못 넣는다
+          curl -fsS -X POST -H 'Content-Type: application/json' \
+            --data "{\"text\": \"공식 계정 토큰 갱신 실패\n$left\"}" "$SLACK_WEBHOOK_URL"
