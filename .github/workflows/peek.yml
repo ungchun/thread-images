@@ -24,6 +24,7 @@ jobs:
       - name: Peek
         env:
           THREADS_ACCOUNTS: ${{ secrets.THREADS_ACCOUNTS }}
+          OFFICIAL_TOKEN_KEY: ${{ secrets.OFFICIAL_TOKEN_KEY }}
           THREADS_SEONGJI_CODE: ${{ secrets.THREADS_SEONGJI_CODE }}
           THREADS_MUN_JEONG_MIN: ${{ secrets.THREADS_MUN_JEONG_MIN }}
           ACCS: ${{ inputs.accounts }}

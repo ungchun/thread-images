@@ -1,0 +1,130 @@
+name: news-writer
+
+on:
+  # 무인 뉴스 작성(ops/news_writer_ci.sh). KST 06:10·11:10은 그날 저녁 칸, 17:40·23:20은 다음 날 아침 칸을 채운다.
+  # 칸마다 두 회차가 본다: 앞 회차가 실패하면 뒤 회차가 채우고, 이미 찼으면 빈 자리가 없어 LLM을 부르지 않고 끝난다(has_work=no).
+  # 모든 칸을 보는 시각은 저녁 칸 04:05~11:45, 아침 칸 15:35~23:55다(news.py due = 7~18시간 뒤). 이 안에서만 옮긴다.
+  # 시각이나 news.json의 slots·창을 바꾸면 tests/test_news_guard.py가 칸마다 두 회차가 보는지 다시 센다.
+  # GitHub 스케줄은 몇 시간씩 늦을 수 있다(2026-12 실측 3~7시간). 정시가 필요하면 post.yml처럼 cron-job.org가 부르게 한다.
+  schedule:
+    - cron: '10 21 * * *'   # KST 06:10
+    - cron: '10 2 * * *'    # KST 11:10
+    - cron: '40 8 * * *'    # KST 17:40
+    - cron: '20 14 * * *'   # KST 23:20
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# news-snap과 캐시를 같이 쓰므로 한 번에 하나만 돈다.
+# queue: max — 기본값은 기다리는 실행이 하나뿐이라, 뒤에 온 수집이 기다리던 작성을 취소시킨다.
+concurrency:
+  group: trace-news
+  cancel-in-progress: false
+  queue: max
+
+# 잡을 둘로 나눈 이유: 글 쓰는 단계는 웹에서 읽은 글에 휘둘릴 수 있다. 그 단계가 만진 코드와 .git은
+# 푸시 권한이 있는 ship 잡에서 절대 실행하지 않는다. 넘어가는 것은 ops/news_ship_check.py가 허락한 데이터 파일뿐이다.
+jobs:
+  write:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    outputs:
+      has_work: ${{ steps.write.outputs.has_work }}
+      base: ${{ steps.base.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.ref }}          # 줄 서서 기다렸다면 그 사이 올라온 예약까지 본다(안 그러면 같은 칸을 또 채운다)
+          persist-credentials: false
+      - name: Base
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - uses: astral-sh/setup-uv@v7
+        with:
+          enable-cache: false
+      # 카드 글꼴은 레포의 calendar/fonts를 쓴다 — 시스템 글꼴은 필요 없다
+      - name: Install
+        run: |
+          uv pip install --system pillow fonttools
+          npm install -g @anthropic-ai/claude-code
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/trace-news
+          key: trace-news-${{ github.run_id }}
+          restore-keys: trace-news-
+
+      - name: Write
+        id: write
+        run: ops/news_writer_ci.sh
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          NEWS_MODEL: ${{ vars.NEWS_MODEL }}
+          NEWS_BUDGET_USD: ${{ vars.NEWS_BUDGET_USD }}
+          NEWS_MAX_TURNS: ${{ vars.NEWS_MAX_TURNS }}
+
+      # 글쓰기가 실패해도 모은 것과 판정은 남긴다
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ~/.cache/trace-news
+          key: trace-news-${{ github.run_id }}-${{ github.run_attempt }}
+
+      - name: Pack
+        if: steps.write.outputs.has_work == 'yes'
+        run: python3 ops/news_ship_check.py pack "$RUNNER_TEMP/ship"
+      - uses: actions/upload-artifact@v4
+        if: steps.write.outputs.has_work == 'yes'
+        with:
+          name: ship
+          path: ${{ runner.temp }}/ship
+          if-no-files-found: error
+          retention-days: 3
+          overwrite: true
+
+  ship:
+    needs: write
+    # main에서 돌 때만 올린다. news.py ship은 HEAD를 main에 밀어서, 다른 브랜치에서 손으로 돌리면 그 브랜치가 통째로 올라간다.
+    if: needs.write.outputs.has_work == 'yes' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    # 발행(post.yml)과 같은 묶음에서 차례를 기다린다. 발행 도중에 여기서 푸시하면 발행 기록이 충돌로 사라진다.
+    concurrency:
+      group: threads-post
+      cancel-in-progress: false
+      queue: max
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 50
+      # 글 쓰는 잡이 시작한 커밋에서 덮어쓴다. 그 사이 post.yml이 발행하고 지운 schedule.txt 줄을
+      # 더 새 main 위에 덮어쓰면 되살아나 같은 글이 또 나간다. 그 뒤의 변경은 news.py ship이 합친다.
+      - name: Base
+        env:
+          BASE: ${{ needs.write.outputs.base }}
+        run: |
+          git merge-base --is-ancestor "$BASE" HEAD || { echo "::error::$BASE 가 main의 최근 50커밋 안에 없다"; exit 1; }
+          git checkout -q --detach "$BASE"
+      - uses: actions/download-artifact@v4
+        with:
+          name: ship
+          path: ${{ runner.temp }}/ship
+      - name: Apply
+        run: python3 ops/news_ship_check.py apply "$RUNNER_TEMP/ship"
+      - name: Gate
+        run: python3 gate.py
+      - name: Ship
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          python3 news.py ship -m "news: 무인 예약 $(TZ=Asia/Seoul date '+%m/%d %H:%M')"

@@ -9,7 +9,7 @@
     pim.pm_02는 같은 문구로 세 번 다 터졌다
   - 같은 30분 회차에 우리 계정 3개 이상을 몰지 않는다. 같은 계정을 3일 연속 같은 현지 시각에 올리지 않는다
 
-  - 현지어 린터(locale_lint.py): 일본·대만 글을 검사한다. block은 공식 계정(status.json official)만 막고,
+  - 현지어 린터(locale_lint.py): 일본·대만 글을 검사한다. 뉴스 글의 언어는 계정이 아니라 글의 나라로 정한다. block은 공식 계정(status.json official)만 막고,
     팀원 계정은 같은 결과를 경고로만 보여 준다
   - 분리 관문(separation.py): 공식 계정 줄이 최근 30일 안에 공식이 아닌 계정이 쓴 이미지·답글 문장을 쓰면 막는다.
     반대 방향은 경고
@@ -29,7 +29,7 @@ from collections import defaultdict
 from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 
-from locale_lint import fmt, lint_for_account, official_accounts, summary
+from locale_lint import fmt, lint_for_account, news_country, official_accounts, summary
 from report import actions_owner, meta, owner
 from separation import check_row, usages
 from run import DAILY_CAP, OPEN_STATES, POSTED_LOG, REST_TESTS, parse
@@ -105,19 +105,20 @@ def news_pilot(account, d):
     if account not in conf.get("accounts", {}) or d < date.fromisoformat(conf["ramp"][0]["from"]):
         return None
     steps = sorted((s for s in conf["ramp"] if date.fromisoformat(s["from"]) <= d), key=lambda s: s["from"])
-    return steps[-1]["per_day"]   # 지금 단계(news.py per_day와 같다). 줄이거나 멈추는 단계도 따른다
+    n = steps[-1]["per_day"]      # 지금 단계(news.py per_day와 같다). 줄이거나 멈추는 단계도 따른다
+    return min(n, conf["accounts"][account].get("per_day", n))
 
 
 def news_logged():
-    """news.py add가 기록한(취소되지 않은) 본문 경로."""
+    """news.py add가 기록한(취소되지 않은) 본문 경로 → 그 글의 나라."""
     f = ROOT / "news" / "log.jsonl"
-    live = set()
+    live = {}
     for x in (f.read_text(encoding="utf-8").split("\n") if f.exists() else []):
         r = json.loads(x) if x.strip() else {}
         if r.get("status") == "cancelled":
-            live.discard(r["textfile"])
+            live.pop(r["textfile"], None)
         elif "account" in r:
-            live.add(r["textfile"])
+            live[r["textfile"]] = r.get("country")
     return live
 
 
@@ -185,7 +186,7 @@ def check():
         elif info.get("state") not in OPEN_STATES:
             until = f" ({info['until']}까지)" if info.get("until") else ""
             errs.append(f"{tag} — {BLOCKED.get(info.get('state'), info.get('state'))} 계정{until}")
-        day_count[(a, d)].add(f"sched:{when}")
+        day_count[(a, d)].add(f"sched:{when}:{textfile}")   # 시각만 넣으면 같은 시각 두 줄이 하나로 세인다
         cap = (info or {}).get("daily_cap", DAILY_CAP)
         pilot = news_pilot(a, d)
         if pilot is not None:             # 뉴스 파일럿 계정: 날짜별 단계(news.json ramp)가 상한이고, news.py로 넣은 줄만 받는다
@@ -196,7 +197,8 @@ def check():
             errs.append(f"{tag} — 하루 {cap}개 상한 초과 ({len(day_count[(a, d)])}건, 현지 날짜 기준)")
         tf = ROOT / textfile
         if tf.exists():
-            blocks, notes = lint_for_account(tf.read_text(encoding="utf-8"), a, ROOT)
+            blocks, notes = lint_for_account(tf.read_text(encoding="utf-8"), a, ROOT,
+                                             country=news_country(textfile) or news_logged().get(textfile))
             if blocks:
                 errs.append(f"{tag} — 현지어 린터 block {len(blocks)}건 ({textfile}): " + summary(blocks))
                 errs.extend(f"    {fmt(x)}" for x in blocks)

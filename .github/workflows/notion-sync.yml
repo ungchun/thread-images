@@ -45,6 +45,7 @@ jobs:
         if: ${{ inputs.refresh != 'false' }}
         env:
           THREADS_ACCOUNTS: ${{ secrets.THREADS_ACCOUNTS }}
+          OFFICIAL_TOKEN_KEY: ${{ secrets.OFFICIAL_TOKEN_KEY }}
         run: python3 dashboard.py --days 30 --replies-days 1
 
       - name: Sync to Notion

@@ -19,11 +19,15 @@ Threads 답글은 본문 다음 회차(약 30분 뒤)에 단다. 본문을 올�
 그 계정이 현지 날짜로 오늘 이미 올렸으면 줄을 지우지 않고 done:hold-<사유>를 붙여 세운다.
 다음 날로 미뤄 내보내면 시각이 틀어지므로 자동으로 풀지 않는다 — 사람이 다시 잡거나 지운다.
 발행한 글은 posted.log에 남는다. 대시보드가 이 기록과 대조해 루프 밖 발행을 잡는다.
+
+깨진 줄(본문 파일 없음, 못 읽는 delay 등)은 그 줄만 건너뛰고 표준 오류에 SKIP-LINE으로 이유를 남긴다.
+줄은 그대로 두고, 나머지 줄의 발행과 기록 저장은 계속한다.
 """
 import json
 import os
 import shutil
 import subprocess
+import sys
 import time
 import urllib.error
 import urllib.parse
@@ -92,7 +96,13 @@ def wait_ready(plat, container, token, tries=20):
 
 
 def creds(account, ig=False):
-    """계정별 토큰. THREADS_ACCOUNTS(JSON) 우선, 없으면 로컬 파일."""
+    """계정별 토큰. 암호화한 토큰 파일(공식 계정)이 있으면 그것, 다음은 THREADS_ACCOUNTS(JSON), 없으면 로컬 파일."""
+    enc = ROOT / "accounts" / account / "token.enc"
+    if enc.exists():
+        if ig:   # KeyError인 이유: dashboard.py ig_token()이 '인스타 토큰 없는 계정'으로 알아듣고 넘긴다
+            raise KeyError(f"{account}: 인스타그램을 지원하지 않는 계정이다(token.enc에는 Threads 토큰만 있다)")
+        from ops.official_token import load
+        return load(enc)
     # The team secret does not contain this account. Its dedicated
     # binding avoids replacing any other account's existing team credentials.
     blob = os.environ.get("THREADS_JEONGMIN_TRACE") if account == "jeongmin_trace" else None
@@ -373,115 +383,126 @@ def main():
         if not line.strip() or line.startswith("#"):
             kept.append(line)
             continue
-        when, account, textfile, tw_imgs, ig_imgs, done = parse(line)
-        if datetime.fromisoformat(when) > now or any(d.startswith("hold-") for d in done):
-            kept.append(line)
-            continue
-
-        body, _, inline = (ROOT / textfile).read_text(encoding="utf-8").partition("\n---\n")
-        body, inline = body.strip(), inline.strip()
-        campaign = campaign_publish.entry(when, account, textfile, tw_imgs, body)
-        no_reply = campaign is not None or inline == "noreply"   # 바이럴 글: 고정 답글 없음
-        inline = "" if no_reply else inline
-        # 답글 블록 첫 줄 "delay: 60"이면 답글을 본문 60분 뒤(그 직전 회차)에 단다. 없으면 다음 회차
-        delay = REPLY_DELAY_MIN
-        if inline.startswith("delay:"):
-            first, _, inline = inline.partition("\n")
-            delay = int(first.split(":", 1)[1]) - 5   # cron 30분 주기라 5분 당겨 둬야 그 회차에 걸린다
-            inline = inline.strip()
-        inline, rmedia, rspoiler = reply_block(inline, account)
-        if no_reply:
-            rmedia = []
-
-        # 지난 회차에 본문만 올라가고 답글이 빠진 행. 답글만 다시 민다.
-        for mark in [d for d in done if d.startswith("reply-")]:
-            name, post_id = mark[len("reply-"):].split(":", 1)
-            plat, is_ig = (INSTAGRAM, True) if name == "ig" else (THREADS, False)
-            try:   # 토큰이 없으면(팀원 시크릿 누락) 여기서 죽으면 안 된다 — 앞 줄 발행 기록까지 날아가 중복이 난다
-                token, user = creds(account, is_ig)
-            except Exception as e:
-                print(f"REPLY-FAIL {account} {post_id}: 토큰 없음 {e} — 다음 회차 재시도", flush=True)
-                continue
-            try:
-                reply_with_retry(plat, account, token, user, f"{RAW}/{plat['images']}",
-                                 f"{user}/{plat['create']}", post_id,
-                                 inline or fixed_reply(account, plat), is_ig, rmedia, rspoiler)
-            except ReplyFailed as e:
-                print(f"REPLY-FAIL {account} {post_id}: {e} — 다음 회차 재시도", flush=True)
-                continue
-            print(f"reply-ok {name} {post_id} {account} {textfile}", flush=True)
-            done.discard(mark)
-            changed = True
-
-        # 새 본문을 올리기 직전에만 운영 규칙을 본다. 답글 재시도(위)는 이미 나간 글이라 막지 않는다.
-        tw_on = bool(tw_imgs) or "text" in done   # 글만 올리는 줄도 Threads 대상이다
-        if "threads" not in done and tw_on and campaign is None:
-            try:
-                scoped_states = kitty_campaign.authorized_states(
-                    states, when, account, textfile, tw_imgs, body)
-                why = hold_reason(account, now, scoped_states)
-            except Exception as e:   # 하루 건수를 못 세면 이번 회차는 올리지 않는다
-                print(f"SKIP {account}: 하루 건수 조회 실패 {e}", flush=True)
+        touched = False   # 이 줄에서 이미 나간 것이 있는가
+        # 줄 하나가 깨져도(본문 없음, delay: abc 등) 그 줄만 건너뛴다. 여기서 죽으면 앞 줄의 발행 기록까지
+        # 저장되지 않아 다음 회차가 같은 글을 또 올린다.
+        try:
+            when, account, textfile, tw_imgs, ig_imgs, done = parse(line)
+            if datetime.fromisoformat(when) > now or any(d.startswith("hold-") for d in done):
                 kept.append(line)
                 continue
-            if why:
-                print(f"HOLD {account} {textfile}: {why}", flush=True)
-                done.add(f"hold-{why}")
-                kept.append(render(when, account, textfile, tw_imgs, ig_imgs, done))
-                changed = True
-                continue
 
-        # 이미지가 준비 안 된 플랫폼은 건너뛴다. 예약은 남아 다음 회차에 다시 본다.
-        targets = []
-        if "threads" not in done and tw_on:
-            targets.append(("threads", THREADS, tw_imgs, False))
-        if "ig" not in done and ig_imgs:
-            targets.append(("ig", INSTAGRAM, ig_imgs, True))
+            body, _, inline = (ROOT / textfile).read_text(encoding="utf-8").partition("\n---\n")
+            body, inline = body.strip(), inline.strip()
+            campaign = campaign_publish.entry(when, account, textfile, tw_imgs, body)
+            no_reply = campaign is not None or inline == "noreply"   # 바이럴 글: 고정 답글 없음
+            inline = "" if no_reply else inline
+            # 답글 블록 첫 줄 "delay: 60"이면 답글을 본문 60분 뒤(그 직전 회차)에 단다. 없으면 다음 회차
+            delay = REPLY_DELAY_MIN
+            if inline.startswith("delay:"):
+                first, _, inline = inline.partition("\n")
+                delay = int(first.split(":", 1)[1]) - 5   # cron 30분 주기라 5분 당겨 둬야 그 회차에 걸린다
+                inline = inline.strip()
+            reply_at = (now + timedelta(minutes=delay)).isoformat()   # 올리기 전에 계산한다. 못 쓸 값(너무 큰 수)이면 여기서 걸려 본문도 안 나간다
+            inline, rmedia, rspoiler = reply_block(inline, account)
+            if no_reply:
+                rmedia = []
 
-        for name, plat, imgs, is_ig in targets:
-            missing = [i for i in imgs if not (ROOT / plat["images"] / i).exists()]
-            if not is_ig:
-                missing += [m for m in rmedia if not (ROOT / plat["images"] / m).exists()]
-            if missing:
-                print(f"SKIP {account} {name}: 이미지 없음 {missing}", flush=True)
-                continue
-            reply = None if no_reply else (inline or fixed_reply(account, plat))
-            # Threads 답글은 본문과 같이 달지 않고 다음 회차(약 30분 뒤)에 단다.
-            # 시각을 25분 뒤로 당겨 두면 아래 '답글만 다시 민다' 경로가 다음 회차에 집어간다.
-            defer = bool(reply) and not is_ig
-            try:
-                post_id = campaign_publish.publish(campaign) if campaign else publish(plat, account, body, imgs,
-                                  None if defer else reply, is_ig,
-                                  spoiler_media="!" in done, rmedia=rmedia, rspoiler=rspoiler)
-                if defer:
-                    done.add(f"reply-{name}:{post_id}")
-                    when = (now + timedelta(minutes=delay)).isoformat()
-            except ReplyFailed as e:  # 본문은 올라갔다. 답글만 표시해 두고 다음 회차에 재시도
-                print(f"posted {name} {e.post_id} {account} {textfile}", flush=True)
-                log_post(name, e.post_id, account, textfile)
-                print(f"REPLY-FAIL {account} {e.post_id}: {e} — 예약에 남김", flush=True)
+            # 지난 회차에 본문만 올라가고 답글이 빠진 행. 답글만 다시 민다.
+            for mark in [d for d in done if d.startswith("reply-")]:
+                name, post_id = mark[len("reply-"):].split(":", 1)
+                plat, is_ig = (INSTAGRAM, True) if name == "ig" else (THREADS, False)
+                try:   # 토큰이 없으면(팀원 시크릿 누락) 여기서 죽으면 안 된다 — 앞 줄 발행 기록까지 날아가 중복이 난다
+                    token, user = creds(account, is_ig)
+                except Exception as e:
+                    print(f"REPLY-FAIL {account} {post_id}: 토큰 없음 {e} — 다음 회차 재시도", flush=True)
+                    continue
+                try:
+                    reply_with_retry(plat, account, token, user, f"{RAW}/{plat['images']}",
+                                     f"{user}/{plat['create']}", post_id,
+                                     inline or fixed_reply(account, plat), is_ig, rmedia, rspoiler)
+                except ReplyFailed as e:
+                    print(f"REPLY-FAIL {account} {post_id}: {e} — 다음 회차 재시도", flush=True)
+                    continue
+                print(f"reply-ok {name} {post_id} {account} {textfile}", flush=True)
+                done.discard(mark)
+                changed = touched = True
+
+            # 새 본문을 올리기 직전에만 운영 규칙을 본다. 답글 재시도(위)는 이미 나간 글이라 막지 않는다.
+            tw_on = bool(tw_imgs) or "text" in done   # 글만 올리는 줄도 Threads 대상이다
+            if "threads" not in done and tw_on and campaign is None:
+                try:
+                    scoped_states = kitty_campaign.authorized_states(
+                        states, when, account, textfile, tw_imgs, body)
+                    why = hold_reason(account, now, scoped_states)
+                except Exception as e:   # 하루 건수를 못 세면 이번 회차는 올리지 않는다
+                    print(f"SKIP {account}: 하루 건수 조회 실패 {e}", flush=True)
+                    # 위에서 답글이 나갔으면 그 표시를 지운 줄로 남긴다. 원래 줄을 남기면 회차마다 같은 답글이 또 달린다
+                    kept.append(render(when, account, textfile, tw_imgs, ig_imgs, done) if touched else line)
+                    continue
+                if why:
+                    print(f"HOLD {account} {textfile}: {why}", flush=True)
+                    done.add(f"hold-{why}")
+                    kept.append(render(when, account, textfile, tw_imgs, ig_imgs, done))
+                    changed = True
+                    continue
+
+            # 이미지가 준비 안 된 플랫폼은 건너뛴다. 예약은 남아 다음 회차에 다시 본다.
+            targets = []
+            if "threads" not in done and tw_on:
+                targets.append(("threads", THREADS, tw_imgs, False))
+            if "ig" not in done and ig_imgs:
+                targets.append(("ig", INSTAGRAM, ig_imgs, True))
+
+            for name, plat, imgs, is_ig in targets:
+                missing = [i for i in imgs if not (ROOT / plat["images"] / i).exists()]
+                if not is_ig:
+                    missing += [m for m in rmedia if not (ROOT / plat["images"] / m).exists()]
+                if missing:
+                    print(f"SKIP {account} {name}: 이미지 없음 {missing}", flush=True)
+                    continue
+                reply = None if no_reply else (inline or fixed_reply(account, plat))
+                # Threads 답글은 본문과 같이 달지 않고 다음 회차(약 30분 뒤)에 단다.
+                # 시각을 25분 뒤로 당겨 두면 아래 '답글만 다시 민다' 경로가 다음 회차에 집어간다.
+                defer = bool(reply) and not is_ig
+                try:
+                    post_id = campaign_publish.publish(campaign) if campaign else publish(plat, account, body, imgs,
+                                      None if defer else reply, is_ig,
+                                      spoiler_media="!" in done, rmedia=rmedia, rspoiler=rspoiler)
+                    if defer:
+                        done.add(f"reply-{name}:{post_id}")
+                        when = reply_at
+                except ReplyFailed as e:  # 본문은 올라갔다. 답글만 표시해 두고 다음 회차에 재시도
+                    print(f"posted {name} {e.post_id} {account} {textfile}", flush=True)
+                    done.add(name)
+                    done.add(f"reply-{name}:{e.post_id}")
+                    changed = touched = True
+                    log_post(name, e.post_id, account, textfile)
+                    print(f"REPLY-FAIL {account} {e.post_id}: {e} — 예약에 남김", flush=True)
+                    continue
+                except Exception as e:  # 실패한 플랫폼만 다음 회차에 재시도
+                    print(f"FAIL {account} {name} {textfile}: {e}", flush=True)
+                    continue
+                print(f"posted {name} {post_id} {account} {textfile}", flush=True)
                 done.add(name)
-                done.add(f"reply-{name}:{e.post_id}")
-                changed = True
-                continue
-            except Exception as e:  # 실패한 플랫폼만 다음 회차에 재시도
-                print(f"FAIL {account} {name} {textfile}: {e}", flush=True)
-                continue
-            print(f"posted {name} {post_id} {account} {textfile}", flush=True)
-            log_post(name, post_id, account, textfile)
-            done.add(name)
-            changed = True
+                changed = touched = True
+                log_post(name, post_id, account, textfile)   # 표시 뒤에 — 기록 파일이 안 써져도 줄에는 나갔다고 남는다
 
-        # 예약한 플랫폼이 전부 끝났을 때만 줄을 지운다. 파일 정리는 루프 뒤에서 한다 —
-        # 여러 줄이 같은 파일(공통 인트로 영상 등)을 쓰면 여기서 옮기는 순간
-        # 뒤 줄이 "이미지 없음"으로 죽는다.
-        need = {n for n, on in (("threads", tw_on), ("ig", bool(ig_imgs))) if on}
-        reply_pending = any(d.startswith("reply-") for d in done)
-        if need and need <= (done - {"!", "text"}) and not reply_pending:
-            finished.append((textfile, tw_imgs, ig_imgs))
-            changed = True
-        else:
-            kept.append(render(when, account, textfile, tw_imgs, ig_imgs, done))
+            # 예약한 플랫폼이 전부 끝났을 때만 줄을 지운다. 파일 정리는 루프 뒤에서 한다 —
+            # 여러 줄이 같은 파일(공통 인트로 영상 등)을 쓰면 여기서 옮기는 순간
+            # 뒤 줄이 "이미지 없음"으로 죽는다.
+            need = {n for n, on in (("threads", tw_on), ("ig", bool(ig_imgs))) if on}
+            reply_pending = any(d.startswith("reply-") for d in done)
+            if need and need <= (done - {"!", "text"}) and not reply_pending:
+                finished.append((textfile, tw_imgs, ig_imgs))
+                changed = True
+            else:
+                kept.append(render(when, account, textfile, tw_imgs, ig_imgs, done))
+        except Exception as e:
+            print(f"SKIP-LINE {' '.join(line.split()[:3])}: {type(e).__name__} {' '.join(str(e).split())} — 이 줄만 건너뜀",
+                  file=sys.stderr, flush=True)
+            # 줄은 그대로 둔다. 다만 이미 나간 것이 있으면 그 표시는 남긴다 — 지우면 또 올라간다
+            kept.append(render(when, account, textfile, tw_imgs, ig_imgs, done) if touched else line)
 
     archive(finished, kept)
 
@@ -499,27 +520,34 @@ def archive(finished, kept):
     for line in kept:
         if not line.strip() or line.startswith("#"):
             continue
-        _, _, textfile, tw, ig, _ = parse(line)
+        try:
+            _, _, textfile, tw, ig, _ = parse(line)
+        except IndexError:        # 칸이 모자란 깨진 줄(main이 건너뛰고 남긴 것). 가리키는 파일도 없다
+            continue
         live_text.add(textfile)
         live[THREADS["images"]] |= set(tw)
         live[INSTAGRAM["images"]] |= set(ig)
 
     for textfile, tw_imgs, ig_imgs in finished:
-        if textfile not in live_text:
-            src = ROOT / textfile
-            if src.exists():   # texts/cortex/kr01.txt → done/cortex/kr01.txt (프로젝트 폴더 유지)
-                dst = DONE / Path(textfile).relative_to("texts")
-                dst.parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(src, dst)
-        # 두 폴더에 같은 파일명이 있을 수 있어 done 아래에서도 폴더를 나눈다
-        for folder, imgs in ((THREADS["images"], tw_imgs), (INSTAGRAM["images"], ig_imgs)):
-            dest = DONE / folder
-            for i in imgs:
-                src = ROOT / folder / i
-                if Path(i).name.startswith(KEEP) or i in live[folder] or not src.exists():
-                    continue
-                (dest / i).parent.mkdir(parents=True, exist_ok=True)
-                shutil.move(src, dest / i)
+        try:
+            if textfile not in live_text:
+                src = ROOT / textfile
+                if src.exists():   # texts/cortex/kr01.txt → done/cortex/kr01.txt (프로젝트 폴더 유지)
+                    dst = DONE / Path(textfile).relative_to("texts")
+                    dst.parent.mkdir(parents=True, exist_ok=True)
+                    shutil.move(src, dst)
+            # 두 폴더에 같은 파일명이 있을 수 있어 done 아래에서도 폴더를 나눈다
+            for folder, imgs in ((THREADS["images"], tw_imgs), (INSTAGRAM["images"], ig_imgs)):
+                dest = DONE / folder
+                for i in imgs:
+                    src = ROOT / folder / i
+                    if Path(i).name.startswith(KEEP) or i in live[folder] or not src.exists():
+                        continue
+                    (dest / i).parent.mkdir(parents=True, exist_ok=True)
+                    shutil.move(src, dest / i)
+        except Exception as e:    # 이미 나간 글이다. 파일을 못 옮겨도 schedule.txt 저장은 막지 않는다
+            print(f"ARCHIVE-FAIL {textfile}: {type(e).__name__} {' '.join(str(e).split())} — 파일은 그 자리에 남음",
+                  file=sys.stderr, flush=True)
 
 
 def sync():

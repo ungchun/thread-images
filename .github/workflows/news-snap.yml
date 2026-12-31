@@ -1,0 +1,41 @@
+name: news-snap
+
+on:
+  # 뉴스 2시간 수집(ops/news_snap_ci.sh, LLM 없음). 열기(속도)를 재려면 스냅샷이 촘촘해야 한다.
+  # 작성(news-writer)의 21:10·08:40 UTC와 비키게 홀수 시 50분에 둔다.
+  schedule:
+    - cron: '50 1-23/2 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# 캐시를 news-writer와 같이 쓴다. queue: max가 없으면 이 수집이 기다리던 작성을 취소시킨다.
+concurrency:
+  group: trace-news
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  snap:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache/restore@v4
+        with:
+          path: ~/.cache/trace-news
+          key: trace-news-${{ github.run_id }}
+          restore-keys: trace-news-
+      - name: Snap
+        run: ops/news_snap_ci.sh
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: ~/.cache/trace-news
+          key: trace-news-${{ github.run_id }}-${{ github.run_attempt }}

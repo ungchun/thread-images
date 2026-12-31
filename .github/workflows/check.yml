@@ -19,5 +19,6 @@ jobs:
       - name: Check tokens
         env:
           THREADS_ACCOUNTS: ${{ secrets.THREADS_ACCOUNTS }}
+          OFFICIAL_TOKEN_KEY: ${{ secrets.OFFICIAL_TOKEN_KEY }}
           THREADS_SEONGJI_CODE: ${{ secrets.THREADS_SEONGJI_CODE }}
         run: python3 check.py ${{ inputs.args }}

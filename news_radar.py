@@ -23,7 +23,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 CONF = json.loads((ROOT / "news.json").read_text(encoding="utf-8"))
-CACHE = Path.home() / ".cache" / "trace-news"
+CACHE = Path(os.environ.get("TRACE_NEWS_CACHE") or Path.home() / ".cache" / "trace-news").expanduser()   # news.py와 같다
 SNAP = CACHE / "snap"
 RANK = CACHE / "rank"
 HIST_D = 3             # 지난 후보표를 이만큼 남긴다(판정과 예약 사이에 표가 다시 만들어져도 id를 찾게)

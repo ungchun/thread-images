@@ -1,5 +1,5 @@
 {
- "_설명": "뉴스 계정 파일럿 설정(2026-12-01 오너 지시). 죽은 한중일 계정에 앱(일정·생활)과 어울리는 화제 글을 자동으로 올리고, 홍보는 간간이 끼운다. news.py와 /news 스킬이 읽는다. 기준 문서는 research/news/profile.md, 진행 상태는 research/news/STATE.md.",
+ "_설명": "뉴스 계정 파일럿 설정(2026-12-01 오너 지시). 앱(일정·생활)과 어울리는 화제 글을 자동으로 올리고, 홍보는 간간이 끼운다. 2026-12-31부터 개인 계정 대신 회사 공식 계정을 나라마다 하나씩 쓰고 계정마다 하루 1개만 올린다(지금 연결된 것: 일본 trace_jp_corca. 한국 trace.app_official {country KR, lang ko, slots 07:40·19:10}와 대만 trace_tw_official {country TW, lang zh-TW, slots 08:10·20:40}은 토큰이 연결되면 accounts에 더한다). accounts는 두 형태를 읽는다: ① 계정 하나에 나라 하나 {country, lang, slots[, per_day, control, baseline]} — 시간대는 accounts/<계정>/meta.txt ② 계정 하나에 여러 나라 {per_day, week(요일→나라, 그 칸의 현지 날짜 기준. 빠진 요일은 쉰다), countries(나라→lang, tz, slots[, baseline])}. 하루 글 수는 ramp와 계정 per_day 중 작은 쪽. control·baseline이 없으면 비교만 건너뛴다. past_accounts는 이제 쓰지 않는 계정의 기준값(learn이 지난 글 배수를 낼 때만 읽는다). news.py와 /news 스킬이 읽는다. 기준 문서는 research/news/profile.md, 진행 상태는 research/news/STATE.md.",
  "ramp": [
   {"from": "2026-12-03", "per_day": 1},
   {"from": "2026-12-10", "per_day": 2}
@@ -12,9 +12,12 @@
  "outcome_hit_likes": {"_설명": "판정 평가: 판정 24~60시간 뒤 그 소재 Threads 검색 글 중 최고 좋아요가 이 이상이면 터진 소재로 센다. v1 값은 12/01 낱말 연구의 상위 글 분포에서 잡았다", "KR": 100, "JP": 150, "TW": 300},
  "topic_gap_days": 3,
  "accounts": {
-  "ac_dd91":     {"country": "KR", "lang": "ko",    "control": "seoyn.k_97", "baseline": 12, "slots": ["07:40", "19:10"]},
-  "haru._81a":   {"country": "JP", "lang": "ja",    "control": "mio._k27",   "baseline": 67, "slots": ["07:20", "21:10"]},
-  "yuting._066": {"country": "TW", "lang": "zh-TW", "control": "shu.lin_03", "baseline": 44, "slots": ["08:10", "20:40"]}
+  "trace_jp_corca": {"country": "JP", "lang": "ja", "slots": ["07:20", "21:10"], "per_day": 1}
+ },
+ "past_accounts": {
+  "ac_dd91":     {"country": "KR", "baseline": 12},
+  "haru._81a":   {"country": "JP", "baseline": 67},
+  "yuting._066": {"country": "TW", "baseline": 44}
  },
  "sources": {
   "KR": [
